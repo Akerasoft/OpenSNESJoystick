@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 4.0 | Status: requirements interview
+Revision 4.1 | Status: requirements interview
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -18,7 +18,8 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | UX-007 | Use the same arcade pushbutton model and size for Start and Select as for the six action buttons | Confirmed | All eight positions use the selected B07TLT65XG arcade pushbutton model; nominal 33 mm caps and 28 mm panel cutouts apply, with physical fit still requiring verification |
 | UX-008 | Use 40 mm center-to-center spacing between adjacent action buttons | Confirmed | Adjacent buttons in the two-row Y/X/L and B/A/R action-button group are positioned on 40 mm center spacing; final layout maintains this pitch unless a documented geometric conflict is raised for approval |
 | UX-009 | Use 40 mm center-to-center spacing between the upper and lower action-button rows | Confirmed | Vertical pitch between the Y/X/L and B/A/R rows is 40 mm center-to-center |
-| UX-010 | Position the joystick center 80 mm from the left edge of the enclosure | Confirmed | Measured horizontally from the enclosure's left outer edge to the joystick shaft center when viewed from the operator/front side |\n| UX-011 | Position the joystick center 150 mm from the front edge of the enclosure | Confirmed | Measured from the front outer edge of the enclosure to the joystick shaft center, along the front-to-back axis |
+| UX-010 | Position the joystick center 80 mm from the left edge of the enclosure | Confirmed | Measured horizontally from the enclosure's left outer edge to the joystick shaft center when viewed from the operator/front side |
+| UX-011 | Position the joystick center 150 mm from the front edge of the enclosure | Confirmed | Measured from the front outer edge of the enclosure to the joystick shaft center, along the front-to-back axis |
 | HW-001 | Use an 8-way microswitch arcade joystick | Confirmed | Four directional switch inputs represent Up, Down, Left, and Right, including diagonal combinations |
 | HW-002 | Connect the joystick through a 5-pin JST-XH header, 2.50 mm pitch | Confirmed | PCB includes a 5-position JST-XH compatible footprint and harness |
 | HW-003 | Use this joystick connector pinout: pin 1 GND, pin 2 UP, pin 3 DOWN, pin 4 LEFT, pin 5 RIGHT | Confirmed | PCB silkscreen, schematic, and harness documentation consistently identify the five signals in this order |
@@ -42,7 +43,7 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | CAD-003 | Use a two-piece enclosure with a removable top panel and separate bottom housing, secured with screws | Confirmed | Top panel can be detached from the bottom housing using screws for access to controls and electronics |
 | CAD-004 | Use a large enclosure footprint with nominal external dimensions of 400 mm × 300 mm | Confirmed | Initial CAD envelope targets 400 mm width × 300 mm depth; dimensions are nominal and may be adjusted only with user approval if component fit or clearances require it |
 | CAD-005 | Mount the electronics PCB inside the bottom housing using screws and PCB standoffs | Confirmed | PCB is secured to standoffs in the lower enclosure and can be accessed when the top panel is removed |
-| CAD-006 | Route the permanently attached SNES cable through an exit at the rear center of the enclosure | Confirmed | Enclosure includes a rear-center cable exit with suitable strain relief and clearance |
+| CAD-006 | Route the permanently attached SNES cable through an exit at the rear center of the enclosure | Confirmed | Enclosure includes a rear-center cable exit with suitable strain relief and clearance |\n| CAD-007 | Derive the bottom enclosure height from the measured joystick body depth and the PCB/component stack-up rather than selecting an arbitrary fixed height | Confirmed | Final internal height clears the actual joystick mechanism, PCB and mounted components, connectors, wiring, and required assembly access; external height is set after those dimensions are verified |
 | PCB-002 | Provide four corner mounting holes on the PCB for screw-and-standoff mounting using M3 screws | Confirmed | PCB layout includes four corner mounting holes sized for M3 screw clearance; exact hole diameter and positions are finalized against the board outline and enclosure standoffs |
 | PCB-003 | Implement all electronics and connectors on one rectangular PCB | Confirmed | One rectangular KiCad PCB contains the shift-register circuit, control input circuitry, joystick header, button connectors, and SNES cable connection |
 | PCB-004 | Position the PCB near the rear of the bottom housing, away from the joystick mechanism | Confirmed | PCB placement in the enclosure CAD and assembly documentation keeps the board clear of the joystick body, switches, and moving mechanism |
@@ -61,12 +62,12 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | ID | Question | Status |
 |---|---|---|
 | OPEN-001 | Verify that a nominal 28 mm panel mounting hole fits the selected B07TLT65XG pushbutton; confirm supported panel thickness and detailed body clearance | Open; provisional 28 mm cutout selected but must be fit-checked before manufacturing |
-| OPEN-002 | Confirm M3 screw clearance-hole diameter, shaft opening, mounting height, body depth, and panel thickness | Open; 54 mm × 95 mm center-to-center spacing and M3 screw size supplied; do not substitute Sanwa JLF dimensions |
+| OPEN-002 | Confirm M3 screw clearance-hole diameter, shaft opening, mounting height, body depth from the panel mounting surface to the lowest joystick component, and panel thickness | Open; 54 mm × 95 mm center-to-center spacing and M3 screw size supplied; do not substitute Sanwa JLF dimensions |
 | OPEN-003 | Confirm whether the supplied joystick's 5-pin cable connector mates directly with the specified PCB JST-XH 2.50 mm header; otherwise define an adapter harness | Open; connector housing and pitch are not yet verified |
 | OPEN-004 | Confirm mapping from the standard SNES serial sequence to the CD4021B parallel input pins, cascade direction, and serial output orientation | Open; blocks final schematic |
 | OPEN-005 | Verify the SNES port supply voltage and current budget, decoupling, latch/clock electrical interface, and CD4021B timing details | Open; SNES-port power source confirmed, electrical limits and circuit implementation require verification |
 | OPEN-006 | Confirm final enclosure external dimensions after component layout and verify rear-center cable exit and strain-relief geometry | Open; nominal 400 mm × 300 mm footprint selected; ABS/ASA, two-piece screw-fastened construction, bottom-housing PCB mounting near the rear, four-corner PCB mounting, and rear-center cable exit selected |
-| OPEN-009 | Select the exact M3 PCB mounting-hole clearance diameter and matching standoff hardware | Open; M3 screw size confirmed |
+| OPEN-009 | Select the exact M3 PCB mounting-hole clearance diameter and matching standoff hardware | Open; M3 screw size confirmed |\n| OPEN-011 | Calculate the final bottom enclosure height after measuring the joystick body and completing the PCB/component stack-up | Open; height is intentionally deferred until the actual mechanical clearances are known |
 
 | OPEN-007 | Confirm exact SNES cable/plug pinout and conductor-to-PCB solder-pad mapping | Open; 3 metre cable length and direct-to-PCB soldering confirmed |
 | OPEN-008 | Confirm connector orientation and cable-side mating housings for all JST-XH connectors | Open |
@@ -116,4 +117,4 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 3.7 — Confirmed 40 mm center-to-center spacing between adjacent action buttons.
 - 3.8 — Confirmed 40 mm center-to-center spacing between the upper and lower action-button rows.
 - 3.9 — Confirmed the joystick shaft center is 80 mm from the enclosure's left outer edge; its front-to-back position remained open.
-- 4.0 — Confirmed the joystick shaft center is 150 mm from the enclosure's front outer edge.
+- 4.0 — Confirmed the joystick shaft center is 150 mm from the enclosure's front outer edge.\n- 4.1 — Confirmed that bottom enclosure height will be derived from actual SJ@JX joystick body depth and the PCB/component stack-up; no arbitrary height is selected before measurements.
