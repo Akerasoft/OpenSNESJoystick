@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 4.2 | Status: requirements interview
+Revision 4.3 | Status: requirements interview
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -58,7 +58,13 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | PART-002 | Electrical connector shown on the selected pushbutton diagram | Resolved by user selection | Diagram labels terminals LED+, Button+, and LED-/Button-. The 2-pin harness uses Button+ and shared LED-/Button-; LED+ is left unconnected. Buttons are not illuminated. |
 | PART-003 | SJ@JX Sanwa-style arcade joystick supplied by the user: [Amazon ASIN B086ZRDWBH](https://www.amazon.com/dp/B086ZRDWBH) | Selected; partial mounting dimensions supplied by user | Listing identifies it as a Sanwa-style microswitch joystick with 4/8-way gate options and 5V LED. User supplied 54 mm × 95 mm for four screw locations, center-to-center, with 95 mm front-to-back, and selected M3 screws. Remaining mechanical dimensions and screw-hole clearance need verification. Do not assume a Sanwa JLF mounting pattern. |
 
-## Sanwa dimensional reference (research only; not an approved substitute for SJ@JX measurements)\n\nThe closest genuine Sanwa analogue identified for the SJ@JX B086ZRDWBH is the JLF-TP-8YT. Sanwa's 2019–2020 parts catalogue describes the JLF-TP-8YT-SK as a flat-plate joystick with four microswitches on one base and lists a mounting size of 85 mm × 40 mm. Focus Attack lists the JLF-P1 plate's outside dimensions as 95 mm × 53 mm × 1.6 mm. Slagcoin's comparison chart lists the JLF plate-to-base dimension as approximately 36 mm. These are reference values for the Sanwa JLF only; they do not establish the SJ@JX body depth or mounting-hole geometry. The user-confirmed SJ@JX screw-center spacing of 95 mm × 54 mm conflicts with the JLF's published 85 mm × 40 mm mounting size, so the two patterns must not be treated as interchangeable without physical verification.\n\nReferences: [Sanwa Denshi parts catalogue (JLF series, mounting size)](https://rs2006.co.jp/e/sanwaseimitsu/Sanwa2019.pdf), [Focus Attack JLF-P1 plate dimensions](https://support.focusattack.com/hc/en-us/articles/360015744451-Sanwa-JLF-P1-Mounting-Plate-Measurements), [Slagcoin joystick dimensions chart](https://www.slagcoin.com/joystick/chart.html).\n\n## Open decisions and blockers
+## Sanwa dimensional reference (research only; not an approved substitute for SJ@JX measurements)
+
+The closest genuine Sanwa analogue identified for the SJ@JX B086ZRDWBH is the JLF-TP-8YT. Sanwa's 2019–2020 parts catalogue describes the JLF-TP-8YT-SK as a flat-plate joystick with four microswitches on one base and lists a mounting size of 85 mm × 40 mm. Focus Attack lists the JLF-P1 plate's outside dimensions as 95 mm × 53 mm × 1.6 mm. Slagcoin's comparison chart lists the JLF plate-to-base dimension as approximately 36 mm. These are reference values for the Sanwa JLF only; they do not establish the SJ@JX body depth or mounting-hole geometry. The user-confirmed SJ@JX screw-center spacing of 95 mm × 54 mm conflicts with the JLF's published 85 mm × 40 mm mounting size, so the two patterns must not be treated as interchangeable without physical verification.
+
+References: [Sanwa Denshi parts catalogue (JLF series, mounting size)](https://rs2006.co.jp/e/sanwaseimitsu/Sanwa2019.pdf), [Focus Attack JLF-P1 plate dimensions](https://support.focusattack.com/hc/en-us/articles/360015744451-Sanwa-JLF-P1-Mounting-Plate-Measurements), [Slagcoin joystick dimensions chart](https://www.slagcoin.com/joystick/chart.html).
+
+## Open decisions and blockers
 
 | ID | Question | Status |
 |---|---|---|
@@ -69,7 +75,7 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | OPEN-005 | Verify the SNES port supply voltage and current budget, decoupling, latch/clock electrical interface, and CD4021B timing details | Open; SNES-port power source confirmed, electrical limits and circuit implementation require verification |
 | OPEN-006 | Confirm final enclosure external dimensions after component layout and verify rear-center cable exit and strain-relief geometry | Open; nominal 400 mm × 300 mm footprint selected; ABS/ASA, two-piece screw-fastened construction, bottom-housing PCB mounting near the rear, four-corner PCB mounting, and rear-center cable exit selected |
 | OPEN-009 | Select the exact M3 PCB mounting-hole clearance diameter and matching standoff hardware | Open; M3 screw size confirmed |
-| OPEN-011 | Calculate the final bottom enclosure height after measuring the joystick body and completing the PCB/component stack-up | Open; height is intentionally deferred until the actual mechanical clearances are known |
+| OPEN-011 | Calculate the final bottom enclosure height after measuring the joystick body and completing the PCB/component stack-up | Open; use approximately 36 mm as a provisional Sanwa JLF plate-to-base reference for preliminary CAD only; actual SJ@JX body depth and the PCB/component stack-up must be verified before finalizing or manufacturing the enclosure |
 
 | OPEN-007 | Confirm exact SNES cable/plug pinout and conductor-to-PCB solder-pad mapping | Open; 3 metre cable length and direct-to-PCB soldering confirmed |
 | OPEN-008 | Confirm connector orientation and cable-side mating housings for all JST-XH connectors | Open |
@@ -120,4 +126,6 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 3.8 — Confirmed 40 mm center-to-center spacing between the upper and lower action-button rows.
 - 3.9 — Confirmed the joystick shaft center is 80 mm from the enclosure's left outer edge; its front-to-back position remained open.
 - 4.0 — Confirmed the joystick shaft center is 150 mm from the enclosure's front outer edge.
-- 4.1 — Confirmed that bottom enclosure height will be derived from actual SJ@JX joystick body depth and the PCB/component stack-up; no arbitrary height is selected before measurements.\n- 4.2 — Researched the Sanwa JLF-TP-8YT as the closest genuine Sanwa analogue. Recorded JLF reference values (85 × 40 mm mounting size, 95 × 53 × 1.6 mm plate outline, approximately 36 mm plate-to-base) separately from SJ@JX requirements; the differing mounting dimensions and unverified SJ@JX body depth remain explicit blockers.
+- 4.1 — Confirmed that bottom enclosure height will be derived from actual SJ@JX joystick body depth and the PCB/component stack-up; no arbitrary height is selected before measurements.
+- 4.2 — Researched the Sanwa JLF-TP-8YT as the closest genuine Sanwa analogue. Recorded JLF reference values (85 × 40 mm mounting size, 95 × 53 × 1.6 mm plate outline, approximately 36 mm plate-to-base) separately from SJ@JX requirements; the differing mounting dimensions and unverified SJ@JX body depth remain explicit blockers.
+- 4.3 — Approved approximately 36 mm Sanwa JLF plate-to-base depth as a provisional reference for preliminary CAD clearance only; actual SJ@JX body depth remains unverified and must be measured before final enclosure height or manufacturing release.
