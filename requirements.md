@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 1.7 | Status: requirements interview
+Revision 1.8 | Status: requirements interview
 
 This file is the requirements source of truth for OpenSNESJoystick. Requirement IDs remain stable. Only items explicitly confirmed by the user are treated as confirmed. Product details sourced from a user-supplied image or external listing are identified as such; unverified dimensions must not be treated as manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -34,14 +34,14 @@ This file is the requirements source of truth for OpenSNESJoystick. Requirement 
 |---|---|---|---|
 | PART-001 | Arcade pushbutton supplied by the user: [Amazon ASIN B07TLT65XG](https://www.amazon.com/dp/B07TLT65XG) | Selected; dimensions transcribed from user-supplied diagram | Diagram labels: 33 mm button-top diameter, 28 mm lower-body diameter, 40 mm overall height. User selected a nominal 28 mm panel mounting hole based on the lower-body dimension; physical fit and panel-thickness compatibility remain to be verified. |
 | PART-002 | Electrical connector shown on the selected pushbutton diagram | Resolved by user selection | Diagram labels terminals LED+, Button+, and LED-/Button-. The 2-pin harness uses Button+ and shared LED-/Button-; LED+ is left unconnected. Buttons are not illuminated. |
-| PART-003 | SJ@JX Sanwa-style arcade joystick supplied by the user: [Amazon ASIN B086ZRDWBH](https://www.amazon.com/dp/B086ZRDWBH) | Selected; exact mechanical mounting dimensions not verified | Available listing information identifies an 8-way, four-microswitch, Sanwa-style joystick with a 5-pin directional cable and interchangeable octagonal/circular restrictors. Do not assume the mounting plate pattern is identical to an original Sanwa JLF until verified. |
+| PART-003 | SJ@JX Sanwa-style arcade joystick supplied by the user: [Amazon ASIN B086ZRDWBH](https://www.amazon.com/dp/B086ZRDWBH) | Selected; partial mounting dimensions supplied by user | User supplied a 54 mm × 95 mm four-corner mounting pattern, center-to-center, with 95 mm front-to-back. User selected M3 mounting screws. Remaining mechanical dimensions and screw-hole clearance still need verification. Do not assume the mounting plate pattern is identical to an original Sanwa JLF. |
 
 ## Open decisions and blockers
 
 | ID | Question | Status |
 |---|---|---|
 | OPEN-001 | Verify that a nominal 28 mm panel mounting hole fits the selected B07TLT65XG pushbutton; confirm supported panel thickness and detailed body clearance | Open; provisional 28 mm cutout selected but must be fit-checked before manufacturing |
-| OPEN-002 | Obtain screw-hole diameter, shaft opening, mounting height, body depth, and panel thickness | Open; partial screw-location dimensions supplied; do not substitute Sanwa JLF dimensions |
+| OPEN-002 | Confirm M3 screw clearance-hole diameter, shaft opening, mounting height, body depth, and panel thickness | Open; 54 mm × 95 mm center-to-center spacing and M3 screw size supplied; do not substitute Sanwa JLF dimensions |
 | OPEN-003 | Confirm whether the supplied joystick's 5-pin cable connector mates directly with the specified PCB JST-XH 2.50 mm header; otherwise define an adapter harness | Open; connector housing and pitch are not yet verified |
 | OPEN-004 | Confirm mapping from the standard SNES serial sequence to the CD4021B parallel input pins, cascade direction, and serial output orientation | Open; blocks final schematic |
 | OPEN-005 | Confirm supply voltage, decoupling, SNES latch/clock electrical interface, and timing details for the CD4021B circuit | Open; blocks electrical design verification |
@@ -72,3 +72,4 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 1.5 — User supplied 54 mm × 95 mm for the four corner screw locations on the SJ@JX joystick. Units confirmed as millimetres; orientation and center-to-center interpretation remained open.
 - 1.6 — Confirmed that the 95 mm screw spacing runs front-to-back.
 - 1.7 — Confirmed that both 54 mm and 95 mm screw spacings are center-to-center.
+- 1.8 — Selected M3 screws for the SJ@JX joystick's four mounting points; clearance-hole diameter remains to be confirmed.
