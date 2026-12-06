@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 3.1 | Status: requirements interview
+Revision 3.2 | Status: requirements interview
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -26,7 +26,8 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | HW-011 | Use JST-XH 2.50 mm pitch for all eight 2-pin pushbutton connectors | Confirmed | Each pushbutton connector is a 2-position JST-XH compatible footprint with 2.50 mm pitch |
 | HW-012 | Wire the pushbuttons as switch-only inputs using Button+ and shared LED-/Button- terminals; leave LED+ unconnected | Confirmed | Each 2-pin harness connects only the button switch contacts; no LED supply is routed and the buttons are not illuminated |
 | HW-013 | Use a 3 metre permanently attached SNES controller cable | Confirmed | Cable length from enclosure exit to SNES plug is 3 metres |
-| HW-014 | Solder the permanently attached SNES cable conductors directly to the PCB | Confirmed | Cable conductors are soldered directly to dedicated PCB pads; no removable cable connector is used on the PCB |\n| HW-015 | Power the controller electronics directly from the SNES controller port | Confirmed | Controller receives its operating supply through the permanently attached SNES cable; no external power supply or battery is required |
+| HW-014 | Solder the permanently attached SNES cable conductors directly to the PCB | Confirmed | Cable conductors are soldered directly to dedicated PCB pads; no removable cable connector is used on the PCB |
+| HW-015 | Power the controller electronics directly from the SNES controller port | Confirmed | Controller receives its operating supply through the permanently attached SNES cable; no external power supply or battery is required |\n| HW-016 | Do not include additional reverse-polarity or overcurrent protection circuitry; keep the power circuit simple | Confirmed | No dedicated reverse-polarity or overcurrent protection components are included; supply limits, correct cable wiring, and required decoupling still must be verified |
 | PCB-001 | Create the electronics in KiCad | Confirmed | Editable KiCad schematic and PCB source are provided |
 | CAD-001 | Create a FreeCAD enclosure for the joystick | Confirmed | Editable FreeCAD source is provided with the project |
 | CAD-002 | Design the enclosure for 3D printing in ABS or ASA | Confirmed | Enclosure geometry is designed with ABS/ASA printing in mind; final print orientation, wall thicknesses, clearances, and material choice are documented before manufacture |
@@ -96,4 +97,5 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 2.7 — Confirmed PCB placement near the rear of the bottom housing, away from the joystick mechanism.
 - 2.8 — Confirmed the permanently attached SNES cable exits at the rear center of the enclosure.
 - 2.9 — Confirmed a 3 metre permanently attached SNES controller cable.
-- 3.0 — Confirmed the SNES cable conductors are soldered directly to the PCB; exact cable pinout and pad mapping remain open.\n- 3.1 — Confirmed the controller is powered directly from the SNES controller port; supply voltage/current limits and power circuitry remain to be verified.
+- 3.0 — Confirmed the SNES cable conductors are soldered directly to the PCB; exact cable pinout and pad mapping remain open.
+- 3.1 — Confirmed the controller is powered directly from the SNES controller port; supply voltage/current limits and power circuitry remain to be verified.\n- 3.2 — Confirmed a simple power circuit without dedicated reverse-polarity or overcurrent protection; electrical limits, correct wiring, and decoupling still require verification.
