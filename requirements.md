@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 0.2 | Status: requirements interview
+Revision 0.3 | Status: requirements interview
 
 This file is the requirements source of truth for OpenSNESJoystick. Requirement IDs remain stable. Only items explicitly confirmed by the user are treated as confirmed. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -13,7 +13,7 @@ This file is the requirements source of truth for OpenSNESJoystick. Requirement 
 | UX-002 | Provide six action buttons: A, B, X, Y, L, R | Confirmed | All six controls are present and mapped to the corresponding SNES inputs |
 | UX-003 | Provide Start and Select buttons | Confirmed | Both controls are present and mapped to the corresponding SNES inputs |
 | HW-001 | Use an 8-way microswitch arcade joystick | Confirmed | Four directional switch inputs represent Up, Down, Left, and Right, including diagonal combinations |
-| HW-002 | Connect the joystick through a 5-pin JST header on the PCB | Confirmed | PCB includes a 5-position JST header for joystick wiring; exact pin order remains open |\n| HW-003 | Use a JST-XH 5-position header with 2.50 mm pitch for the joystick connection | Confirmed | PCB footprint and mating harness are JST-XH compatible, 5 positions, 2.50 mm pitch |
+| HW-002 | Connect the joystick through a 5-pin JST header on the PCB | Confirmed | PCB includes a 5-position JST header for joystick wiring; exact pin order remains open |\n| HW-003 | Use a JST-XH 5-position header with 2.50 mm pitch for the joystick connection | Confirmed | PCB footprint and mating harness are JST-XH compatible, 5 positions, 2.50 mm pitch |\n| HW-004 | Use this joystick connector pinout: pin 1 GND, pin 2 UP, pin 3 DOWN, pin 4 LEFT, pin 5 RIGHT | Confirmed | PCB silkscreen, schematic, and harness documentation consistently identify the five signals in this order |
 | CAD-001 | Create a FreeCAD enclosure for the joystick | Confirmed | Editable FreeCAD source is provided with the project |
 | PCB-001 | Design the electronics in KiCad | Confirmed | Editable KiCad schematic and PCB source are provided |
 | DOC-001 | Maintain this root requirements.md as the project requirements source of truth | Confirmed | Update requirement status, acceptance criteria, open decisions, verification, and revision history as the project evolves |
@@ -28,11 +28,11 @@ No additional design choices have been approved yet. Any implementation proposal
 |---|---|---|
 | OPEN-001 | Which JST connector series and pitch should be used for the 5-pin joystick header? | Open |
 | OPEN-001 | What is the exact joystick connector pin order (GND, Up, Down, Left, Right)? | Open |
-| OPEN-002 | Which SNES controller connector/cable implementation should be used? | Open |
-| OPEN-003 | What electrical architecture and components will implement the SNES controller protocol? | Open |
-| OPEN-004 | What exact button switch sizes and mounting style should the enclosure support? | Open |
-| OPEN-005 | What joystick mounting pattern and panel thickness are required? | Open |
-| OPEN-006 | What enclosure dimensions, materials, and assembly method are preferred? | Open |
+| OPEN-001 | Which SNES controller connector/cable implementation should be used? | Open |
+| OPEN-002 | What electrical architecture and components will implement the SNES controller protocol? | Open |
+| OPEN-003 | What exact button switch sizes and mounting style should the enclosure support? | Open |
+| OPEN-004 | What joystick mounting pattern and panel thickness are required? | Open |
+| OPEN-005 | What enclosure dimensions, materials, and assembly method are preferred? | Open |
 
 ## Verification status
 
@@ -40,4 +40,4 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 
 ## Change history
 
-- 0.1 — Initial requirements baseline created from the user's confirmed interview answers: direct original-SNES connection; arcade-style layout; A/B/X/Y/L/R plus Start/Select; 8-way microswitch joystick; 5-pin JST joystick header; KiCad PCB and FreeCAD enclosure deliverables.\n- 0.2 — Confirmed JST-XH, 5-position, 2.50 mm pitch for the joystick header. Exact signal pin order remains open.
+- 0.1 — Initial requirements baseline created from the user's confirmed interview answers: direct original-SNES connection; arcade-style layout; A/B/X/Y/L/R plus Start/Select; 8-way microswitch joystick; 5-pin JST joystick header; KiCad PCB and FreeCAD enclosure deliverables.\n- 0.2 — Confirmed JST-XH, 5-position, 2.50 mm pitch for the joystick header. Exact signal pin order remained open.\n- 0.3 — Confirmed joystick header pinout: 1 GND, 2 UP, 3 DOWN, 4 LEFT, 5 RIGHT.
