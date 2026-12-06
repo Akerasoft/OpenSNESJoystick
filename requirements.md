@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 3.3 | Status: requirements interview
+Revision 3.4 | Status: requirements interview
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -12,7 +12,7 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | UX-001 | Use an arcade-style control layout | Confirmed | Enclosure has one joystick position, six action-button positions, and Start/Select positions |
 | UX-002 | Provide six action buttons: A, B, X, Y, L, R | Confirmed | All six controls are present and mapped to the corresponding SNES inputs |
 | UX-003 | Provide Start and Select buttons | Confirmed | Both controls are present and mapped to the corresponding SNES inputs |
-| UX-004 | Place the joystick on the left, six action buttons on the right, and Start/Select above the action buttons | Confirmed | Top-panel layout follows this left/right/upper arrangement |
+| UX-004 | Place the joystick on the left, six action buttons on the right, and Start/Select above the action buttons | Confirmed | Top-panel layout follows this left/right/upper arrangement |\n| UX-005 | Arrange the six action buttons in two rows: Y, X, L across the top and B, A, R across the bottom | Confirmed | Viewed from the front of the controller, the upper action-button row is Y/X/L from left to right and the lower row is B/A/R from left to right |
 | HW-001 | Use an 8-way microswitch arcade joystick | Confirmed | Four directional switch inputs represent Up, Down, Left, and Right, including diagonal combinations |
 | HW-002 | Connect the joystick through a 5-pin JST-XH header, 2.50 mm pitch | Confirmed | PCB includes a 5-position JST-XH compatible footprint and harness |
 | HW-003 | Use this joystick connector pinout: pin 1 GND, pin 2 UP, pin 3 DOWN, pin 4 LEFT, pin 5 RIGHT | Confirmed | PCB silkscreen, schematic, and harness documentation consistently identify the five signals in this order |
@@ -28,7 +28,8 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | HW-013 | Use a 3 metre permanently attached SNES controller cable | Confirmed | Cable length from enclosure exit to SNES plug is 3 metres |
 | HW-014 | Solder the permanently attached SNES cable conductors directly to the PCB | Confirmed | Cable conductors are soldered directly to dedicated PCB pads; no removable cable connector is used on the PCB |
 | HW-015 | Power the controller electronics directly from the SNES controller port | Confirmed | Controller receives its operating supply through the permanently attached SNES cable; no external power supply or battery is required |
-| HW-016 | Do not include additional reverse-polarity or overcurrent protection circuitry; keep the power circuit simple | Confirmed | No dedicated reverse-polarity or overcurrent protection components are included; supply limits, correct cable wiring, and required decoupling still must be verified |\n| HW-017 | Do not include a power indicator LED | Confirmed | No dedicated power-status LED is fitted to the enclosure or PCB |
+| HW-016 | Do not include additional reverse-polarity or overcurrent protection circuitry; keep the power circuit simple | Confirmed | No dedicated reverse-polarity or overcurrent protection components are included; supply limits, correct cable wiring, and required decoupling still must be verified |
+| HW-017 | Do not include a power indicator LED | Confirmed | No dedicated power-status LED is fitted to the enclosure or PCB |
 | PCB-001 | Create the electronics in KiCad | Confirmed | Editable KiCad schematic and PCB source are provided |
 | CAD-001 | Create a FreeCAD enclosure for the joystick | Confirmed | Editable FreeCAD source is provided with the project |
 | CAD-002 | Design the enclosure for 3D printing in ABS or ASA | Confirmed | Enclosure geometry is designed with ABS/ASA printing in mind; final print orientation, wall thicknesses, clearances, and material choice are documented before manufacture |
@@ -100,4 +101,5 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 2.9 — Confirmed a 3 metre permanently attached SNES controller cable.
 - 3.0 — Confirmed the SNES cable conductors are soldered directly to the PCB; exact cable pinout and pad mapping remain open.
 - 3.1 — Confirmed the controller is powered directly from the SNES controller port; supply voltage/current limits and power circuitry remain to be verified.
-- 3.2 — Confirmed a simple power circuit without dedicated reverse-polarity or overcurrent protection; electrical limits, correct wiring, and decoupling still require verification.\n- 3.3 — Confirmed no dedicated power indicator LED.
+- 3.2 — Confirmed a simple power circuit without dedicated reverse-polarity or overcurrent protection; electrical limits, correct wiring, and decoupling still require verification.
+- 3.3 — Confirmed no dedicated power indicator LED.\n- 3.4 — Confirmed the custom six-button layout: Y/X/L across the top row and B/A/R across the bottom row.
