@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 1.8 | Status: requirements interview
+Revision 1.9 | Status: requirements interview
 
 This file is the requirements source of truth for OpenSNESJoystick. Requirement IDs remain stable. Only items explicitly confirmed by the user are treated as confirmed. Product details sourced from a user-supplied image or external listing are identified as such; unverified dimensions must not be treated as manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -25,7 +25,7 @@ This file is the requirements source of truth for OpenSNESJoystick. Requirement 
 | HW-011 | Use JST-XH 2.50 mm pitch for all eight 2-pin pushbutton connectors | Confirmed | Each pushbutton connector is a 2-position JST-XH compatible footprint with 2.50 mm pitch |
 | HW-012 | Wire the pushbuttons as switch-only inputs using Button+ and shared LED-/Button- terminals; leave LED+ unconnected | Confirmed | Each 2-pin harness connects only the button switch contacts; no LED supply is routed and the buttons are not illuminated |
 | PCB-001 | Create the electronics in KiCad | Confirmed | Editable KiCad schematic and PCB source are provided |
-| CAD-001 | Create a FreeCAD enclosure for the joystick | Confirmed | Editable FreeCAD source is provided with the project |
+| CAD-001 | Create a FreeCAD enclosure for the joystick | Confirmed | Editable FreeCAD source is provided with the project |\n| CAD-002 | Design the enclosure for 3D printing in ABS or ASA | Confirmed | Enclosure geometry is designed with ABS/ASA printing in mind; final print orientation, wall thicknesses, clearances, and material choice are documented before manufacture |
 | DOC-001 | Maintain this root requirements.md as the project requirements source of truth | Confirmed | Update requirement status, acceptance criteria, open decisions, verification, and revision history as the project evolves |
 
 ## Selected parts and dimensional references
@@ -45,7 +45,7 @@ This file is the requirements source of truth for OpenSNESJoystick. Requirement 
 | OPEN-003 | Confirm whether the supplied joystick's 5-pin cable connector mates directly with the specified PCB JST-XH 2.50 mm header; otherwise define an adapter harness | Open; connector housing and pitch are not yet verified |
 | OPEN-004 | Confirm mapping from the standard SNES serial sequence to the CD4021B parallel input pins, cascade direction, and serial output orientation | Open; blocks final schematic |
 | OPEN-005 | Confirm supply voltage, decoupling, SNES latch/clock electrical interface, and timing details for the CD4021B circuit | Open; blocks electrical design verification |
-| OPEN-006 | Define enclosure dimensions, materials, assembly method, and preferred cable exit location | Open |
+| OPEN-006 | Define enclosure dimensions, assembly method, and preferred cable exit location | Open; ABS/ASA material family selected |
 | OPEN-007 | Confirm exact SNES cable/plug pinout and cable length | Open |
 | OPEN-008 | Confirm connector orientation and cable-side mating housings for all JST-XH connectors | Open |
 
@@ -72,4 +72,4 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 1.5 — User supplied 54 mm × 95 mm for the four corner screw locations on the SJ@JX joystick. Units confirmed as millimetres; orientation and center-to-center interpretation remained open.
 - 1.6 — Confirmed that the 95 mm screw spacing runs front-to-back.
 - 1.7 — Confirmed that both 54 mm and 95 mm screw spacings are center-to-center.
-- 1.8 — Selected M3 screws for the SJ@JX joystick's four mounting points; clearance-hole diameter remains to be confirmed.
+- 1.8 — Selected M3 screws for the SJ@JX joystick's four mounting points; clearance-hole diameter remains to be confirmed.\n- 1.9 — Selected ABS/ASA as the intended 3D-printing material family for the enclosure.
