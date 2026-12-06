@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 2.9 | Status: requirements interview
+Revision 3.0 | Status: requirements interview
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -24,7 +24,8 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | HW-009 | Use the standard SNES serial button order: B, Y, Select, Start, Up, Down, Left, Right, A, X, L, R, followed by four logic-high unused positions | Confirmed | Shift-register parallel-input mapping and serialized output order match the standard 16-position SNES controller data sequence |
 | HW-010 | Provide individual 2-pin JST connectors for the eight pushbuttons (A, B, X, Y, L, R, Start, Select) | Confirmed | PCB provides one two-position JST connector per pushbutton |
 | HW-011 | Use JST-XH 2.50 mm pitch for all eight 2-pin pushbutton connectors | Confirmed | Each pushbutton connector is a 2-position JST-XH compatible footprint with 2.50 mm pitch |
-| HW-012 | Wire the pushbuttons as switch-only inputs using Button+ and shared LED-/Button- terminals; leave LED+ unconnected | Confirmed | Each 2-pin harness connects only the button switch contacts; no LED supply is routed and the buttons are not illuminated |\n| HW-013 | Use a 3 metre permanently attached SNES controller cable | Confirmed | Cable length from enclosure exit to SNES plug is 3 metres |
+| HW-012 | Wire the pushbuttons as switch-only inputs using Button+ and shared LED-/Button- terminals; leave LED+ unconnected | Confirmed | Each 2-pin harness connects only the button switch contacts; no LED supply is routed and the buttons are not illuminated |
+| HW-013 | Use a 3 metre permanently attached SNES controller cable | Confirmed | Cable length from enclosure exit to SNES plug is 3 metres |\n| HW-014 | Solder the permanently attached SNES cable conductors directly to the PCB | Confirmed | Cable conductors are soldered directly to dedicated PCB pads; no removable cable connector is used on the PCB |
 | PCB-001 | Create the electronics in KiCad | Confirmed | Editable KiCad schematic and PCB source are provided |
 | CAD-001 | Create a FreeCAD enclosure for the joystick | Confirmed | Editable FreeCAD source is provided with the project |
 | CAD-002 | Design the enclosure for 3D printing in ABS or ASA | Confirmed | Enclosure geometry is designed with ABS/ASA printing in mind; final print orientation, wall thicknesses, clearances, and material choice are documented before manufacture |
@@ -56,7 +57,7 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | OPEN-005 | Confirm supply voltage, decoupling, SNES latch/clock electrical interface, and timing details for the CD4021B circuit | Open; blocks electrical design verification |
 | OPEN-006 | Confirm final enclosure external dimensions after component layout and verify rear-center cable exit and strain-relief geometry | Open; nominal 400 mm × 300 mm footprint selected; ABS/ASA, two-piece screw-fastened construction, bottom-housing PCB mounting near the rear, four-corner PCB mounting, and rear-center cable exit selected |
 | OPEN-009 | Select the exact M3 PCB mounting-hole clearance diameter and matching standoff hardware | Open; M3 screw size confirmed |
-| OPEN-007 | Confirm exact SNES cable/plug pinout and cable length | Open |
+| OPEN-007 | Confirm exact SNES cable/plug pinout and conductor-to-PCB solder-pad mapping | Open; 3 metre cable length and direct-to-PCB soldering confirmed |
 | OPEN-008 | Confirm connector orientation and cable-side mating housings for all JST-XH connectors | Open |
 
 ## Verification status
@@ -92,4 +93,6 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 2.5 — Confirmed M3 screws for the four PCB mounting points; exact clearance-hole diameter and matching standoff hardware remain open.
 - 2.6 — Confirmed a single rectangular PCB containing all electronics and connectors.
 - 2.7 — Confirmed PCB placement near the rear of the bottom housing, away from the joystick mechanism.
-- 2.8 — Confirmed the permanently attached SNES cable exits at the rear center of the enclosure.\n- 2.9 — Confirmed a 3 metre permanently attached SNES controller cable.
+- 2.8 — Confirmed the permanently attached SNES cable exits at the rear center of the enclosure.
+- 2.9 — Confirmed a 3 metre permanently attached SNES controller cable.
+- 3.0 — Confirmed the SNES cable conductors are soldered directly to the PCB; exact cable pinout and pad mapping remain open.
