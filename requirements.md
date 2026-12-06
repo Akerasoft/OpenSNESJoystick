@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 4.3 | Status: requirements interview
+Revision 4.4 | Status: requirements interview
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -44,7 +44,7 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | CAD-004 | Use a large enclosure footprint with nominal external dimensions of 400 mm × 300 mm | Confirmed | Initial CAD envelope targets 400 mm width × 300 mm depth; dimensions are nominal and may be adjusted only with user approval if component fit or clearances require it |
 | CAD-005 | Mount the electronics PCB inside the bottom housing using screws and PCB standoffs | Confirmed | PCB is secured to standoffs in the lower enclosure and can be accessed when the top panel is removed |
 | CAD-006 | Route the permanently attached SNES cable through an exit at the rear center of the enclosure | Confirmed | Enclosure includes a rear-center cable exit with suitable strain relief and clearance |
-| CAD-007 | Derive the bottom enclosure height from the measured joystick body depth and the PCB/component stack-up rather than selecting an arbitrary fixed height | Confirmed | Final internal height clears the actual joystick mechanism, PCB and mounted components, connectors, wiring, and required assembly access; external height is set after those dimensions are verified |
+| CAD-007 | Derive the bottom enclosure height from the measured joystick body depth and the PCB/component stack-up rather than selecting an arbitrary fixed height | Confirmed | Final internal height clears the actual joystick mechanism, PCB and mounted components, connectors, wiring, and required assembly access; external height is set after those dimensions are verified |\n| CAD-008 | Use a nominal 5 mm top panel with reinforcement ribs on the underside | Confirmed | Top panel has a 5 mm nominal control surface and underside ribs to reinforce the joystick mounting area; rib dimensions remain a design detail to be validated in CAD |
 | PCB-002 | Provide four corner mounting holes on the PCB for screw-and-standoff mounting using M3 screws | Confirmed | PCB layout includes four corner mounting holes sized for M3 screw clearance; exact hole diameter and positions are finalized against the board outline and enclosure standoffs |
 | PCB-003 | Implement all electronics and connectors on one rectangular PCB | Confirmed | One rectangular KiCad PCB contains the shift-register circuit, control input circuitry, joystick header, button connectors, and SNES cable connection |
 | PCB-004 | Position the PCB near the rear of the bottom housing, away from the joystick mechanism | Confirmed | PCB placement in the enclosure CAD and assembly documentation keeps the board clear of the joystick body, switches, and moving mechanism |
@@ -68,8 +68,8 @@ References: [Sanwa Denshi parts catalogue (JLF series, mounting size)](https://r
 
 | ID | Question | Status |
 |---|---|---|
-| OPEN-001 | Verify that a nominal 28 mm panel mounting hole fits the selected B07TLT65XG pushbutton; confirm supported panel thickness and detailed body clearance | Open; provisional 28 mm cutout selected but must be fit-checked before manufacturing |
-| OPEN-002 | Confirm M3 screw clearance-hole diameter, shaft opening, mounting height, actual SJ@JX body depth from the panel mounting surface to the lowest joystick component, and panel thickness | Open; 54 mm × 95 mm center-to-center spacing and M3 screw size supplied. Sanwa JLF reference plate-to-base dimension is approximately 36 mm, but this must not be assumed for SJ@JX |
+| OPEN-001 | Verify that a nominal 28 mm panel mounting hole fits the selected B07TLT65XG pushbutton in the 5 mm reinforced top panel; confirm supported panel thickness and detailed body clearance | Open; nominal 28 mm cutout and 5 mm panel selected, physical fit still requires verification |
+| OPEN-002 | Confirm M3 screw clearance-hole diameter, shaft opening, mounting height, actual SJ@JX body depth from the panel mounting surface to the lowest joystick component, and compatibility with the selected 5 mm panel thickness | Open; 54 mm × 95 mm center-to-center spacing and M3 screw size supplied. Sanwa JLF reference plate-to-base dimension is approximately 36 mm, but this must not be assumed for SJ@JX |
 | OPEN-003 | Confirm whether the supplied joystick's 5-pin cable connector mates directly with the specified PCB JST-XH 2.50 mm header; otherwise define an adapter harness | Open; connector housing and pitch are not yet verified |
 | OPEN-004 | Confirm mapping from the standard SNES serial sequence to the CD4021B parallel input pins, cascade direction, and serial output orientation | Open; blocks final schematic |
 | OPEN-005 | Verify the SNES port supply voltage and current budget, decoupling, latch/clock electrical interface, and CD4021B timing details | Open; SNES-port power source confirmed, electrical limits and circuit implementation require verification |
@@ -128,4 +128,4 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 4.0 — Confirmed the joystick shaft center is 150 mm from the enclosure's front outer edge.
 - 4.1 — Confirmed that bottom enclosure height will be derived from actual SJ@JX joystick body depth and the PCB/component stack-up; no arbitrary height is selected before measurements.
 - 4.2 — Researched the Sanwa JLF-TP-8YT as the closest genuine Sanwa analogue. Recorded JLF reference values (85 × 40 mm mounting size, 95 × 53 × 1.6 mm plate outline, approximately 36 mm plate-to-base) separately from SJ@JX requirements; the differing mounting dimensions and unverified SJ@JX body depth remain explicit blockers.
-- 4.3 — Approved approximately 36 mm Sanwa JLF plate-to-base depth as a provisional reference for preliminary CAD clearance only; actual SJ@JX body depth remains unverified and must be measured before final enclosure height or manufacturing release.
+- 4.3 — Approved approximately 36 mm Sanwa JLF plate-to-base depth as a provisional reference for preliminary CAD clearance only; actual SJ@JX body depth remains unverified and must be measured before final enclosure height or manufacturing release.\n- 4.4 — Confirmed a nominal 5 mm top panel with underside reinforcement ribs. Exact rib dimensions and fit of the selected SJ@JX joystick and B07TLT65XG buttons through the 5 mm panel remain subject to CAD and physical verification.
