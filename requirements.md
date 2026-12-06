@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 2.5 | Status: requirements interview
+Revision 2.6 | Status: requirements interview
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -31,7 +31,7 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | CAD-003 | Use a two-piece enclosure with a removable top panel and separate bottom housing, secured with screws | Confirmed | Top panel can be detached from the bottom housing using screws for access to controls and electronics |
 | CAD-004 | Use a large enclosure footprint with nominal external dimensions of 400 mm × 300 mm | Confirmed | Initial CAD envelope targets 400 mm width × 300 mm depth; dimensions are nominal and may be adjusted only with user approval if component fit or clearances require it |
 | CAD-005 | Mount the electronics PCB inside the bottom housing using screws and PCB standoffs | Confirmed | PCB is secured to standoffs in the lower enclosure and can be accessed when the top panel is removed |
-| PCB-002 | Provide four corner mounting holes on the PCB for screw-and-standoff mounting using M3 screws | Confirmed | PCB layout includes four corner mounting holes sized for M3 screw clearance; exact hole diameter and positions are finalized against the board outline and enclosure standoffs |
+| PCB-002 | Provide four corner mounting holes on the PCB for screw-and-standoff mounting using M3 screws | Confirmed | PCB layout includes four corner mounting holes sized for M3 screw clearance; exact hole diameter and positions are finalized against the board outline and enclosure standoffs |\n| PCB-003 | Implement all electronics and connectors on one rectangular PCB | Confirmed | One rectangular KiCad PCB contains the shift-register circuit, control input circuitry, joystick header, button connectors, and SNES cable connection |
 | DOC-001 | Maintain this root requirements.md as the project requirements source of truth | Confirmed | Update requirement status, acceptance criteria, open decisions, verification, and revision history as the project evolves |
 
 ## Selected parts and dimensional references
@@ -86,4 +86,4 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 2.2 — Confirmed control placement: joystick on the left, six action buttons on the right, and Start/Select above the action-button group.
 - 2.3 — Confirmed electronics PCB mounting inside the bottom housing using screws and PCB standoffs.
 - 2.4 — Confirmed four corner PCB mounting holes; screw size and hole diameter remained open.
-- 2.5 — Confirmed M3 screws for the four PCB mounting points; exact clearance-hole diameter and matching standoff hardware remain open.
+- 2.5 — Confirmed M3 screws for the four PCB mounting points; exact clearance-hole diameter and matching standoff hardware remain open.\n- 2.6 — Confirmed a single rectangular PCB containing all electronics and connectors.
