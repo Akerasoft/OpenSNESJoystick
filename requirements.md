@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 1.5 | Status: requirements interview
+Revision 1.6 | Status: requirements interview
 
 This file is the requirements source of truth for OpenSNESJoystick. Requirement IDs remain stable. Only items explicitly confirmed by the user are treated as confirmed. Product details sourced from a user-supplied image or external listing are identified as such; unverified dimensions must not be treated as manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -41,7 +41,7 @@ This file is the requirements source of truth for OpenSNESJoystick. Requirement 
 | ID | Question | Status |
 |---|---|---|
 | OPEN-001 | Verify that a nominal 28 mm panel mounting hole fits the selected B07TLT65XG pushbutton; confirm supported panel thickness and detailed body clearance | Open; provisional 28 mm cutout selected but must be fit-checked before manufacturing |
-| OPEN-002 | Confirm whether the supplied 54 mm × 95 mm screw-location dimensions are center-to-center and identify which dimension runs front-to-back; obtain screw-hole diameter, shaft opening, mounting height, body depth, and panel thickness | Open; partial screw-location dimensions supplied; do not substitute Sanwa JLF dimensions |
+| OPEN-002 | Confirm whether the supplied 54 mm × 95 mm screw-location dimensions are center-to-center; obtain screw-hole diameter, shaft opening, mounting height, body depth, and panel thickness | Open; partial screw-location dimensions supplied; do not substitute Sanwa JLF dimensions |
 | OPEN-003 | Confirm whether the supplied joystick's 5-pin cable connector mates directly with the specified PCB JST-XH 2.50 mm header; otherwise define an adapter harness | Open; connector housing and pitch are not yet verified |
 | OPEN-004 | Confirm mapping from the standard SNES serial sequence to the CD4021B parallel input pins, cascade direction, and serial output orientation | Open; blocks final schematic |
 | OPEN-005 | Confirm supply voltage, decoupling, SNES latch/clock electrical interface, and timing details for the CD4021B circuit | Open; blocks electrical design verification |
@@ -69,4 +69,5 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 1.2 — Confirmed switch-only wiring on 2-pin JST-XH: Button+ and shared LED-/Button-; LED+ remains unconnected.
 - 1.3 — Selected a nominal 28 mm panel mounting hole for the arcade buttons based on the diagram's 28 mm lower-body dimension; physical fit and panel-thickness compatibility remain to be verified.
 - 1.4 — Recorded selected SJ@JX Sanwa-style joystick (ASIN B086ZRDWBH), with four microswitches, 8-way operation, and a 5-pin directional cable. Exact mounting pattern and mating connector remain open.
-- 1.5 — User supplied 54 mm × 95 mm for the four corner screw locations on the SJ@JX joystick. Units confirmed as millimetres; center-to-center interpretation and orientation remain open.
+- 1.5 — User supplied 54 mm × 95 mm for the four corner screw locations on the SJ@JX joystick. Units confirmed as millimetres; orientation and center-to-center interpretation remained open.
+- 1.6 — Confirmed that the 95 mm screw spacing runs front-to-back. Whether the dimensions are center-to-center remains open.
