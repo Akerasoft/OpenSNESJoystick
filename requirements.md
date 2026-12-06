@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 1.2 | Status: requirements interview
+Revision 1.3 | Status: requirements interview
 
 This file is the requirements source of truth for OpenSNESJoystick. Requirement IDs remain stable. Only items explicitly confirmed by the user are treated as confirmed. Selected parts whose mechanical details have not been fully verified remain marked as pending verification. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -31,7 +31,7 @@ This file is the requirements source of truth for OpenSNESJoystick. Requirement 
 
 | ID | Selected part / reference | Status | Details and verification |
 |---|---|---|---|
-| PART-001 | Arcade pushbutton product supplied by the user: [Amazon ASIN B07TLT65XG](https://www.amazon.com/dp/B07TLT65XG) | Selected; dimensions transcribed from user-supplied product diagram | Diagram labels: 33 mm button-top diameter, 28 mm lower-body diameter, 40 mm overall height. The 28 mm dimension is not yet confirmed as the required panel cutout diameter. |
+| PART-001 | Arcade pushbutton product supplied by the user: [Amazon ASIN B07TLT65XG](https://www.amazon.com/dp/B07TLT65XG) | Selected; dimensions transcribed from user-supplied product diagram | Diagram labels: 33 mm button-top diameter, 28 mm lower-body diameter, 40 mm overall height. User selected a nominal 28 mm panel mounting hole based on the lower-body dimension; fit remains to be verified against the physical button. |
 | PART-002 | Electrical connector shown on the selected button's supplied diagram | Resolved by user selection | Three terminals are labelled LED+, Button+, and LED-/Button-. The 2-pin harness uses Button+ and shared LED-/Button-; LED+ is left unconnected. |
 
 ## Proposed design choices and derived requirements
@@ -42,9 +42,9 @@ No additional design choices have been approved. Any implementation proposal mus
 
 | ID | Question | Status |
 |---|---|---|
-| OPEN-001 | Verify the selected B07TLT65XG pushbutton panel cutout diameter, supported panel thickness, and detailed body clearance | Open; blocks final button mounting geometry and enclosure depth |
+| OPEN-001 | Verify that a nominal 28 mm panel mounting hole fits the selected B07TLT65XG button; confirm supported panel thickness and detailed body clearance | Open; provisional 28 mm cutout selected but must be fit-checked before manufacturing |
 
-| OPEN-002 | Confirm whether the diagram's 28 mm dimension is the required panel mounting-hole diameter or only the lower-body outside diameter | Open; blocks final button cutouts |\n| OPEN-003 | Select the exact joystick model and verify its mounting-hole pattern, mounting height, body depth, and panel thickness | Open; blocks final joystick mounting geometry |
+\n| OPEN-003 | Select the exact joystick model and verify its mounting-hole pattern, mounting height, body depth, and panel thickness | Open; blocks final joystick mounting geometry |
 | OPEN-004 | Confirm mapping from the standard SNES serial sequence to the CD4021B parallel input pins, cascade direction, and serial output orientation | Open; blocks final schematic |
 | OPEN-005 | Confirm supply voltage, decoupling, SNES latch/clock electrical interface, and timing details for the CD4021B circuit | Open; blocks electrical design verification |
 | OPEN-006 | Define enclosure dimensions, materials, assembly method, and preferred cable exit location | Open |
@@ -67,4 +67,4 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 0.8 — Confirmed standard SNES serial order and individual 2-pin JST connectors for the eight pushbuttons.
 - 0.9 — Confirmed JST-XH 2.50 mm pitch for all eight 2-pin pushbutton connectors.
 - 1.0 — Recorded selected Amazon pushbutton product (ASIN B07TLT65XG); dimensions awaited.
-- 1.1 — Recorded dimensions from the user-supplied button diagram: 33 mm top, 28 mm lower body, 40 mm overall height. Recorded the diagram's three terminals (LED+, Button+, LED-/Button-).\n- 1.2 — Confirmed switch-only wiring on 2-pin JST-XH: Button+ and shared LED-/Button-; LED+ remains unconnected, so button illumination is not used.
+- 1.1 — Recorded dimensions from the user-supplied button diagram: 33 mm top, 28 mm lower body, 40 mm overall height. Recorded the diagram's three terminals (LED+, Button+, LED-/Button-).\n- 1.2 — Confirmed switch-only wiring on 2-pin JST-XH: Button+ and shared LED-/Button-; LED+ remains unconnected, so button illumination is not used.\n- 1.3 — Selected a nominal 28 mm panel mounting hole for the arcade buttons based on the diagram's 28 mm lower-body dimension; physical fit and panel-thickness compatibility remain to be verified.
