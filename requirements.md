@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 3.7 | Status: requirements interview
+Revision 3.8 | Status: requirements interview
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -15,7 +15,8 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | UX-004 | Place the joystick on the left, six action buttons on the right, and Start/Select above the action buttons | Confirmed | Top-panel layout follows this left/right/upper arrangement |
 | UX-005 | Arrange the six action buttons in two rows: Y, X, L across the top and B, A, R across the bottom | Confirmed | Viewed from the front of the controller, the upper action-button row is Y/X/L from left to right and the lower row is B/A/R from left to right |
 | UX-006 | Place Start and Select horizontally above the six action buttons | Confirmed | Start and Select are positioned as a horizontal pair above the action-button group |
-| UX-007 | Use the same arcade pushbutton model and size for Start and Select as for the six action buttons | Confirmed | All eight positions use the selected B07TLT65XG arcade pushbutton model; nominal 33 mm caps and 28 mm panel cutouts apply, with physical fit still requiring verification |\n| UX-008 | Use 40 mm center-to-center spacing between adjacent action buttons | Confirmed | Adjacent buttons in the two-row Y/X/L and B/A/R action-button group are positioned on 40 mm center spacing; final layout maintains this pitch unless a documented geometric conflict is raised for approval |
+| UX-007 | Use the same arcade pushbutton model and size for Start and Select as for the six action buttons | Confirmed | All eight positions use the selected B07TLT65XG arcade pushbutton model; nominal 33 mm caps and 28 mm panel cutouts apply, with physical fit still requiring verification |
+| UX-008 | Use 40 mm center-to-center spacing between adjacent action buttons | Confirmed | Adjacent buttons in the two-row Y/X/L and B/A/R action-button group are positioned on 40 mm center spacing; final layout maintains this pitch unless a documented geometric conflict is raised for approval |\n| UX-009 | Use 40 mm center-to-center spacing between the upper and lower action-button rows | Confirmed | Vertical pitch between the Y/X/L and B/A/R rows is 40 mm center-to-center |
 | HW-001 | Use an 8-way microswitch arcade joystick | Confirmed | Four directional switch inputs represent Up, Down, Left, and Right, including diagonal combinations |
 | HW-002 | Connect the joystick through a 5-pin JST-XH header, 2.50 mm pitch | Confirmed | PCB includes a 5-position JST-XH compatible footprint and harness |
 | HW-003 | Use this joystick connector pinout: pin 1 GND, pin 2 UP, pin 3 DOWN, pin 4 LEFT, pin 5 RIGHT | Confirmed | PCB silkscreen, schematic, and harness documentation consistently identify the five signals in this order |
@@ -108,4 +109,5 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 3.3 — Confirmed no dedicated power indicator LED.
 - 3.4 — Confirmed the custom six-button layout: Y/X/L across the top row and B/A/R across the bottom row.
 - 3.5 — Confirmed Start and Select are positioned horizontally above the six action buttons.
-- 3.6 — Confirmed Start and Select use the same selected arcade pushbutton model and size as the six action buttons; all eight button positions use identical hardware.\n- 3.7 — Confirmed 40 mm center-to-center spacing between adjacent action buttons.
+- 3.6 — Confirmed Start and Select use the same selected arcade pushbutton model and size as the six action buttons; all eight button positions use identical hardware.
+- 3.7 — Confirmed 40 mm center-to-center spacing between adjacent action buttons.\n- 3.8 — Confirmed 40 mm center-to-center spacing between the upper and lower action-button rows.
