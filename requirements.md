@@ -1,8 +1,8 @@
 # OpenSNESJoystick — Requirements
 
-Revision 2.1 | Status: requirements interview
+Revision 2.2 | Status: requirements interview
 
-This file is the requirements source of truth for OpenSNESJoystick. Requirement IDs remain stable. Only items explicitly confirmed by the user are treated as confirmed. Product details sourced from a user-supplied image or external listing are identified as such; unverified dimensions must not be treated as manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
+This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
 ## Confirmed requirements
 
@@ -12,6 +12,7 @@ This file is the requirements source of truth for OpenSNESJoystick. Requirement 
 | UX-001 | Use an arcade-style control layout | Confirmed | Enclosure has one joystick position, six action-button positions, and Start/Select positions |
 | UX-002 | Provide six action buttons: A, B, X, Y, L, R | Confirmed | All six controls are present and mapped to the corresponding SNES inputs |
 | UX-003 | Provide Start and Select buttons | Confirmed | Both controls are present and mapped to the corresponding SNES inputs |
+| UX-004 | Place the joystick on the left, six action buttons on the right, and Start/Select above the action buttons | Confirmed | Top-panel layout follows this left/right/upper arrangement |
 | HW-001 | Use an 8-way microswitch arcade joystick | Confirmed | Four directional switch inputs represent Up, Down, Left, and Right, including diagonal combinations |
 | HW-002 | Connect the joystick through a 5-pin JST-XH header, 2.50 mm pitch | Confirmed | PCB includes a 5-position JST-XH compatible footprint and harness |
 | HW-003 | Use this joystick connector pinout: pin 1 GND, pin 2 UP, pin 3 DOWN, pin 4 LEFT, pin 5 RIGHT | Confirmed | PCB silkscreen, schematic, and harness documentation consistently identify the five signals in this order |
@@ -25,7 +26,10 @@ This file is the requirements source of truth for OpenSNESJoystick. Requirement 
 | HW-011 | Use JST-XH 2.50 mm pitch for all eight 2-pin pushbutton connectors | Confirmed | Each pushbutton connector is a 2-position JST-XH compatible footprint with 2.50 mm pitch |
 | HW-012 | Wire the pushbuttons as switch-only inputs using Button+ and shared LED-/Button- terminals; leave LED+ unconnected | Confirmed | Each 2-pin harness connects only the button switch contacts; no LED supply is routed and the buttons are not illuminated |
 | PCB-001 | Create the electronics in KiCad | Confirmed | Editable KiCad schematic and PCB source are provided |
-| CAD-001 | Create a FreeCAD enclosure for the joystick | Confirmed | Editable FreeCAD source is provided with the project |\n| CAD-002 | Design the enclosure for 3D printing in ABS or ASA | Confirmed | Enclosure geometry is designed with ABS/ASA printing in mind; final print orientation, wall thicknesses, clearances, and material choice are documented before manufacture |\n| CAD-003 | Use a two-piece enclosure with a removable top panel and separate bottom housing, secured with screws | Confirmed | Top panel can be detached from the bottom housing using screws for access to controls and electronics |\n| CAD-004 | Use a large enclosure footprint with nominal external dimensions of 400 mm × 300 mm | Confirmed | Initial CAD envelope targets 400 mm width × 300 mm depth; dimensions are nominal and may be adjusted only with user approval if component fit or clearances require it |
+| CAD-001 | Create a FreeCAD enclosure for the joystick | Confirmed | Editable FreeCAD source is provided with the project |
+| CAD-002 | Design the enclosure for 3D printing in ABS or ASA | Confirmed | Enclosure geometry is designed with ABS/ASA printing in mind; final print orientation, wall thicknesses, clearances, and material choice are documented before manufacture |
+| CAD-003 | Use a two-piece enclosure with a removable top panel and separate bottom housing, secured with screws | Confirmed | Top panel can be detached from the bottom housing using screws for access to controls and electronics |
+| CAD-004 | Use a large enclosure footprint with nominal external dimensions of 400 mm × 300 mm | Confirmed | Initial CAD envelope targets 400 mm width × 300 mm depth; dimensions are nominal and may be adjusted only with user approval if component fit or clearances require it |
 | DOC-001 | Maintain this root requirements.md as the project requirements source of truth | Confirmed | Update requirement status, acceptance criteria, open decisions, verification, and revision history as the project evolves |
 
 ## Selected parts and dimensional references
@@ -72,4 +76,8 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 1.5 — User supplied 54 mm × 95 mm for the four corner screw locations on the SJ@JX joystick. Units confirmed as millimetres; orientation and center-to-center interpretation remained open.
 - 1.6 — Confirmed that the 95 mm screw spacing runs front-to-back.
 - 1.7 — Confirmed that both 54 mm and 95 mm screw spacings are center-to-center.
-- 1.8 — Selected M3 screws for the SJ@JX joystick's four mounting points; clearance-hole diameter remains to be confirmed.\n- 1.9 — Selected ABS/ASA as the intended 3D-printing material family for the enclosure.\n- 2.0 — Confirmed a two-piece enclosure: removable top panel and separate bottom housing, secured with screws.\n- 2.1 — Selected a large nominal enclosure footprint of 400 mm × 300 mm.
+- 1.8 — Selected M3 screws for the SJ@JX joystick's four mounting points; clearance-hole diameter remains to be confirmed.
+- 1.9 — Selected ABS/ASA as the intended 3D-printing material family for the enclosure.
+- 2.0 — Confirmed a two-piece enclosure: removable top panel and separate bottom housing, secured with screws.
+- 2.1 — Selected a large nominal enclosure footprint of 400 mm × 300 mm.
+- 2.2 — Confirmed control placement: joystick on the left, six action buttons on the right, and Start/Select above the action-button group.
