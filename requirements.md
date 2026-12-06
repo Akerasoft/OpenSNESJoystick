@@ -1,8 +1,8 @@
 # OpenSNESJoystick — Requirements
 
-Revision 1.3 | Status: requirements interview
+Revision 1.4 | Status: requirements interview
 
-This file is the requirements source of truth for OpenSNESJoystick. Requirement IDs remain stable. Only items explicitly confirmed by the user are treated as confirmed. Selected parts whose mechanical details have not been fully verified remain marked as pending verification. Proposed implementation details are not approved requirements, and draft design work is not verification.
+This file is the requirements source of truth for OpenSNESJoystick. Requirement IDs remain stable. Only items explicitly confirmed by the user are treated as confirmed. Product details sourced from a user-supplied image or external listing are identified as such; unverified dimensions must not be treated as manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
 ## Confirmed requirements
 
@@ -22,8 +22,9 @@ This file is the requirements source of truth for OpenSNESJoystick. Requirement 
 | HW-008 | Bias each of the 12 active control inputs with a 10 kΩ pull-up to VCC and connect its switch to GND when pressed | Confirmed | Each active shift-register input is HIGH when released and LOW when its corresponding joystick direction or button is pressed |
 | HW-009 | Use the standard SNES serial button order: B, Y, Select, Start, Up, Down, Left, Right, A, X, L, R, followed by four logic-high unused positions | Confirmed | Shift-register parallel-input mapping and serialized output order match the standard 16-position SNES controller data sequence |
 | HW-010 | Provide individual 2-pin JST connectors for the eight pushbuttons (A, B, X, Y, L, R, Start, Select) | Confirmed | PCB provides one two-position JST connector per pushbutton |
-| HW-011 | Use JST-XH 2.50 mm pitch for all eight 2-pin pushbutton connectors | Confirmed | Each pushbutton connector is a 2-position JST-XH compatible footprint with 2.50 mm pitch |\n| HW-012 | Wire the pushbuttons as switch-only inputs using Button+ and shared LED-/Button- terminals; leave LED+ unconnected | Confirmed | Each 2-pin harness connects only the button switch contacts; no LED supply is routed and the buttons are not illuminated |
-| HW-012 | Create the electronics in KiCad | Confirmed | Editable KiCad schematic and PCB source are provided |
+| HW-011 | Use JST-XH 2.50 mm pitch for all eight 2-pin pushbutton connectors | Confirmed | Each pushbutton connector is a 2-position JST-XH compatible footprint with 2.50 mm pitch |
+| HW-012 | Wire the pushbuttons as switch-only inputs using Button+ and shared LED-/Button- terminals; leave LED+ unconnected | Confirmed | Each 2-pin harness connects only the button switch contacts; no LED supply is routed and the buttons are not illuminated |
+| PCB-001 | Create the electronics in KiCad | Confirmed | Editable KiCad schematic and PCB source are provided |
 | CAD-001 | Create a FreeCAD enclosure for the joystick | Confirmed | Editable FreeCAD source is provided with the project |
 | DOC-001 | Maintain this root requirements.md as the project requirements source of truth | Confirmed | Update requirement status, acceptance criteria, open decisions, verification, and revision history as the project evolves |
 
@@ -31,20 +32,17 @@ This file is the requirements source of truth for OpenSNESJoystick. Requirement 
 
 | ID | Selected part / reference | Status | Details and verification |
 |---|---|---|---|
-| PART-001 | Arcade pushbutton product supplied by the user: [Amazon ASIN B07TLT65XG](https://www.amazon.com/dp/B07TLT65XG) | Selected; dimensions transcribed from user-supplied product diagram | Diagram labels: 33 mm button-top diameter, 28 mm lower-body diameter, 40 mm overall height. User selected a nominal 28 mm panel mounting hole based on the lower-body dimension; fit remains to be verified against the physical button. |
-| PART-002 | Electrical connector shown on the selected button's supplied diagram | Resolved by user selection | Three terminals are labelled LED+, Button+, and LED-/Button-. The 2-pin harness uses Button+ and shared LED-/Button-; LED+ is left unconnected. |
-
-## Proposed design choices and derived requirements
-
-No additional design choices have been approved. Any implementation proposal must remain clearly marked as proposed until accepted by the user.
+| PART-001 | Arcade pushbutton supplied by the user: [Amazon ASIN B07TLT65XG](https://www.amazon.com/dp/B07TLT65XG) | Selected; dimensions transcribed from user-supplied diagram | Diagram labels: 33 mm button-top diameter, 28 mm lower-body diameter, 40 mm overall height. User selected a nominal 28 mm panel mounting hole based on the lower-body dimension; physical fit and panel-thickness compatibility remain to be verified. |
+| PART-002 | Electrical connector shown on the selected pushbutton diagram | Resolved by user selection | Diagram labels terminals LED+, Button+, and LED-/Button-. The 2-pin harness uses Button+ and shared LED-/Button-; LED+ is left unconnected. Buttons are not illuminated. |
+| PART-003 | SJ@JX Sanwa-style arcade joystick supplied by the user: [Amazon ASIN B086ZRDWBH](https://www.amazon.com/dp/B086ZRDWBH) | Selected; exact mechanical mounting dimensions not verified | Available listing information identifies an 8-way, four-microswitch, Sanwa-style joystick with a 5-pin directional cable and interchangeable octagonal/circular restrictors. Do not assume the mounting plate pattern is identical to an original Sanwa JLF until verified. |
 
 ## Open decisions and blockers
 
 | ID | Question | Status |
 |---|---|---|
-| OPEN-001 | Verify that a nominal 28 mm panel mounting hole fits the selected B07TLT65XG button; confirm supported panel thickness and detailed body clearance | Open; provisional 28 mm cutout selected but must be fit-checked before manufacturing |
-
-\n| OPEN-003 | Select the exact joystick model and verify its mounting-hole pattern, mounting height, body depth, and panel thickness | Open; blocks final joystick mounting geometry |
+| OPEN-001 | Verify that a nominal 28 mm panel mounting hole fits the selected B07TLT65XG pushbutton; confirm supported panel thickness and detailed body clearance | Open; provisional 28 mm cutout selected but must be fit-checked before manufacturing |
+| OPEN-002 | Verify the selected B086ZRDWBH joystick mounting-hole pattern, plate dimensions, shaft opening, mounting height, body depth, and panel thickness | Open; blocks final joystick mounting geometry |
+| OPEN-003 | Confirm whether the supplied joystick's 5-pin cable connector mates directly with the specified PCB JST-XH 2.50 mm header; otherwise define an adapter harness | Open; connector housing and pitch are not yet verified |
 | OPEN-004 | Confirm mapping from the standard SNES serial sequence to the CD4021B parallel input pins, cascade direction, and serial output orientation | Open; blocks final schematic |
 | OPEN-005 | Confirm supply voltage, decoupling, SNES latch/clock electrical interface, and timing details for the CD4021B circuit | Open; blocks electrical design verification |
 | OPEN-006 | Define enclosure dimensions, materials, assembly method, and preferred cable exit location | Open |
@@ -53,7 +51,7 @@ No additional design choices have been approved. Any implementation proposal mus
 
 ## Verification status
 
-No schematic, PCB, enclosure, manufacturing output, or physical hardware has been verified yet. The dimensional values above are transcribed from the user-supplied diagram and are not yet validated against a physical button. The selected button's required panel cutout and panel-thickness range remain unknown.
+No schematic, PCB, enclosure, manufacturing output, or physical hardware has been verified yet. The pushbutton dimensions are transcribed from the user-supplied diagram, not measured from a physical part. The joystick selection is recorded, but the mounting geometry and exact mating connector have not been verified. Do not release enclosure or PCB manufacturing files until the relevant mechanical and electrical blockers are resolved.
 
 ## Change history
 
@@ -67,4 +65,7 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 0.8 — Confirmed standard SNES serial order and individual 2-pin JST connectors for the eight pushbuttons.
 - 0.9 — Confirmed JST-XH 2.50 mm pitch for all eight 2-pin pushbutton connectors.
 - 1.0 — Recorded selected Amazon pushbutton product (ASIN B07TLT65XG); dimensions awaited.
-- 1.1 — Recorded dimensions from the user-supplied button diagram: 33 mm top, 28 mm lower body, 40 mm overall height. Recorded the diagram's three terminals (LED+, Button+, LED-/Button-).\n- 1.2 — Confirmed switch-only wiring on 2-pin JST-XH: Button+ and shared LED-/Button-; LED+ remains unconnected, so button illumination is not used.\n- 1.3 — Selected a nominal 28 mm panel mounting hole for the arcade buttons based on the diagram's 28 mm lower-body dimension; physical fit and panel-thickness compatibility remain to be verified.
+- 1.1 — Recorded dimensions from the user-supplied button diagram: 33 mm top, 28 mm lower body, 40 mm overall height. Recorded three button terminals.
+- 1.2 — Confirmed switch-only wiring on 2-pin JST-XH: Button+ and shared LED-/Button-; LED+ remains unconnected.
+- 1.3 — Selected a nominal 28 mm panel mounting hole for the arcade buttons based on the diagram's 28 mm lower-body dimension; physical fit and panel-thickness compatibility remain to be verified.
+- 1.4 — Recorded selected SJ@JX Sanwa-style joystick (ASIN B086ZRDWBH), with four microswitches, 8-way operation, and a 5-pin directional cable. Exact mounting pattern and mating connector remain open.
