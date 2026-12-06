@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 2.8 | Status: requirements interview
+Revision 2.9 | Status: requirements interview
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -24,13 +24,14 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | HW-009 | Use the standard SNES serial button order: B, Y, Select, Start, Up, Down, Left, Right, A, X, L, R, followed by four logic-high unused positions | Confirmed | Shift-register parallel-input mapping and serialized output order match the standard 16-position SNES controller data sequence |
 | HW-010 | Provide individual 2-pin JST connectors for the eight pushbuttons (A, B, X, Y, L, R, Start, Select) | Confirmed | PCB provides one two-position JST connector per pushbutton |
 | HW-011 | Use JST-XH 2.50 mm pitch for all eight 2-pin pushbutton connectors | Confirmed | Each pushbutton connector is a 2-position JST-XH compatible footprint with 2.50 mm pitch |
-| HW-012 | Wire the pushbuttons as switch-only inputs using Button+ and shared LED-/Button- terminals; leave LED+ unconnected | Confirmed | Each 2-pin harness connects only the button switch contacts; no LED supply is routed and the buttons are not illuminated |
+| HW-012 | Wire the pushbuttons as switch-only inputs using Button+ and shared LED-/Button- terminals; leave LED+ unconnected | Confirmed | Each 2-pin harness connects only the button switch contacts; no LED supply is routed and the buttons are not illuminated |\n| HW-013 | Use a 3 metre permanently attached SNES controller cable | Confirmed | Cable length from enclosure exit to SNES plug is 3 metres |
 | PCB-001 | Create the electronics in KiCad | Confirmed | Editable KiCad schematic and PCB source are provided |
 | CAD-001 | Create a FreeCAD enclosure for the joystick | Confirmed | Editable FreeCAD source is provided with the project |
 | CAD-002 | Design the enclosure for 3D printing in ABS or ASA | Confirmed | Enclosure geometry is designed with ABS/ASA printing in mind; final print orientation, wall thicknesses, clearances, and material choice are documented before manufacture |
 | CAD-003 | Use a two-piece enclosure with a removable top panel and separate bottom housing, secured with screws | Confirmed | Top panel can be detached from the bottom housing using screws for access to controls and electronics |
 | CAD-004 | Use a large enclosure footprint with nominal external dimensions of 400 mm × 300 mm | Confirmed | Initial CAD envelope targets 400 mm width × 300 mm depth; dimensions are nominal and may be adjusted only with user approval if component fit or clearances require it |
-| CAD-005 | Mount the electronics PCB inside the bottom housing using screws and PCB standoffs | Confirmed | PCB is secured to standoffs in the lower enclosure and can be accessed when the top panel is removed |\n| CAD-006 | Route the permanently attached SNES cable through an exit at the rear center of the enclosure | Confirmed | Enclosure includes a rear-center cable exit with suitable strain relief and clearance |
+| CAD-005 | Mount the electronics PCB inside the bottom housing using screws and PCB standoffs | Confirmed | PCB is secured to standoffs in the lower enclosure and can be accessed when the top panel is removed |
+| CAD-006 | Route the permanently attached SNES cable through an exit at the rear center of the enclosure | Confirmed | Enclosure includes a rear-center cable exit with suitable strain relief and clearance |
 | PCB-002 | Provide four corner mounting holes on the PCB for screw-and-standoff mounting using M3 screws | Confirmed | PCB layout includes four corner mounting holes sized for M3 screw clearance; exact hole diameter and positions are finalized against the board outline and enclosure standoffs |
 | PCB-003 | Implement all electronics and connectors on one rectangular PCB | Confirmed | One rectangular KiCad PCB contains the shift-register circuit, control input circuitry, joystick header, button connectors, and SNES cable connection |
 | PCB-004 | Position the PCB near the rear of the bottom housing, away from the joystick mechanism | Confirmed | PCB placement in the enclosure CAD and assembly documentation keeps the board clear of the joystick body, switches, and moving mechanism |
@@ -90,4 +91,5 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 2.4 — Confirmed four corner PCB mounting holes; screw size and hole diameter remained open.
 - 2.5 — Confirmed M3 screws for the four PCB mounting points; exact clearance-hole diameter and matching standoff hardware remain open.
 - 2.6 — Confirmed a single rectangular PCB containing all electronics and connectors.
-- 2.7 — Confirmed PCB placement near the rear of the bottom housing, away from the joystick mechanism.\n- 2.8 — Confirmed the permanently attached SNES cable exits at the rear center of the enclosure.
+- 2.7 — Confirmed PCB placement near the rear of the bottom housing, away from the joystick mechanism.
+- 2.8 — Confirmed the permanently attached SNES cable exits at the rear center of the enclosure.\n- 2.9 — Confirmed a 3 metre permanently attached SNES controller cable.
