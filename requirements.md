@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 0.5 | Status: requirements interview
+Revision 0.6 | Status: requirements interview
 
 This file is the requirements source of truth for OpenSNESJoystick. Requirement IDs remain stable. Only items explicitly confirmed by the user are treated as confirmed. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -11,7 +11,7 @@ This file is the requirements source of truth for OpenSNESJoystick. Requirement 
 | SYS-001 | Connect directly to an original SNES controller port | Confirmed | Completed controller presents the expected electrical interface and works on original SNES hardware |
 | UX-001 | Use an arcade-style control layout | Confirmed | Enclosure has one joystick position, six action-button positions, and Start/Select positions |
 | UX-002 | Provide six action buttons: A, B, X, Y, L, R | Confirmed | All six controls are present and mapped to the corresponding SNES inputs |
-| UX-003 | Provide Start and Select buttons | Confirmed | Both controls are present and mapped to the corresponding SNES inputs |\n| HW-005 | Use an original-style SNES controller plug with a permanently attached cable | Confirmed | Enclosure provides cable exit/strain relief and cable terminates in an SNES-compatible male plug |\n| HW-006 | Implement the SNES controller interface using discrete logic and Texas Instruments 4021 shift register(s), not a microcontroller | Confirmed | Schematic uses TI 4021-family parallel-in/serial-out shift-register logic to load control states and shift serial data in response to SNES latch/clock signals; no MCU is used for protocol handling |
+| UX-003 | Provide Start and Select buttons | Confirmed | Both controls are present and mapped to the corresponding SNES inputs |\n| HW-005 | Use an original-style SNES controller plug with a permanently attached cable | Confirmed | Enclosure provides cable exit/strain relief and cable terminates in an SNES-compatible male plug |\n| HW-006 | Implement the SNES controller interface using discrete logic and Texas Instruments 4021 shift register(s), not a microcontroller | Confirmed | Schematic uses TI 4021-family parallel-in/serial-out shift-register logic to load control states and shift serial data in response to SNES latch/clock signals; no MCU is used for protocol handling |\n| HW-007 | Use two cascaded TI CD4021B 8-bit parallel-in/serial-out shift registers to provide 16 serial data positions | Confirmed | Two CD4021B devices are cascaded and the SNES data output presents all 16 positions in the required order |\n| HW-008 | Tie the four unused SNES data positions directly to VCC; do not add pull-up resistors for those unused positions | Confirmed | The four unused parallel inputs are hard-wired to the defined logic-high supply rail and have no pull-up resistors |
 | HW-001 | Use an 8-way microswitch arcade joystick | Confirmed | Four directional switch inputs represent Up, Down, Left, and Right, including diagonal combinations |
 | HW-002 | Connect the joystick through a 5-pin JST header on the PCB | Confirmed | PCB includes a 5-position JST header for joystick wiring; exact pin order remains open |\n| HW-003 | Use a JST-XH 5-position header with 2.50 mm pitch for the joystick connection | Confirmed | PCB footprint and mating harness are JST-XH compatible, 5 positions, 2.50 mm pitch |\n| HW-004 | Use this joystick connector pinout: pin 1 GND, pin 2 UP, pin 3 DOWN, pin 4 LEFT, pin 5 RIGHT | Confirmed | PCB silkscreen, schematic, and harness documentation consistently identify the five signals in this order |
 | CAD-001 | Create a FreeCAD enclosure for the joystick | Confirmed | Editable FreeCAD source is provided with the project |
@@ -29,10 +29,10 @@ No additional design choices have been approved yet. Any implementation proposal
 | OPEN-001 | Which JST connector series and pitch should be used for the 5-pin joystick header? | Open |
 | OPEN-001 | What is the exact joystick connector pin order (GND, Up, Down, Left, Right)? | Open |
 | OPEN-001 | Which SNES controller connector/cable implementation should be used? | Open |
-| OPEN-001 | Confirm exact TI 4021 part designation, package, and number of cascaded devices needed for the SNES serial word | Open |
-| OPEN-002 | What exact button switch sizes and mounting style should the enclosure support? | Open |
-| OPEN-003 | What joystick mounting pattern and panel thickness are required? | Open |
-| OPEN-004 | What enclosure dimensions, materials, and assembly method are preferred? | Open |
+| OPEN-001 | Confirm exact CD4021B package/footprint and the mapping/order of the 12 buttons and four unused high bits across the two devices | Open |
+| OPEN-002 | Define the electrical biasing and switch polarity for the 12 actual button inputs; unused four positions are tied directly to VCC | Open |\n| OPEN-003 | What exact button switch sizes and mounting style should the enclosure support? | Open |
+| OPEN-004 | What joystick mounting pattern and panel thickness are required? | Open |
+| OPEN-005 | What enclosure dimensions, materials, and assembly method are preferred? | Open |
 
 ## Verification status
 
@@ -40,4 +40,4 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 
 ## Change history
 
-- 0.1 — Initial requirements baseline created from the user's confirmed interview answers: direct original-SNES connection; arcade-style layout; A/B/X/Y/L/R plus Start/Select; 8-way microswitch joystick; 5-pin JST joystick header; KiCad PCB and FreeCAD enclosure deliverables.\n- 0.2 — Confirmed JST-XH, 5-position, 2.50 mm pitch for the joystick header. Exact signal pin order remained open.\n- 0.3 — Confirmed joystick header pinout: 1 GND, 2 UP, 3 DOWN, 4 LEFT, 5 RIGHT.\n- 0.4 — Confirmed original-style SNES male plug on a permanently attached cable.\n- 0.5 — Confirmed discrete-logic protocol implementation using Texas Instruments 4021 shift-register logic; no microcontroller. Exact device count and ordering remain to be validated.
+- 0.1 — Initial requirements baseline created from the user's confirmed interview answers: direct original-SNES connection; arcade-style layout; A/B/X/Y/L/R plus Start/Select; 8-way microswitch joystick; 5-pin JST joystick header; KiCad PCB and FreeCAD enclosure deliverables.\n- 0.2 — Confirmed JST-XH, 5-position, 2.50 mm pitch for the joystick header. Exact signal pin order remained open.\n- 0.3 — Confirmed joystick header pinout: 1 GND, 2 UP, 3 DOWN, 4 LEFT, 5 RIGHT.\n- 0.4 — Confirmed original-style SNES male plug on a permanently attached cable.\n- 0.5 — Confirmed discrete-logic protocol implementation using Texas Instruments 4021 shift-register logic; no microcontroller.\n- 0.6 — Confirmed two cascaded CD4021B devices for 16 serial positions. Confirmed four unused positions tied directly to VCC, without pull-up resistors. Actual button-input biasing remains an open electrical design question.
