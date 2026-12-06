@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 1.1 | Status: requirements interview
+Revision 1.2 | Status: requirements interview
 
 This file is the requirements source of truth for OpenSNESJoystick. Requirement IDs remain stable. Only items explicitly confirmed by the user are treated as confirmed. Selected parts whose mechanical details have not been fully verified remain marked as pending verification. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -22,7 +22,7 @@ This file is the requirements source of truth for OpenSNESJoystick. Requirement 
 | HW-008 | Bias each of the 12 active control inputs with a 10 kΩ pull-up to VCC and connect its switch to GND when pressed | Confirmed | Each active shift-register input is HIGH when released and LOW when its corresponding joystick direction or button is pressed |
 | HW-009 | Use the standard SNES serial button order: B, Y, Select, Start, Up, Down, Left, Right, A, X, L, R, followed by four logic-high unused positions | Confirmed | Shift-register parallel-input mapping and serialized output order match the standard 16-position SNES controller data sequence |
 | HW-010 | Provide individual 2-pin JST connectors for the eight pushbuttons (A, B, X, Y, L, R, Start, Select) | Confirmed | PCB provides one two-position JST connector per pushbutton |
-| HW-011 | Use JST-XH 2.50 mm pitch for all eight 2-pin pushbutton connectors | Confirmed | Each pushbutton connector is a 2-position JST-XH compatible footprint with 2.50 mm pitch |
+| HW-011 | Use JST-XH 2.50 mm pitch for all eight 2-pin pushbutton connectors | Confirmed | Each pushbutton connector is a 2-position JST-XH compatible footprint with 2.50 mm pitch |\n| HW-012 | Wire the pushbuttons as switch-only inputs using Button+ and shared LED-/Button- terminals; leave LED+ unconnected | Confirmed | Each 2-pin harness connects only the button switch contacts; no LED supply is routed and the buttons are not illuminated |
 | HW-012 | Create the electronics in KiCad | Confirmed | Editable KiCad schematic and PCB source are provided |
 | CAD-001 | Create a FreeCAD enclosure for the joystick | Confirmed | Editable FreeCAD source is provided with the project |
 | DOC-001 | Maintain this root requirements.md as the project requirements source of truth | Confirmed | Update requirement status, acceptance criteria, open decisions, verification, and revision history as the project evolves |
@@ -32,7 +32,7 @@ This file is the requirements source of truth for OpenSNESJoystick. Requirement 
 | ID | Selected part / reference | Status | Details and verification |
 |---|---|---|---|
 | PART-001 | Arcade pushbutton product supplied by the user: [Amazon ASIN B07TLT65XG](https://www.amazon.com/dp/B07TLT65XG) | Selected; dimensions transcribed from user-supplied product diagram | Diagram labels: 33 mm button-top diameter, 28 mm lower-body diameter, 40 mm overall height. The 28 mm dimension is not yet confirmed as the required panel cutout diameter. |
-| PART-002 | Electrical connector shown on the selected button's supplied diagram | Observed; PCB interface unresolved | Diagram shows three terminals labelled LED+, Button+, and LED-/Button-. Confirm how this 3-terminal button is to interface with the previously requested 2-pin JST-XH PCB connectors. |
+| PART-002 | Electrical connector shown on the selected button's supplied diagram | Resolved by user selection | Three terminals are labelled LED+, Button+, and LED-/Button-. The 2-pin harness uses Button+ and shared LED-/Button-; LED+ is left unconnected. |
 
 ## Proposed design choices and derived requirements
 
@@ -43,8 +43,8 @@ No additional design choices have been approved. Any implementation proposal mus
 | ID | Question | Status |
 |---|---|---|
 | OPEN-001 | Verify the selected B07TLT65XG pushbutton panel cutout diameter, supported panel thickness, and detailed body clearance | Open; blocks final button mounting geometry and enclosure depth |
-| OPEN-002 | Resolve button electrical connector: retain 2-pin JST-XH for switch-only wiring (leave LED unconnected), or use 3-pin JST-XH to wire LED+, Button+, and shared LED-/Button- | Open; blocks final pushbutton connector footprint and harness definition |
-| OPEN-003 | Select the exact joystick model and verify its mounting-hole pattern, mounting height, body depth, and panel thickness | Open; blocks final joystick mounting geometry |
+
+| OPEN-002 | Confirm whether the diagram's 28 mm dimension is the required panel mounting-hole diameter or only the lower-body outside diameter | Open; blocks final button cutouts |\n| OPEN-003 | Select the exact joystick model and verify its mounting-hole pattern, mounting height, body depth, and panel thickness | Open; blocks final joystick mounting geometry |
 | OPEN-004 | Confirm mapping from the standard SNES serial sequence to the CD4021B parallel input pins, cascade direction, and serial output orientation | Open; blocks final schematic |
 | OPEN-005 | Confirm supply voltage, decoupling, SNES latch/clock electrical interface, and timing details for the CD4021B circuit | Open; blocks electrical design verification |
 | OPEN-006 | Define enclosure dimensions, materials, assembly method, and preferred cable exit location | Open |
@@ -67,4 +67,4 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 0.8 — Confirmed standard SNES serial order and individual 2-pin JST connectors for the eight pushbuttons.
 - 0.9 — Confirmed JST-XH 2.50 mm pitch for all eight 2-pin pushbutton connectors.
 - 1.0 — Recorded selected Amazon pushbutton product (ASIN B07TLT65XG); dimensions awaited.
-- 1.1 — Recorded dimensions from the user-supplied button diagram: 33 mm top, 28 mm lower body, 40 mm overall height. Recorded the diagram's three terminals (LED+, Button+, LED-/Button-) and opened a decision on reconciling them with the requested 2-pin PCB connectors.
+- 1.1 — Recorded dimensions from the user-supplied button diagram: 33 mm top, 28 mm lower body, 40 mm overall height. Recorded the diagram's three terminals (LED+, Button+, LED-/Button-).\n- 1.2 — Confirmed switch-only wiring on 2-pin JST-XH: Button+ and shared LED-/Button-; LED+ remains unconnected, so button illumination is not used.
