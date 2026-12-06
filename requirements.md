@@ -1,8 +1,8 @@
 # OpenSNESJoystick — Requirements
 
-Revision 1.0 | Status: requirements interview
+Revision 1.1 | Status: requirements interview
 
-This file is the requirements source of truth for OpenSNESJoystick. Requirement IDs remain stable. Only items explicitly confirmed by the user are treated as confirmed. Selected parts whose mechanical details have not been verified remain marked as pending verification. Proposed implementation details are not approved requirements, and draft design work is not verification.
+This file is the requirements source of truth for OpenSNESJoystick. Requirement IDs remain stable. Only items explicitly confirmed by the user are treated as confirmed. Selected parts whose mechanical details have not been fully verified remain marked as pending verification. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
 ## Confirmed requirements
 
@@ -27,11 +27,12 @@ This file is the requirements source of truth for OpenSNESJoystick. Requirement 
 | CAD-001 | Create a FreeCAD enclosure for the joystick | Confirmed | Editable FreeCAD source is provided with the project |
 | DOC-001 | Maintain this root requirements.md as the project requirements source of truth | Confirmed | Update requirement status, acceptance criteria, open decisions, verification, and revision history as the project evolves |
 
-## Selected parts — mechanical verification pending
+## Selected parts and dimensional references
 
-| ID | Selected part | Status | Verification needed |
+| ID | Selected part / reference | Status | Details and verification |
 |---|---|---|---|
-| PART-001 | Arcade pushbutton product supplied by the user: [Amazon ASIN B07TLT65XG](https://www.amazon.com/dp/B07TLT65XG) | Selected; mechanical dimensions not verified | Confirm mounting-hole diameter, panel thickness range, overall cap diameter, body depth, and microswitch clearance before finalizing enclosure cutouts |
+| PART-001 | Arcade pushbutton product supplied by the user: [Amazon ASIN B07TLT65XG](https://www.amazon.com/dp/B07TLT65XG) | Selected; dimensions transcribed from user-supplied product diagram | Diagram labels: 33 mm button-top diameter, 28 mm lower-body diameter, 40 mm overall height. The 28 mm dimension is not yet confirmed as the required panel cutout diameter. |
+| PART-002 | Electrical connector shown on the selected button's supplied diagram | Observed; PCB interface unresolved | Diagram shows three terminals labelled LED+, Button+, and LED-/Button-. Confirm how this 3-terminal button is to interface with the previously requested 2-pin JST-XH PCB connectors. |
 
 ## Proposed design choices and derived requirements
 
@@ -41,17 +42,18 @@ No additional design choices have been approved. Any implementation proposal mus
 
 | ID | Question | Status |
 |---|---|---|
-| OPEN-001 | Verify the selected B07TLT65XG pushbutton mounting-hole diameter, overall dimensions, body depth, and supported panel thickness | Open; blocks final button cutouts and enclosure depth |
-| OPEN-002 | Select the exact joystick model and verify its mounting-hole pattern, mounting height, body depth, and panel thickness | Open; blocks final joystick mounting geometry |
-| OPEN-003 | Confirm the mapping from the standard SNES serial sequence to the CD4021B parallel input pins, cascade direction, and serial output orientation | Open; blocks final schematic |
-| OPEN-004 | Confirm supply voltage, decoupling, SNES latch/clock electrical interface, and timing details for the CD4021B circuit | Open; blocks electrical design verification |
-| OPEN-005 | Define enclosure dimensions, materials, assembly method, and preferred cable exit location | Open |
-| OPEN-006 | Confirm exact SNES cable/plug pinout and cable length | Open |
-| OPEN-007 | Confirm connector orientation and cable-side mating housings for all JST-XH connectors | Open |
+| OPEN-001 | Verify the selected B07TLT65XG pushbutton panel cutout diameter, supported panel thickness, and detailed body clearance | Open; blocks final button mounting geometry and enclosure depth |
+| OPEN-002 | Resolve button electrical connector: retain 2-pin JST-XH for switch-only wiring (leave LED unconnected), or use 3-pin JST-XH to wire LED+, Button+, and shared LED-/Button- | Open; blocks final pushbutton connector footprint and harness definition |
+| OPEN-003 | Select the exact joystick model and verify its mounting-hole pattern, mounting height, body depth, and panel thickness | Open; blocks final joystick mounting geometry |
+| OPEN-004 | Confirm mapping from the standard SNES serial sequence to the CD4021B parallel input pins, cascade direction, and serial output orientation | Open; blocks final schematic |
+| OPEN-005 | Confirm supply voltage, decoupling, SNES latch/clock electrical interface, and timing details for the CD4021B circuit | Open; blocks electrical design verification |
+| OPEN-006 | Define enclosure dimensions, materials, assembly method, and preferred cable exit location | Open |
+| OPEN-007 | Confirm exact SNES cable/plug pinout and cable length | Open |
+| OPEN-008 | Confirm connector orientation and cable-side mating housings for all JST-XH connectors | Open |
 
 ## Verification status
 
-No schematic, PCB, enclosure, manufacturing output, or physical hardware has been verified yet. The Amazon product page could not be read reliably by the available lookup, so no button dimensions have been assumed from the URL or product title.
+No schematic, PCB, enclosure, manufacturing output, or physical hardware has been verified yet. The dimensional values above are transcribed from the user-supplied diagram and are not yet validated against a physical button. The selected button's required panel cutout and panel-thickness range remain unknown.
 
 ## Change history
 
@@ -64,4 +66,5 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 0.7 — Confirmed 10 kΩ pull-ups to VCC on all 12 active control inputs, with switches connecting inputs to GND when pressed.
 - 0.8 — Confirmed standard SNES serial order and individual 2-pin JST connectors for the eight pushbuttons.
 - 0.9 — Confirmed JST-XH 2.50 mm pitch for all eight 2-pin pushbutton connectors.
-- 1.0 — Recorded the user-selected Amazon pushbutton product (ASIN B07TLT65XG). Button dimensions remain unverified and are tracked as an enclosure-design blocker.
+- 1.0 — Recorded selected Amazon pushbutton product (ASIN B07TLT65XG); dimensions awaited.
+- 1.1 — Recorded dimensions from the user-supplied button diagram: 33 mm top, 28 mm lower body, 40 mm overall height. Recorded the diagram's three terminals (LED+, Button+, LED-/Button-) and opened a decision on reconciling them with the requested 2-pin PCB connectors.
