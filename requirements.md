@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 5.4 | Status: requirements interview
+Revision 5.5 | Status: requirements interview
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -55,7 +55,8 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | CAD-012 | Fasten the removable top panel to the bottom housing using six M3 screws distributed around the perimeter | Confirmed | The enclosure uses six M3 top-to-bottom fasteners around the perimeter; exact positions and screw length are finalized in CAD |
 | CAD-013 | Form the six top-panel screw threads directly in reinforced printed-plastic bosses; do not use heat-set inserts or separate captive nuts | Confirmed | M3 screws engage threads formed directly in the printed bottom-housing bosses; boss geometry and thread preparation must be validated for the selected print material and repeated servicing |
 | PCB-002 | Provide four corner mounting holes on the PCB for screw-and-standoff mounting using M3 screws | Confirmed | PCB layout includes four corner mounting holes sized for M3 screw clearance; exact hole diameter and positions are finalized against the board outline and enclosure standoffs |
-| PCB-003 | Implement all electronics and connectors on one rectangular PCB | Confirmed | One rectangular KiCad PCB contains the shift-register circuit, control input circuitry, joystick header, button connectors, and SNES cable connection |\n| PCB-005 | Use a rectangular PCB outline with rounded corners | Confirmed | PCB retains a rectangular overall form with rounded outline corners; corner radius is selected during board layout while preserving four corner M3 mounting holes |
+| PCB-003 | Implement all electronics and connectors on one rectangular PCB | Confirmed | One rectangular KiCad PCB contains the shift-register circuit, control input circuitry, joystick header, button connectors, and SNES cable connection |
+| PCB-005 | Use a rectangular PCB outline with 5 mm rounded corners | Confirmed | PCB retains a rectangular overall form with a nominal 5 mm outline corner radius while preserving four corner M3 mounting holes |
 | PCB-004 | Position the PCB near the rear of the bottom housing, away from the joystick mechanism | Confirmed | PCB placement in the enclosure CAD and assembly documentation keeps the board clear of the joystick body, switches, and moving mechanism |
 | DOC-001 | Maintain this root requirements.md as the project requirements source of truth | Confirmed | Update requirement status, acceptance criteria, open decisions, verification, and revision history as the project evolves |
 
@@ -148,4 +149,5 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 5.0 — Confirmed that the four PCB mounting M3 screws also thread directly into reinforced printed-plastic standoffs; no heat-set inserts or separate captive nuts are used. PCB clearance-hole diameter, standoff height, pilot/thread geometry, and engagement depth remain to be designed and validated.
 - 5.1 — Confirmed PCB standoff height will be determined from PCB underside solder-joint clearance and the actual component, connector, and wiring envelope, not selected as a fixed value before PCB layout.
 - 5.2 — Confirmed the single rectangular PCB is mounted horizontally, parallel to the bottom enclosure floor.
-- 5.3 — Confirmed all plug-in PCB connectors face toward the front of the enclosure; exact placement remains subject to wiring and clearance review.\n- 5.4 — Confirmed a rectangular PCB outline with rounded corners; exact PCB corner radius will be set during layout.
+- 5.3 — Confirmed all plug-in PCB connectors face toward the front of the enclosure; exact placement remains subject to wiring and clearance review.
+- 5.4 — Confirmed a rectangular PCB outline with rounded corners; exact PCB corner radius will be set during layout.\n- 5.5 — Confirmed a nominal 5 mm PCB outline corner radius.
