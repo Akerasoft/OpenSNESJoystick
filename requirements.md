@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 6.3 | Status: requirements interview
+Revision 6.4 | Status: requirements interview
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -63,7 +63,8 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | PCB-009 | Use a nominal 1.6 mm finished PCB thickness | Confirmed | Two-layer board uses standard 1.6 mm overall substrate thickness |
 | PCB-010 | Use lead-free HASL surface finish on the PCB | Confirmed | Both sides receive a lead-free hot-air-solder-leveling finish suitable for the through-hole and surface-mount components used on the board |
 | PCB-011 | Use green solder mask on the PCB | Confirmed | Both PCB sides use green solder mask |
-| PCB-012 | Use white PCB silkscreen for component labels and markings | Confirmed | White silkscreen includes the OpenSNESJoystick project name, connector identifiers, pin labels, and useful component/reference markings |\n| PCB-013 | Use through-hole components, including DIP-packaged CD4021B shift registers | Confirmed | Circuit components use through-hole mounting; both Texas Instruments CD4021B devices are specified in DIP packages for hobbyist-friendly assembly and replacement |
+| PCB-012 | Use white PCB silkscreen for component labels and markings | Confirmed | White silkscreen includes the OpenSNESJoystick project name, connector identifiers, pin labels, and useful component/reference markings |
+| PCB-013 | Use through-hole components, including DIP-packaged CD4021B shift registers | Confirmed | Circuit components use through-hole mounting; both Texas Instruments CD4021B devices are specified in DIP packages |\n| PCB-014 | Solder both CD4021B shift registers directly to the PCB without DIP sockets | Confirmed | Both 16-pin DIP CD4021B packages are soldered directly into the PCB; no IC sockets are used |
 | PCB-004 | Position the PCB near the rear of the bottom housing, away from the joystick mechanism | Confirmed | PCB placement in the enclosure CAD and assembly documentation keeps the board clear of the joystick body, switches, and moving mechanism |
 | DOC-001 | Maintain this root requirements.md as the project requirements source of truth | Confirmed | Update requirement status, acceptance criteria, open decisions, verification, and revision history as the project evolves |
 
@@ -166,4 +167,5 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 5.9 — Confirmed nominal 1.6 mm finished PCB thickness.
 - 6.0 — Confirmed lead-free HASL surface finish.
 - 6.1 — Confirmed green solder mask color.
-- 6.2 — Confirmed white silkscreen for component labels and markings, including the OpenSNESJoystick project name and connector labels.\n- 6.3 — Confirmed through-hole component mounting, including DIP-packaged Texas Instruments CD4021B shift registers.
+- 6.2 — Confirmed white silkscreen for component labels and markings, including the OpenSNESJoystick project name and connector labels.
+- 6.3 — Confirmed through-hole component mounting, including DIP-packaged Texas Instruments CD4021B shift registers.\n- 6.4 — Confirmed both CD4021B chips are soldered directly to the PCB without DIP sockets.
