@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 8.8 | Status: schematic approved; PCB layout pending; CC BY 4.0 selected
+Revision 8.9 | Status: schematic approved; CD4021BE specified; English documentation; PCB layout pending; CC BY 4.0 selected
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -8,6 +8,7 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 
 | ID | Requirement | Status | Acceptance criteria |
 |---|---|---|---|
+| LANG-001 | Use English as the official language for all OpenSNESJoystick project materials and communications | Confirmed | All source files, documentation, requirements, labels, issue text, pull-request text, GitHub commit messages, release notes, and other GitHub communications must be written in English |
 | LIC-001 | License original project documentation, schematics, PCB designs, CAD models, build instructions, and other project-authored design materials under Creative Commons Attribution 4.0 International (CC BY 4.0) | Confirmed | Provide a root `LICENSE` file with the CC BY 4.0 legal-code link and attribution guidance. Third-party materials remain under their respective licenses/terms; do not imply that this project grants patent or trademark rights |
 | SYS-001 | Connect directly to an original SNES controller port | Confirmed | Completed controller presents the expected electrical interface and works on original SNES hardware |
 | UX-001 | Use an arcade-style control layout | Confirmed | Enclosure has one joystick position, six action-button positions, and Start/Select positions |
@@ -26,7 +27,7 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | HW-003 | Use this joystick connector pinout: pin 1 GND, pin 2 UP, pin 3 DOWN, pin 4 LEFT, pin 5 RIGHT | Confirmed | PCB silkscreen, schematic, and harness documentation consistently identify the five signals in this order |
 | HW-004 | Use an original-style SNES male plug on a permanently attached 5-conductor cable | Confirmed | The cable contains exactly five conductors for the five used controller-interface signals; it does not contain conductors for unconnected/NC positions |
 | HW-005 | Implement the SNES controller interface using discrete logic and Texas Instruments 4021 shift-register logic, not a microcontroller | Confirmed | Protocol interface uses TI 4021-family parallel-in/serial-out shift-register logic; no microcontroller is used for protocol handling |
-| HW-006 | Use two cascaded TI CD4021B 8-bit parallel-in/serial-out shift registers to provide 16 serial data positions | Confirmed | Two CD4021B devices are cascaded and present all 16 serial positions in the required order |
+| HW-006 | Use two cascaded Texas Instruments CD4021BE 8-bit parallel-in/serial-out shift registers to provide 16 serial data positions | Confirmed | Use exactly two TI CD4021BE devices in the 16-pin plastic PDIP/N through-hole package. Cascade them to provide all 16 serial positions in the required order |
 | HW-007 | Tie the four unused SNES data positions directly to VCC; do not add pull-up resistors for those positions | Confirmed | The four unused parallel inputs are hard-wired to the defined logic-high supply rail and have no pull-up resistors |
 | HW-008 | Bias each of the 12 active control inputs with a 10 kΩ pull-up to VCC and connect its switch to GND when pressed | Confirmed | Each active shift-register input is HIGH when released and LOW when its corresponding joystick direction or button is pressed |
 | HW-009 | Use the standard SNES serial button order: B, Y, Select, Start, Up, Down, Left, Right, A, X, L, R, followed by four logic-high unused positions | Confirmed | Shift-register parallel-input mapping and serialized output order match the standard 16-position SNES controller data sequence |
@@ -78,8 +79,8 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | PCB-010 | Use lead-free HASL surface finish on the PCB | Confirmed | Both sides receive a lead-free hot-air-solder-leveling finish suitable for the through-hole and surface-mount components used on the board |
 | PCB-011 | Use green solder mask on the PCB | Confirmed | Both PCB sides use green solder mask |
 | PCB-012 | Use white PCB silkscreen for component labels and markings | Confirmed | White silkscreen includes the OpenSNESJoystick project name, connector identifiers, pin labels, and useful component/reference markings |
-| PCB-013 | Use through-hole components, including DIP-packaged CD4021B shift registers | Confirmed | Circuit components use through-hole mounting; both Texas Instruments CD4021B devices are specified in DIP packages |
-| PCB-014 | Solder both CD4021B shift registers directly to the PCB without DIP sockets | Confirmed | Both 16-pin DIP CD4021B packages are soldered directly into the PCB; no IC sockets are used |
+| PCB-013 | Use through-hole components, including DIP-packaged CD4021BE shift registers | Confirmed | Circuit components use through-hole mounting; both Texas Instruments CD4021BE devices use the 16-pin plastic PDIP/N package |
+| PCB-014 | Solder both CD4021BE shift registers directly to the PCB without DIP sockets | Confirmed | Both 16-pin plastic PDIP CD4021BE packages are soldered directly into the PCB; no IC sockets are used |
 | PCB-015 | Solder all other through-hole components directly to the PCB without sockets | Confirmed | All other through-hole components are mounted directly to the PCB; no component sockets are used |
 | PCB-016 | Arrange the five SNES cable solder holes in one straight row | Confirmed | Exactly five plated through-holes are placed in a single straight row at 4.0 mm center-to-center pitch, ordered +5V, CLOCK, LATCH, DATA, GND from one end to the other. The first-to-last hole center span is 16 mm. No holes are provided for unconnected SNES positions 5 or 6 |
 | PCB-004 | Position the PCB near the rear of the bottom housing, away from the joystick mechanism | Confirmed | PCB placement in the enclosure CAD and assembly documentation keeps the board clear of the joystick body, switches, and moving mechanism |
