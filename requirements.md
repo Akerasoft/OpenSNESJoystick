@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 5.7 | Status: requirements interview
+Revision 5.8 | Status: requirements interview
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -57,7 +57,8 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | PCB-002 | Provide four corner mounting holes on the PCB for screw-and-standoff mounting using M3 screws | Confirmed | PCB layout includes four corner mounting holes sized for M3 screw clearance; exact hole diameter and positions are finalized against the board outline and enclosure standoffs |
 | PCB-003 | Implement all electronics and connectors on one rectangular PCB | Confirmed | One rectangular KiCad PCB contains the shift-register circuit, control input circuitry, joystick header, button connectors, and SNES cable connection |
 | PCB-005 | Use a rectangular PCB outline with 5 mm rounded corners | Confirmed | PCB retains a rectangular overall form with a nominal 5 mm outline corner radius while preserving four corner M3 mounting holes |
-| PCB-006 | Determine the PCB dimensions from the completed component and connector layout, keeping the board as compact as practical | Confirmed | No fixed board size is imposed; board outline is sized after component placement and routing while retaining connector access, four corner M3 mounting holes, clearances, and manufacturable routing |\n| PCB-007 | Use a two-layer PCB with copper on both sides | Confirmed | KiCad board uses top and bottom copper layers to support compact, reliable routing of the two CD4021B shift registers, controls, and SNES interface |
+| PCB-006 | Determine the PCB dimensions from the completed component and connector layout, keeping the board as compact as practical | Confirmed | No fixed board size is imposed; board outline is sized after component placement and routing while retaining connector access, four corner M3 mounting holes, clearances, and manufacturable routing |
+| PCB-007 | Use a two-layer PCB with copper on both sides | Confirmed | KiCad board uses top and bottom copper layers to support compact, reliable routing of the two CD4021B shift registers, controls, and SNES interface |\n| PCB-008 | Use 1 oz (35 µm nominal) copper thickness on both PCB layers | Confirmed | Standard 1 oz copper is used on the top and bottom copper layers |
 | PCB-004 | Position the PCB near the rear of the bottom housing, away from the joystick mechanism | Confirmed | PCB placement in the enclosure CAD and assembly documentation keeps the board clear of the joystick body, switches, and moving mechanism |
 | DOC-001 | Maintain this root requirements.md as the project requirements source of truth | Confirmed | Update requirement status, acceptance criteria, open decisions, verification, and revision history as the project evolves |
 
@@ -155,4 +156,4 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 5.4 — Confirmed a rectangular PCB outline with rounded corners; exact PCB corner radius will be set during layout.
 - 5.5 — Confirmed a nominal 5 mm PCB outline corner radius.
 - 5.6 — Confirmed that exact PCB dimensions will be determined by component placement and routing, keeping the board as compact as practical; final width and height remain open until layout and enclosure fit review.
-- 5.7 — Confirmed a two-layer PCB with copper on both sides.
+- 5.7 — Confirmed a two-layer PCB with copper on both sides.\n- 5.8 — Confirmed standard 1 oz copper thickness on both PCB layers.
