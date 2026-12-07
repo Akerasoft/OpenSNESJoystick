@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 5.9 | Status: requirements interview
+Revision 6.0 | Status: requirements interview
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -59,7 +59,8 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | PCB-005 | Use a rectangular PCB outline with 5 mm rounded corners | Confirmed | PCB retains a rectangular overall form with a nominal 5 mm outline corner radius while preserving four corner M3 mounting holes |
 | PCB-006 | Determine the PCB dimensions from the completed component and connector layout, keeping the board as compact as practical | Confirmed | No fixed board size is imposed; board outline is sized after component placement and routing while retaining connector access, four corner M3 mounting holes, clearances, and manufacturable routing |
 | PCB-007 | Use a two-layer PCB with copper on both sides | Confirmed | KiCad board uses top and bottom copper layers to support compact, reliable routing of the two CD4021B shift registers, controls, and SNES interface |
-| PCB-008 | Use 1 oz (35 µm nominal) copper thickness on both PCB layers | Confirmed | Standard 1 oz copper is used on the top and bottom copper layers |\n| PCB-009 | Use a nominal 1.6 mm finished PCB thickness | Confirmed | Two-layer board uses standard 1.6 mm overall substrate thickness |
+| PCB-008 | Use 1 oz (35 µm nominal) copper thickness on both PCB layers | Confirmed | Standard 1 oz copper is used on the top and bottom copper layers |
+| PCB-009 | Use a nominal 1.6 mm finished PCB thickness | Confirmed | Two-layer board uses standard 1.6 mm overall substrate thickness |\n| PCB-010 | Use lead-free HASL surface finish on the PCB | Confirmed | Both sides receive a lead-free hot-air-solder-leveling finish suitable for the through-hole and surface-mount components used on the board |
 | PCB-004 | Position the PCB near the rear of the bottom housing, away from the joystick mechanism | Confirmed | PCB placement in the enclosure CAD and assembly documentation keeps the board clear of the joystick body, switches, and moving mechanism |
 | DOC-001 | Maintain this root requirements.md as the project requirements source of truth | Confirmed | Update requirement status, acceptance criteria, open decisions, verification, and revision history as the project evolves |
 
@@ -158,4 +159,5 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 5.5 — Confirmed a nominal 5 mm PCB outline corner radius.
 - 5.6 — Confirmed that exact PCB dimensions will be determined by component placement and routing, keeping the board as compact as practical; final width and height remain open until layout and enclosure fit review.
 - 5.7 — Confirmed a two-layer PCB with copper on both sides.
-- 5.8 — Confirmed standard 1 oz copper thickness on both PCB layers.\n- 5.9 — Confirmed nominal 1.6 mm finished PCB thickness.
+- 5.8 — Confirmed standard 1 oz copper thickness on both PCB layers.
+- 5.9 — Confirmed nominal 1.6 mm finished PCB thickness.\n- 6.0 — Confirmed lead-free HASL surface finish.
