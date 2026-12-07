@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 7.4 | Status: requirements interview
+Revision 7.5 | Status: requirements interview
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -45,6 +45,7 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | HW-024 | Do not add series resistors to the SNES LATCH, CLOCK, or DATA signals | Confirmed | LATCH, CLOCK, and DATA connect without added series resistors; electrical interface verification remains required before design release |
 | HW-025 | Do not add pull-up resistors to the SNES LATCH, CLOCK, or DATA signals | Confirmed | No additional pull-ups are fitted on these three console-interface signals; the separately approved 10 kΩ pull-ups on the 12 active button and joystick inputs remain in place |
 | HW-026 | Connect pin 9 (P/S, Parallel/Serial Control) of both CD4021B shift registers directly to the SNES LATCH signal | Confirmed | U1 pin 9 and U2 pin 9 share the SNES LATCH net; no separate reset pin or dedicated reset circuit is used for this function |
+| HW-027 | Connect pin 10 (CLOCK) of both CD4021B shift registers directly to the SNES CLOCK signal | Confirmed | U1 pin 10 and U2 pin 10 share the SNES CLOCK net without separate clock-conditioning circuits; electrical timing verification remains required |
 | HW-020 | Do not add a separate bulk capacitor across the SNES-supplied VCC and GND rails | Confirmed | The power rail uses the two approved local 100 nF CD4021B bypass capacitors and no additional bulk capacitor |
 | PCB-001 | Create the electronics in KiCad | Confirmed | Editable KiCad schematic and PCB source are provided |
 | CAD-001 | Create a FreeCAD enclosure for the joystick | Confirmed | Editable FreeCAD source is provided with the project |
@@ -192,3 +193,4 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 7.2 — Declined series resistors on the SNES LATCH, CLOCK, and DATA signals; electrical interface verification remains open.
 - 7.3 — Declined additional pull-up resistors on SNES LATCH, CLOCK, and DATA; the 10 kΩ pull-ups on the 12 active control inputs remain unchanged.
 - 7.4 — Approved direct connection of CD4021B pin 9 (P/S) on both U1 and U2 to the shared SNES LATCH signal.
+- 7.5 — Approved direct connection of CD4021B pin 10 (CLOCK) on both U1 and U2 to the shared SNES CLOCK signal.
