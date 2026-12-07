@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 6.4 | Status: requirements interview
+Revision 6.5 | Status: requirements interview
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -66,6 +66,7 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | PCB-012 | Use white PCB silkscreen for component labels and markings | Confirmed | White silkscreen includes the OpenSNESJoystick project name, connector identifiers, pin labels, and useful component/reference markings |
 | PCB-013 | Use through-hole components, including DIP-packaged CD4021B shift registers | Confirmed | Circuit components use through-hole mounting; both Texas Instruments CD4021B devices are specified in DIP packages |
 | PCB-014 | Solder both CD4021B shift registers directly to the PCB without DIP sockets | Confirmed | Both 16-pin DIP CD4021B packages are soldered directly into the PCB; no IC sockets are used |
+| PCB-015 | Solder all other through-hole components directly to the PCB without sockets | Confirmed | All other through-hole components are mounted directly to the PCB; no component sockets are used |
 | PCB-004 | Position the PCB near the rear of the bottom housing, away from the joystick mechanism | Confirmed | PCB placement in the enclosure CAD and assembly documentation keeps the board clear of the joystick body, switches, and moving mechanism |
 | DOC-001 | Maintain this root requirements.md as the project requirements source of truth | Confirmed | Update requirement status, acceptance criteria, open decisions, verification, and revision history as the project evolves |
 
@@ -171,3 +172,4 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 6.2 — Confirmed white silkscreen for component labels and markings, including the OpenSNESJoystick project name and connector labels.
 - 6.3 — Confirmed through-hole component mounting, including DIP-packaged Texas Instruments CD4021B shift registers.
 - 6.4 — Confirmed both CD4021B chips are soldered directly to the PCB without DIP sockets.
+- 6.5 — Confirmed all other through-hole components are also soldered directly to the PCB without sockets.
