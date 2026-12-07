@@ -4,9 +4,9 @@
 
 - KiCad S-expression parentheses and quoted-string balance checked for the schematic, PCB, and custom symbol library.
 - UUID uniqueness checked for the schematic and PCB source.
-- Schematic component references checked: U1/U2, J1-J10, R1-R12, C1/C2.
-- PCB footprint references checked: 26 electrical components plus four board-only M3 mounting holes.
-- All 86 component pin rows in `pin-net-audit.csv` compared against the 86 numbered PCB pads; all expected pad-to-net assignments matched. Four explicitly unused CD4021BE pins have no net.
+- Schematic component references checked: U1/U2, J1-J19, R1-R12, C1/C2.
+- PCB footprint references checked: 35 electrical components plus four board-only M3 mounting holes.
+- All 104 component pin rows in `pin-net-audit.csv` compared against the 104 numbered PCB pads; all expected pad-to-net assignments matched. Four explicitly unused CD4021BE pins have no net.
 - Five SNES cable holes are numbered 1, 2, 3, 4, and 7 only; no NC cable holes are provided.
 - The shared LATCH, CLOCK, and GND identities remain distinct in the pin-to-net audit.
 
@@ -35,10 +35,16 @@ fabrication checks have not been run. The board remains unrouted and
 provisional, not manufacturing-ready.
 
 
-## R0.3 / P0.5 — JST-XH connector correction
+## R0.3 / P0.5 (historical) — JST-XH connector correction
 
 - Replaced the side-entry S-series footprints with top-entry B-series footprints: B5B-XH-A for the 5-pin joystick header and B2B-XH-A for each 2-pin button header.
-- All nine connectors are at 0 degrees; pin 1 is leftmost in the PCB top view.
+- All eighteen connectors are at 0 degrees; pin 1 is leftmost in the PCB top view.
 - Repositioned the connector row to respect the official footprint courtyard extents with a nominal 1.5 mm adjacent courtyard gap.
 - The project references KiCad's standard `Connector_JST` library.
 - KiCad ERC/DRC, board opening in KiCad, harness mating, vertical insertion clearance, and enclosure fit remain unverified. The board remains unrouted and is not a fabrication release.
+
+## R0.4 / P0.6 — Separate accessory power outputs
+
+Nine separate optional power outputs J11-J19, each JST-XH B2B-XH-A, vertical 2.50 mm through-hole, pin 1 = SNES VCC (+5 V), pin 2 = GND. J11 joystick; J12 B; J13 Y; J14 Select; J15 Start; J16 A; J17 X; J18 L; J19 R. The existing switch connectors J2-J10 remain unchanged. No third switch pin, separate supply, or additional protection is introduced. Leave accessory loads unplugged until their voltage, polarity, current limiting where required, and total SNES controller-port current budget (including cable voltage drop) are verified. Identical two-pin switch and power housings are not electrically interchangeable; label both harness ends and verify before plugging in.
+
+The nine headers occupy a second front row at y = 5.8 mm, x = 12.0 to 91.2 mm (9.9 mm pitch). The signal row remains at y = 13.5 mm. Board dimensions remain provisional 105 × 75 mm. The source has 35 electrical footprints plus four board-only mounting holes; 104 numbered pads (100 connected, four NC) match the manual pin-to-net CSV. The original 86 pad assignments are unchanged. Generated PCB reference/value coordinates were converted from board-absolute to footprint-local; signal reference labels were moved below the signal row. Structural checks are not KiCad ERC/DRC, native netlist export or fabrication validation. Board remains unrouted.

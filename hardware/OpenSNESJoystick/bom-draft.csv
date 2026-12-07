@@ -6,3 +6,4 @@ J1,1,Five direct-solder SNES cable pads,OpenSNESJoystick:SNES_Cable_Solder_Pads_
 J2,1,"JST XH B5B-XH-A, 5-position, top-entry vertical through-hole header, 2.50 mm pitch",Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical,JST header; vertical plug insertion from above PCB; mating housing/cable crimp selection to verify
 J3-J10,8,"JST XH B2B-XH-A, 2-position, top-entry vertical through-hole header, 2.50 mm pitch",Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,Two conductors per button; vertical plug insertion from above PCB; mating housing/cable crimp selection to verify
 H1-H4,4,"M3 clearance hole, 3.2 mm NPTH",OpenSNESJoystick:MountingHole_M3_3.2mm,Four corner holes; 5 mm center inset; provisional board outline
+J11-J19,9,"JST XH B2B-XH-A; optional +5V/GND power output; vertical 2-pin 2.50 mm",Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,"Pin 1 VCC; pin 2 GND; leave unconnected until accessory current/polarity and SNES supply budget are verified"

@@ -29,3 +29,12 @@ H1,M3 clearance hole 3.2mm,OpenSNESJoystick:MountingHole_M3_3.2mm,5.00,5.00,0.0
 H2,M3 clearance hole 3.2mm,OpenSNESJoystick:MountingHole_M3_3.2mm,100.00,5.00,0.0
 H3,M3 clearance hole 3.2mm,OpenSNESJoystick:MountingHole_M3_3.2mm,5.00,70.00,0.0
 H4,M3 clearance hole 3.2mm,OpenSNESJoystick:MountingHole_M3_3.2mm,100.00,70.00,0.0
+J11,JOY PWR,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,12.00,5.80,0.0
+J12,B PWR,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,21.90,5.80,0.0
+J13,Y PWR,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,31.80,5.80,0.0
+J14,SELECT PWR,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,41.70,5.80,0.0
+J15,START PWR,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,51.60,5.80,0.0
+J16,A PWR,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,61.50,5.80,0.0
+J17,X PWR,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,71.40,5.80,0.0
+J18,L PWR,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,81.30,5.80,0.0
+J19,R PWR,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,91.20,5.80,0.0

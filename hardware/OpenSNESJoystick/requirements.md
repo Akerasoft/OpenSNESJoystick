@@ -1,7 +1,7 @@
 # OpenSNESJoystick — Requirements snapshot
 
-**Revision:** 8.14
-**Status:** Reconstructed native KiCad schematic R0.1 and compact PCB placement draft P0.5 generated; KiCad ERC/DRC and user review pending
+**Revision:** 8.15
+**Status:** KiCad R0.4/P0.6 placement draft; accessory supply verification and ERC/DRC pending
 **Canonical source:** https://github.com/Akerasoft/OpenSNESJoystick/blob/master/requirements.md
 
 The user previously approved a schematic review. The exact native source from that review was not present in GitHub, so the included KiCad schematic is reconstructed from the canonical requirements and pin assignments and requires review. This snapshot accompanies the KiCad source package. The canonical GitHub file above remains the complete source of truth and includes the full requirement register, decision history, and open issues.
@@ -87,14 +87,14 @@ The KiCad project settings, reconstructed editable schematic, and placement-only
 - English is the official language for all project files, documentation, labels, and GitHub communications.
 
 
-## PCB placement draft P0.5 (2026-12-07)
+## PCB placement draft P0.6 (2026-12-07)
 - User requested a smaller PCB after reviewing the 160 × 110 mm P0.2 placement.
-- P0.5 uses a provisional 105 × 75 mm rounded-rectangle outline with 5 mm corner radii, reducing board area by approximately 55.3%.
+- P0.6 uses a provisional 105 × 75 mm rounded-rectangle outline with 5 mm corner radii, reducing board area by approximately 55.3%.
 - Four 3.2 mm NPTH M3 holes remain at 5 mm corner insets.
 - All nine top-entry/vertical JST-XH headers (plugs insert from above the PCB), both CD4021BE DIP-16 packages, twelve axial pull-ups, two bypass capacitors, and the five 4 mm-pitch SNES cable solder holes are retained.
 - The five cable conductors remain +5V, CLOCK, LATCH, DATA, GND; no NC holes are added.
 - All pad-to-net assignments are unchanged.
-- P0.5 is placement only: unrouted, no DRC result, no enclosure interference verification, and not approved for fabrication.
+- P0.6 is placement only: unrouted, no DRC result, no enclosure interference verification, and not approved for fabrication.
 
 ## Language and licensing
 - English remains the official language for all project materials and GitHub communications.
@@ -109,7 +109,7 @@ The KiCad project settings, reconstructed editable schematic, and placement-only
 
 ## v8.13 — GitHub hardware package
 
-- Packaged the native KiCad project, reconstructed schematic, compact P0.5 PCB placement draft, custom symbol/footprint libraries, pin-to-net audit, BOM, and validation documentation for commit under the repository `hardware/` directory.
+- Packaged the native KiCad project, reconstructed schematic, compact P0.6 PCB placement draft, custom symbol/footprint libraries, pin-to-net audit, BOM, and validation documentation for commit under the repository `hardware/` directory.
 - The schematic is reconstructed from the canonical requirements because the exact previously approved native schematic source was not available in the repository.
 - PCB is unrouted and the board outline is provisional; no fabrication release.
 
@@ -122,3 +122,9 @@ The KiCad project settings, reconstructed editable schematic, and placement-only
 - Mating housings/crimp terminals and enclosure insertion clearance still require physical verification.
 
 The v8.14 connector choice supersedes earlier front-facing/side-entry connector-orientation notes: all JST-XH PCB headers are now top-entry/vertical B-series at 0 degrees, with plugs inserted from above the PCB.
+
+## R0.4 / P0.6 — Separate accessory power outputs
+
+Nine separate optional power outputs J11-J19, each JST-XH B2B-XH-A, vertical 2.50 mm through-hole, pin 1 = SNES VCC (+5 V), pin 2 = GND. J11 joystick; J12 B; J13 Y; J14 Select; J15 Start; J16 A; J17 X; J18 L; J19 R. The existing switch connectors J2-J10 remain unchanged. No third switch pin, separate supply, or additional protection is introduced. Leave accessory loads unplugged until their voltage, polarity, current limiting where required, and total SNES controller-port current budget (including cable voltage drop) are verified. Identical two-pin switch and power housings are not electrically interchangeable; label both harness ends and verify before plugging in.
+
+The nine headers occupy a second front row at y = 5.8 mm, x = 12.0 to 91.2 mm (9.9 mm pitch). The signal row remains at y = 13.5 mm. Board dimensions remain provisional 105 × 75 mm. The source has 35 electrical footprints plus four board-only mounting holes; 104 numbered pads (100 connected, four NC) match the manual pin-to-net CSV. The original 86 pad assignments are unchanged. Generated PCB reference/value coordinates were converted from board-absolute to footprint-local; signal reference labels were moved below the signal row. Structural checks are not KiCad ERC/DRC, native netlist export or fabrication validation. Board remains unrouted.
