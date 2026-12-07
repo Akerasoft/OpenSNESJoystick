@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 4.8 | Status: requirements interview
+Revision 4.9 | Status: requirements interview
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -48,7 +48,8 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | CAD-008 | Use a nominal 5 mm top panel with reinforcement ribs on the underside | Confirmed | Top panel has a 5 mm nominal control surface and underside ribs to reinforce the joystick mounting area; rib dimensions remain a design detail to be validated in CAD |
 | CAD-009 | Use 5 mm nominal wall thickness for the bottom enclosure housing | Confirmed | Bottom housing side walls are modeled at 5 mm nominal thickness; local screw bosses, ribs, and PCB standoffs may be locally reinforced as needed in CAD |
 | CAD-010 | Use 5 mm nominal thickness for the bottom enclosure floor | Confirmed | Bottom floor is modeled at 5 mm nominal thickness; local PCB standoff and enclosure fastener areas may be reinforced as needed in CAD |
-| CAD-011 | Use rounded exterior enclosure corners with an approximately 10 mm radius | Confirmed | Top panel and bottom housing use matching rounded external corner geometry with a nominal 10 mm plan-view radius |\n| CAD-012 | Fasten the removable top panel to the bottom housing using six M3 screws distributed around the perimeter | Confirmed | The enclosure uses six M3 top-to-bottom fasteners around the perimeter; exact positions, screw length, and thread engagement are finalized in CAD |
+| CAD-011 | Use rounded exterior enclosure corners with an approximately 10 mm radius | Confirmed | Top panel and bottom housing use matching rounded external corner geometry with a nominal 10 mm plan-view radius |
+| CAD-012 | Fasten the removable top panel to the bottom housing using six M3 screws distributed around the perimeter | Confirmed | The enclosure uses six M3 top-to-bottom fasteners around the perimeter; exact positions and screw length are finalized in CAD |\n| CAD-013 | Form the six top-panel screw threads directly in reinforced printed-plastic bosses; do not use heat-set inserts or separate captive nuts | Confirmed | M3 screws engage threads formed directly in the printed bottom-housing bosses; boss geometry and thread preparation must be validated for the selected print material and repeated servicing |
 | PCB-002 | Provide four corner mounting holes on the PCB for screw-and-standoff mounting using M3 screws | Confirmed | PCB layout includes four corner mounting holes sized for M3 screw clearance; exact hole diameter and positions are finalized against the board outline and enclosure standoffs |
 | PCB-003 | Implement all electronics and connectors on one rectangular PCB | Confirmed | One rectangular KiCad PCB contains the shift-register circuit, control input circuitry, joystick header, button connectors, and SNES cable connection |
 | PCB-004 | Position the PCB near the rear of the bottom housing, away from the joystick mechanism | Confirmed | PCB placement in the enclosure CAD and assembly documentation keeps the board clear of the joystick body, switches, and moving mechanism |
@@ -79,7 +80,8 @@ References: [Sanwa Denshi parts catalogue (JLF series, mounting size)](https://r
 | OPEN-005 | Verify the SNES port supply voltage and current budget, decoupling, latch/clock electrical interface, and CD4021B timing details | Open; SNES-port power source confirmed, electrical limits and circuit implementation require verification |
 | OPEN-006 | Confirm final enclosure external dimensions after component layout and verify rear-center cable exit and strain-relief geometry | Open; nominal 400 mm × 300 mm footprint selected; ABS/ASA, two-piece screw-fastened construction, bottom-housing PCB mounting near the rear, four-corner PCB mounting, and rear-center cable exit selected |
 | OPEN-009 | Select the exact M3 PCB mounting-hole clearance diameter and matching standoff hardware | Open; M3 screw size confirmed |
-| OPEN-011 | Calculate the final bottom enclosure height after measuring the joystick body and completing the PCB/component stack-up | Open; use approximately 36 mm as a provisional Sanwa JLF plate-to-base reference for preliminary CAD only; actual SJ@JX body depth and the PCB/component stack-up must be verified before finalizing or manufacturing the enclosure |\n| OPEN-012 | Define the six top-panel M3 fastener locations, screw length, and thread-engagement method | Open; six perimeter fasteners and M3 size confirmed |
+| OPEN-011 | Calculate the final bottom enclosure height after measuring the joystick body and completing the PCB/component stack-up | Open; use approximately 36 mm as a provisional Sanwa JLF plate-to-base reference for preliminary CAD only; actual SJ@JX body depth and the PCB/component stack-up must be verified before finalizing or manufacturing the enclosure |
+| OPEN-012 | Define the six top-panel M3 fastener locations, screw length, printed-boss pilot/thread geometry, and engagement depth | Open; six perimeter M3 screws threading directly into printed-plastic bosses confirmed |
 
 | OPEN-007 | Confirm exact SNES cable/plug pinout and conductor-to-PCB solder-pad mapping | Open; 3 metre cable length and direct-to-PCB soldering confirmed |
 | OPEN-008 | Confirm connector orientation and cable-side mating housings for all JST-XH connectors | Open |
@@ -136,4 +138,6 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 4.4 — Confirmed a nominal 5 mm top panel with underside reinforcement ribs. Exact rib dimensions and fit of the selected SJ@JX joystick and B07TLT65XG buttons through the 5 mm panel remain subject to CAD and physical verification.
 - 4.5 — Confirmed 5 mm nominal thickness for the bottom enclosure side walls; local screw bosses, ribs, and PCB standoffs may be reinforced as required.
 - 4.6 — Confirmed 5 mm nominal thickness for the bottom enclosure floor; local PCB standoff and enclosure fastener areas may be reinforced as needed.
-- 4.7 — Confirmed matching rounded exterior corners on the top panel and bottom housing, with an approximately 10 mm plan-view radius.\n- 4.8 — Confirmed six M3 screws distributed around the perimeter to fasten the removable top panel to the bottom housing; exact positions and thread engagement remain to be designed.
+- 4.7 — Confirmed matching rounded exterior corners on the top panel and bottom housing, with an approximately 10 mm plan-view radius.
+- 4.8 — Confirmed six M3 screws distributed around the perimeter to fasten the removable top panel to the bottom housing.
+- 4.9 — Confirmed that the six M3 screws thread directly into reinforced printed-plastic bosses; heat-set inserts and separate captive nuts are not used. Pilot/thread geometry and engagement depth remain to be designed and validated.
