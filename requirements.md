@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 6.6 | Status: requirements interview
+Revision 6.7 | Status: requirements interview
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -38,6 +38,7 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | HW-016 | Do not include additional reverse-polarity or overcurrent protection circuitry; keep the power circuit simple | Confirmed | No dedicated reverse-polarity or overcurrent protection components are included; supply limits, correct cable wiring, and required decoupling still must be verified |
 | HW-017 | Do not include a power indicator LED | Confirmed | No dedicated power-status LED is fitted to the enclosure or PCB |
 | HW-018 | Review and obtain user approval for each electrical component value individually before treating it as confirmed for the schematic or bill of materials | Confirmed | Present one proposed component value at a time with its function and rationale; do not silently select or finalize unapproved values. Previously confirmed values, including the 10 kΩ active-input pull-ups, remain confirmed unless the user explicitly reopens them |
+| HW-019 | Fit one 100 nF ceramic bypass capacitor between VCC and GND close to each CD4021B | Confirmed | Two 100 nF ceramic capacitors are fitted, one local to each CD4021B power-pin pair |
 | PCB-001 | Create the electronics in KiCad | Confirmed | Editable KiCad schematic and PCB source are provided |
 | CAD-001 | Create a FreeCAD enclosure for the joystick | Confirmed | Editable FreeCAD source is provided with the project |
 | CAD-002 | Design the enclosure for 3D printing in ABS or ASA | Confirmed | Enclosure geometry is designed with ABS/ASA printing in mind; final print orientation, wall thicknesses, clearances, and material choice are documented before manufacture |
@@ -176,3 +177,4 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 6.4 — Confirmed both CD4021B chips are soldered directly to the PCB without DIP sockets.
 - 6.5 — Confirmed all other through-hole components are also soldered directly to the PCB without sockets.
 - 6.6 — Confirmed that every not-yet-approved electrical component value must be presented to the user individually for approval before being finalized; existing confirmed values remain in force.
+- 6.7 — Approved one 100 nF ceramic VCC-to-GND bypass capacitor placed close to each CD4021B (two total).
