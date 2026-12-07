@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 8.2 | Status: requirements interview
+Revision 8.3 | Status: requirements interview
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -34,7 +34,7 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | HW-012 | Wire each pushbutton using only its two switch contacts and a 2-conductor, 2-pin JST-XH harness; do not provide a third LED connection | Confirmed | One conductor carries the active-low control input and the other connects to GND. The actual button connection is 2-pin, not a 3-pin connector; no LED wiring is used |
 | HW-013 | Use a 3 metre permanently attached SNES controller cable | Confirmed | Cable length from enclosure exit to SNES plug is 3 metres |
 | HW-014 | Solder the five conductors of the permanently attached SNES cable directly to the PCB using five plated through-holes | Confirmed | Provide exactly five plated through-hole solder points, one each for +5V, CLOCK, LATCH, DATA, and GND. Do not provide unused/NC cable terminals or PCB connection pads; no removable cable connector is used on the PCB |
-| HW-030 | Use provisional cable-wire and PCB solder-hole dimensions for layout | Design assumption accepted for preliminary layout; physical fit unverified | Assume 26 AWG stranded conductors; use five plated through-holes with 1.2 mm finished hole diameter and 2.2 mm copper pad diameter (0.5 mm nominal radial annular ring). Recheck against the actual stripped cable conductors before fabrication; provide strain relief so cable loads are not carried by solder joints |
+| HW-030 | Use provisional cable-wire and PCB solder-hole dimensions for layout | Design assumption accepted for preliminary layout; physical fit unverified | Assume 26 AWG stranded conductors; use five plated through-holes with 1.2 mm finished hole diameter and 2.2 mm copper pad diameter (0.5 mm nominal radial annular ring). Arrange the five holes in one straight row at 4.0 mm center-to-center pitch, ordered +5V, CLOCK, LATCH, DATA, GND from one end to the other (16 mm first-to-last center span). Recheck against the actual stripped cable conductors before fabrication; provide strain relief so cable loads are not carried by solder joints |
 | HW-015 | Power the controller electronics directly from the SNES controller port | Confirmed | Controller receives its operating supply through the permanently attached SNES cable; no external power supply or battery is required |
 | HW-016 | Do not include additional reverse-polarity or overcurrent protection circuitry; keep the power circuit simple | Confirmed | No dedicated reverse-polarity or overcurrent protection components are included; supply limits, correct cable wiring, and required decoupling still must be verified |
 | HW-017 | Do not include a power indicator LED | Confirmed | No dedicated power-status LED is fitted to the enclosure or PCB |
@@ -80,6 +80,7 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | PCB-013 | Use through-hole components, including DIP-packaged CD4021B shift registers | Confirmed | Circuit components use through-hole mounting; both Texas Instruments CD4021B devices are specified in DIP packages |
 | PCB-014 | Solder both CD4021B shift registers directly to the PCB without DIP sockets | Confirmed | Both 16-pin DIP CD4021B packages are soldered directly into the PCB; no IC sockets are used |
 | PCB-015 | Solder all other through-hole components directly to the PCB without sockets | Confirmed | All other through-hole components are mounted directly to the PCB; no component sockets are used |
+| PCB-016 | Arrange the five SNES cable solder holes in one straight row | Confirmed | Exactly five plated through-holes are placed in a single straight row at 4.0 mm center-to-center pitch, ordered +5V, CLOCK, LATCH, DATA, GND from one end to the other. The first-to-last hole center span is 16 mm. No holes are provided for unconnected SNES positions 5 or 6 |
 | PCB-004 | Position the PCB near the rear of the bottom housing, away from the joystick mechanism | Confirmed | PCB placement in the enclosure CAD and assembly documentation keeps the board clear of the joystick body, switches, and moving mechanism |
 | DOC-001 | Maintain this root requirements.md as the project requirements source of truth | Confirmed | Update requirement status, acceptance criteria, open decisions, verification, and revision history as the project evolves |
 
@@ -113,7 +114,7 @@ References: [Sanwa Denshi parts catalogue (JLF series, mounting size)](https://r
 | OPEN-012 | Define the six top-panel M3 fastener locations, screw length, printed-boss pilot/thread geometry, and engagement depth | Open; six perimeter M3 screws threading directly into printed-plastic bosses confirmed |
 | OPEN-014 | Complete individual user review and approval of every electrical component value not already confirmed before finalizing the schematic and bill of materials | Open; present one proposed value at a time and record each decision |
 
-| OPEN-007 | Verify exact SNES plug pin numbering, cable conductor colours, actual conductor gauge, and mapping of the five used signals to the five PCB plated through-hole solder points | Open; preliminary layout assumes 26 AWG stranded wire and uses 1.2 mm finished holes with 2.2 mm pads. Actual wire fit and conductor-to-pad mapping must be checked against the cable before fabrication |
+| OPEN-007 | Verify exact SNES plug pin numbering/orientation, cable conductor colours, actual conductor gauge, and mapping of the five used signals to the five PCB plated through-hole solder points | Open; five-hole straight-row arrangement and 4.0 mm pitch approved. Preliminary layout assumes 26 AWG stranded wire, 1.2 mm finished holes, and 2.2 mm pads. Actual wire fit, plug orientation, and conductor-to-pad mapping must be checked against the cable before fabrication |
 | OPEN-008 | Confirm connector orientation and cable-side mating housings for all JST-XH connectors | Open |
 
 ## Verification status
@@ -141,6 +142,7 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 8.0 — User approved using five plated through-hole solder points for the five SNES cable conductors (+5V, CLOCK, LATCH, DATA, GND). No holes or pads are provided for NC positions.
 - 8.1 — At the user's request, selected a preliminary cable assumption of 26 AWG stranded conductors and five 1.2 mm finished plated through-holes with 2.2 mm copper pads. This is a layout estimate only; verify actual wire fit before PCB fabrication and retain cable strain relief.
 - 8.2 — Cross-checked the CD4021B pinout, P/S mode, positive-edge shifting, parallel-input order, cascade, and 16-position SNES sequence against the TI datasheet and SNES protocol references. Closed the schematic-level serial mapping review; retained bench verification and SNES port power/current checks as open work.
+- 8.3 — User approved five SNES cable plated through-holes in one straight row at 4.0 mm center-to-center pitch, ordered +5V, CLOCK, LATCH, DATA, GND; first-to-last center span is 16 mm. No holes for NC positions. Cable gauge, wire colours, plug orientation, and final hole fit remain to be verified.
 - 1.3 — Selected a nominal 28 mm panel mounting hole for the arcade buttons based on the diagram's 28 mm lower-body dimension; physical fit and panel-thickness compatibility remain to be verified.
 - 1.4 — Recorded selected SJ@JX Sanwa-style joystick (ASIN B086ZRDWBH), with four microswitches, 8-way operation, and a 5-pin directional cable. Exact mounting pattern and mating connector remain open.
 - 1.5 — User supplied 54 mm × 95 mm for the four corner screw locations on the SJ@JX joystick. Units confirmed as millimetres; orientation and center-to-center interpretation remained open.
