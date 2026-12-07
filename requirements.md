@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 8.7 | Status: schematic approved; PCB layout pending
+Revision 8.8 | Status: schematic approved; PCB layout pending; CC BY 4.0 selected
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -8,6 +8,7 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 
 | ID | Requirement | Status | Acceptance criteria |
 |---|---|---|---|
+| LIC-001 | License original project documentation, schematics, PCB designs, CAD models, build instructions, and other project-authored design materials under Creative Commons Attribution 4.0 International (CC BY 4.0) | Confirmed | Provide a root `LICENSE` file with the CC BY 4.0 legal-code link and attribution guidance. Third-party materials remain under their respective licenses/terms; do not imply that this project grants patent or trademark rights |
 | SYS-001 | Connect directly to an original SNES controller port | Confirmed | Completed controller presents the expected electrical interface and works on original SNES hardware |
 | UX-001 | Use an arcade-style control layout | Confirmed | Enclosure has one joystick position, six action-button positions, and Start/Select positions |
 | UX-002 | Provide six action buttons: A, B, X, Y, L, R | Confirmed | All six controls are present and mapped to the corresponding SNES inputs |
@@ -123,7 +124,7 @@ References: [Sanwa Denshi parts catalogue (JLF series, mounting size)](https://r
 
 The CD4021B pin assignments, P/S control behavior, positive-edge serial shifting, Q8 output, and P8-to-P1 serial direction were checked against the Texas Instruments CD4021B datasheet. The selected cascade and parallel-input mapping were cross-checked against the documented SNES serial order: B, Y, Select, Start, Up, Down, Left, Right, A, X, L, R, followed by four HIGH positions. The SNES protocol reference describes a positive 12 µs latch pulse, a 6 µs delay to the clock train, sixteen 12 µs clock periods, and data sampling on falling clock edges. TI specifies at 5 V a 3 MHz maximum clock frequency, 180 ns minimum clock pulse width, 160 ns minimum P/S pulse width, and 280 ns P/S removal time. These figures indicate timing compatibility on paper; clock rise/fall time, actual SNES port supply/current, DATA loading/levels, and the complete circuit still require bench verification. References: [TI CD4021B datasheet](https://www.ti.com/lit/ds/symlink/cd4021b.pdf), [SNES controller pinout and protocol](https://www.kaiserland77.com/wikines77/images/4/4f/SNES_Pinouts_%26_Protocol.pdf), [Super Famicom controller port pinout](https://wiki.superfamicom.org/schematics-ports-and-pinouts).
 
-The editable KiCad project source package is recorded as `hardware/OpenSNESJoystick_KiCad_Project.zip`. The user explicitly approved the schematic review. No separate KiCad ERC report or KiCad-exported netlist is recorded here; preserve the exact approved schematic source and archive those validation outputs when available. No PCB layout, enclosure CAD, manufacturing output, or physical hardware has been verified. The pushbutton dimensions are transcribed from the user-supplied diagram, not measured from a physical part. The joystick selection is recorded, but the mounting geometry and exact mating connector have not been verified. Do not release enclosure or PCB manufacturing files until the relevant mechanical and electrical blockers are resolved.
+The repository root `LICENSE` file applies CC BY 4.0 to original project-authored documentation and design materials, including schematics, PCB designs, CAD models, build instructions, and related documentation. Third-party datasheets, library content, and other external assets remain under their own terms. Software/firmware, if later added, should be reviewed separately. The editable KiCad project source package is recorded as `hardware/OpenSNESJoystick_KiCad_Project.zip`. The user explicitly approved the schematic review. No separate KiCad ERC report or KiCad-exported netlist is recorded here; preserve the exact approved schematic source and archive those validation outputs when available. No PCB layout, enclosure CAD, manufacturing output, or physical hardware has been verified. The pushbutton dimensions are transcribed from the user-supplied diagram, not measured from a physical part. The joystick selection is recorded, but the mounting geometry and exact mating connector have not been verified. Do not release enclosure or PCB manufacturing files until the relevant mechanical and electrical blockers are resolved.
 
 ## Change history
 
