@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 6.1 | Status: requirements interview
+Revision 6.2 | Status: requirements interview
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -61,7 +61,8 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | PCB-007 | Use a two-layer PCB with copper on both sides | Confirmed | KiCad board uses top and bottom copper layers to support compact, reliable routing of the two CD4021B shift registers, controls, and SNES interface |
 | PCB-008 | Use 1 oz (35 µm nominal) copper thickness on both PCB layers | Confirmed | Standard 1 oz copper is used on the top and bottom copper layers |
 | PCB-009 | Use a nominal 1.6 mm finished PCB thickness | Confirmed | Two-layer board uses standard 1.6 mm overall substrate thickness |
-| PCB-010 | Use lead-free HASL surface finish on the PCB | Confirmed | Both sides receive a lead-free hot-air-solder-leveling finish suitable for the through-hole and surface-mount components used on the board |\n| PCB-011 | Use green solder mask on the PCB | Confirmed | Both PCB sides use green solder mask |
+| PCB-010 | Use lead-free HASL surface finish on the PCB | Confirmed | Both sides receive a lead-free hot-air-solder-leveling finish suitable for the through-hole and surface-mount components used on the board |
+| PCB-011 | Use green solder mask on the PCB | Confirmed | Both PCB sides use green solder mask |\n| PCB-012 | Use white PCB silkscreen for component labels and markings | Confirmed | White silkscreen includes the OpenSNESJoystick project name, connector identifiers, pin labels, and useful component/reference markings |
 | PCB-004 | Position the PCB near the rear of the bottom housing, away from the joystick mechanism | Confirmed | PCB placement in the enclosure CAD and assembly documentation keeps the board clear of the joystick body, switches, and moving mechanism |
 | DOC-001 | Maintain this root requirements.md as the project requirements source of truth | Confirmed | Update requirement status, acceptance criteria, open decisions, verification, and revision history as the project evolves |
 
@@ -162,4 +163,5 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 5.7 — Confirmed a two-layer PCB with copper on both sides.
 - 5.8 — Confirmed standard 1 oz copper thickness on both PCB layers.
 - 5.9 — Confirmed nominal 1.6 mm finished PCB thickness.
-- 6.0 — Confirmed lead-free HASL surface finish.\n- 6.1 — Confirmed green solder mask color.
+- 6.0 — Confirmed lead-free HASL surface finish.
+- 6.1 — Confirmed green solder mask color.\n- 6.2 — Confirmed white silkscreen for component labels and markings, including the OpenSNESJoystick project name and connector labels.
