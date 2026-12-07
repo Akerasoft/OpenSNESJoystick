@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 6.9 | Status: requirements interview
+Revision 7.0 | Status: requirements interview
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -40,6 +40,7 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | HW-018 | Review and obtain user approval for each electrical component value individually before treating it as confirmed for the schematic or bill of materials | Confirmed | Present one proposed component value at a time with its function and rationale; do not silently select or finalize unapproved values. Previously confirmed values, including the 10 kΩ active-input pull-ups, remain confirmed unless the user explicitly reopens them |
 | HW-019 | Fit one 100 nF ceramic bypass capacitor between VCC and GND close to each CD4021B | Confirmed | Two 100 nF ceramic capacitors are fitted, one local to each CD4021B power-pin pair |
 | HW-021 | Rate both 100 nF ceramic CD4021B bypass capacitors for 50 V | Confirmed | Both local bypass capacitors are through-hole ceramic parts rated 50 V |
+| HW-022 | Select the dielectric for the 100 nF bypass capacitors based on part availability; no user preference between X7R and X5R | Confirmed | Choose an available X7R or X5R through-hole ceramic part that meets the approved 100 nF and 50 V specifications |
 | HW-020 | Do not add a separate bulk capacitor across the SNES-supplied VCC and GND rails | Confirmed | The power rail uses the two approved local 100 nF CD4021B bypass capacitors and no additional bulk capacitor |
 | PCB-001 | Create the electronics in KiCad | Confirmed | Editable KiCad schematic and PCB source are provided |
 | CAD-001 | Create a FreeCAD enclosure for the joystick | Confirmed | Editable FreeCAD source is provided with the project |
@@ -182,3 +183,4 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 6.7 — Approved one 100 nF ceramic VCC-to-GND bypass capacitor placed close to each CD4021B (two total).
 - 6.8 — Declined the proposed additional 10 µF bulk capacitor; no separate bulk capacitor is included.
 - 6.9 — Approved 50 V voltage rating for both 100 nF through-hole ceramic CD4021B bypass capacitors.
+- 7.0 — No preference between X7R and X5R dielectric for the 100 nF bypass capacitors; select based on availability while meeting the approved value, voltage rating, and through-hole requirement.
