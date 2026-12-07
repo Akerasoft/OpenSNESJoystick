@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 7.6 | Status: requirements interview
+Revision 7.7 | Status: requirements interview
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -47,6 +47,7 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | HW-026 | Connect pin 9 (P/S, Parallel/Serial Control) of both CD4021B shift registers directly to the SNES LATCH signal | Confirmed | U1 pin 9 and U2 pin 9 share the SNES LATCH net; no separate reset pin or dedicated reset circuit is used for this function |
 | HW-027 | Connect pin 10 (CLOCK) of both CD4021B shift registers directly to the SNES CLOCK signal | Confirmed | U1 pin 10 and U2 pin 10 share the SNES CLOCK net without separate clock-conditioning circuits; electrical timing verification remains required |
 | HW-028 | Cascade the CD4021B shift registers with U1 pin 3 (Q8) connected to U2 pin 11 (SERIAL IN), and connect U2 pin 3 (Q8) to SNES DATA | Confirmed | U2 is the first-output register for B through Right; U1 supplies A through R and the four trailing logic-HIGH positions. This is the user's selected cascade direction; full pin mapping and timing verification remain open |
+| HW-029 | Connect U1 pin 11 (SERIAL IN) to GND | Confirmed | The serial input of the first shift register, U1, is tied to the circuit ground reference rather than left floating or tied to VCC; end-to-end serial timing and bit-order verification remain open |
 | HW-020 | Do not add a separate bulk capacitor across the SNES-supplied VCC and GND rails | Confirmed | The power rail uses the two approved local 100 nF CD4021B bypass capacitors and no additional bulk capacitor |
 | PCB-001 | Create the electronics in KiCad | Confirmed | Editable KiCad schematic and PCB source are provided |
 | CAD-001 | Create a FreeCAD enclosure for the joystick | Confirmed | Editable FreeCAD source is provided with the project |
@@ -102,7 +103,7 @@ References: [Sanwa Denshi parts catalogue (JLF series, mounting size)](https://r
 | OPEN-001 | Verify that a nominal 28 mm panel mounting hole fits the selected B07TLT65XG pushbutton in the 5 mm reinforced top panel; confirm supported panel thickness and detailed body clearance | Open; nominal 28 mm cutout and 5 mm panel selected, physical fit still requires verification |
 | OPEN-002 | Confirm M3 screw clearance-hole diameter, shaft opening, mounting height, actual SJ@JX body depth from the panel mounting surface to the lowest joystick component, and compatibility with the selected 5 mm panel thickness | Open; 54 mm × 95 mm center-to-center spacing and M3 screw size supplied. Sanwa JLF reference plate-to-base dimension is approximately 36 mm, but this must not be assumed for SJ@JX |
 | OPEN-003 | Confirm whether the supplied joystick's 5-pin cable connector mates directly with the specified PCB JST-XH 2.50 mm header; otherwise define an adapter harness | Open; connector housing and pitch are not yet verified |
-| OPEN-004 | Verify the complete mapping from the standard SNES serial sequence to CD4021B parallel input pins and confirm serial output orientation against the TI datasheet and SNES timing | Open; cascade direction is user-confirmed as U1 pin 3 to U2 pin 11, with U2 pin 3 driving SNES DATA; individual parallel-input mapping and end-to-end sequence still require verification |
+| OPEN-004 | Verify the complete mapping from the standard SNES serial sequence to CD4021B parallel input pins and confirm serial output orientation against the TI datasheet and SNES timing | Open; cascade direction is user-confirmed as U1 pin 3 to U2 pin 11, U1 pin 11 tied to GND, and U2 pin 3 driving SNES DATA; individual parallel-input mapping and end-to-end sequence still require verification |
 | OPEN-005 | Verify the SNES port supply voltage and current budget, decoupling, latch/clock electrical interface, and CD4021B timing details | Open; SNES-port power source confirmed, electrical limits and circuit implementation require verification |
 | OPEN-006 | Confirm final enclosure external dimensions after component layout and verify rear-center cable exit and strain-relief geometry | Open; nominal 400 mm × 300 mm footprint selected; ABS/ASA, two-piece screw-fastened construction, bottom-housing PCB mounting near the rear, four-corner PCB mounting, and rear-center cable exit selected |
 | OPEN-009 | Define the exact M3 PCB mounting-hole clearance diameter, printed-standoff pilot/thread geometry, standoff height, and screw engagement depth | Open; four M3 screws threading directly into reinforced printed-plastic PCB standoffs confirmed; standoff height will be derived from solder-joint and component/connector clearances after PCB layout |
@@ -196,3 +197,4 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 7.4 — Approved direct connection of CD4021B pin 9 (P/S) on both U1 and U2 to the shared SNES LATCH signal.
 - 7.5 — Approved direct connection of CD4021B pin 10 (CLOCK) on both U1 and U2 to the shared SNES CLOCK signal.
 - 7.6 — Approved cascade direction U1 pin 3 (Q8) to U2 pin 11 (SERIAL IN), with U2 pin 3 (Q8) driving SNES DATA; U2 is assigned to the first eight serial positions and U1 to the next eight.
+- 7.7 — Approved tying U1 pin 11 (SERIAL IN) directly to GND.
