@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 7.9 | Status: requirements interview
+Revision 8.0 | Status: requirements interview
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -33,7 +33,7 @@ This file is the source of truth for OpenSNESJoystick requirements. Requirement 
 | HW-011 | Use JST-XH 2.50 mm pitch for all eight 2-pin pushbutton connectors | Confirmed | Each pushbutton connector is a 2-position JST-XH compatible footprint with 2.50 mm pitch |
 | HW-012 | Wire each pushbutton using only its two switch contacts and a 2-conductor, 2-pin JST-XH harness; do not provide a third LED connection | Confirmed | One conductor carries the active-low control input and the other connects to GND. The actual button connection is 2-pin, not a 3-pin connector; no LED wiring is used |
 | HW-013 | Use a 3 metre permanently attached SNES controller cable | Confirmed | Cable length from enclosure exit to SNES plug is 3 metres |
-| HW-014 | Solder the five conductors of the permanently attached SNES cable directly to the PCB | Confirmed | Provide exactly five cable solder connections/pads for the five used signals. Do not provide unused/NC cable terminals, plated through-holes, or PCB connection pads; no removable cable connector is used on the PCB |
+| HW-014 | Solder the five conductors of the permanently attached SNES cable directly to the PCB using five plated through-holes | Confirmed | Provide exactly five plated through-hole solder points, one each for +5V, CLOCK, LATCH, DATA, and GND. Do not provide unused/NC cable terminals or PCB connection pads; no removable cable connector is used on the PCB |
 | HW-015 | Power the controller electronics directly from the SNES controller port | Confirmed | Controller receives its operating supply through the permanently attached SNES cable; no external power supply or battery is required |
 | HW-016 | Do not include additional reverse-polarity or overcurrent protection circuitry; keep the power circuit simple | Confirmed | No dedicated reverse-polarity or overcurrent protection components are included; supply limits, correct cable wiring, and required decoupling still must be verified |
 | HW-017 | Do not include a power indicator LED | Confirmed | No dedicated power-status LED is fitted to the enclosure or PCB |
@@ -112,7 +112,7 @@ References: [Sanwa Denshi parts catalogue (JLF series, mounting size)](https://r
 | OPEN-012 | Define the six top-panel M3 fastener locations, screw length, printed-boss pilot/thread geometry, and engagement depth | Open; six perimeter M3 screws threading directly into printed-plastic bosses confirmed |
 | OPEN-014 | Complete individual user review and approval of every electrical component value not already confirmed before finalizing the schematic and bill of materials | Open; present one proposed value at a time and record each decision |
 
-| OPEN-007 | Confirm exact SNES plug pin numbering, cable conductor colours, and mapping of the five used signals to the five PCB solder pads | Open; cable has exactly five conductors and no NC wires/terminals; exact pin numbering, wire colours, and conductor-to-pad mapping remain to be verified |
+| OPEN-007 | Confirm exact SNES plug pin numbering, cable conductor colours, conductor gauge, and mapping of the five used signals to the five PCB plated through-hole solder points; determine suitable finished hole and pad dimensions | Open; five plated through-hole solder points approved, one each for +5V, CLOCK, LATCH, DATA, and GND. Exact plug pin numbering, wire colours, wire gauge, and hole/pad dimensions remain to be verified |
 | OPEN-008 | Confirm connector orientation and cable-side mating housings for all JST-XH connectors | Open |
 
 ## Verification status
@@ -135,6 +135,7 @@ No schematic, PCB, enclosure, manufacturing output, or physical hardware has bee
 - 1.2 — Confirmed switch-only wiring using a 2-pin JST-XH harness.
 - 7.8 — User clarified that the selected button's actual connection is two switch contacts with a 2-wire / 2-pin JST cable, not a 3-pin connector. The 33 mm cap, 28 mm lower-body diameter, and 40 mm overall height remain unchanged; remove all third-pin/LED-terminal depictions from schematics and harness drawings.
 - 7.9 — User clarified that the permanently attached SNES cable has exactly five conductors. Unconnected/NC positions are not wires and must not be represented by PCB pads, plated through-holes, or cable solder terminals. The PCB cable interface is limited to five solder connections; exact plug pin numbering, wire colours, and signal-to-pad mapping remain open.
+- 8.0 — User approved using five plated through-hole solder points for the five SNES cable conductors (+5V, CLOCK, LATCH, DATA, GND). No holes or pads are provided for NC positions. Wire gauge and suitable hole/pad dimensions remain open.
 - 1.3 — Selected a nominal 28 mm panel mounting hole for the arcade buttons based on the diagram's 28 mm lower-body dimension; physical fit and panel-thickness compatibility remain to be verified.
 - 1.4 — Recorded selected SJ@JX Sanwa-style joystick (ASIN B086ZRDWBH), with four microswitches, 8-way operation, and a 5-pin directional cable. Exact mounting pattern and mating connector remain open.
 - 1.5 — User supplied 54 mm × 95 mm for the four corner screw locations on the SJ@JX joystick. Units confirmed as millimetres; orientation and center-to-center interpretation remained open.
