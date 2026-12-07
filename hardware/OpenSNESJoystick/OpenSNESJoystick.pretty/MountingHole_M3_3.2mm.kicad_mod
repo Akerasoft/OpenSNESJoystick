@@ -1,0 +1,5 @@
+(footprint "MountingHole_M3_3.2mm" (version 20240108) (generator "pcbnew") (layer "F.Cu")
+ (descr "M3 clearance mounting hole, 3.2 mm non-plated through hole") (tags "mounting hole M3 NPTH 3.2mm") (attr board_only)
+ (fp_circle (center 0 0) (end 1.6 0) (stroke (width 0.12) (type default)) (fill none) (layer "F.Fab"))
+ (fp_circle (center 0 0) (end 1.8 0) (stroke (width 0.12) (type default)) (fill none) (layer "F.CrtYd"))
+ (pad "" np_thru_hole circle (at 0 0) (size 3.2 3.2) (drill 3.2) (layers "*.Cu" "*.Mask")))

@@ -1,0 +1,38 @@
+OpenSNESJoystick — Project License
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+SPDX-License-Identifier: CC-BY-4.0
+
+Copyright (c) 2016 Akerasoft
+
+Unless otherwise noted, original project-authored OpenSNESJoystick materials
+are licensed under the Creative Commons Attribution 4.0 International Public
+License (CC BY 4.0). This includes project documentation, requirements,
+schematics, PCB designs and layouts, enclosure CAD models, diagrams,
+assembly instructions, and build documentation.
+
+The complete and controlling legal code is available at:
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+License deed and human-readable summary:
+https://creativecommons.org/licenses/by/4.0/
+
+Attribution:
+"OpenSNESJoystick project, Akerasoft, Copyright 2016, licensed under
+CC BY 4.0."
+
+When sharing the licensed material, provide appropriate credit, include a
+link to the license, and indicate whether changes were made. Do not imply
+that Akerasoft endorses you or your use.
+
+Scope exclusions:
+Third-party materials, including vendor datasheets, component-library
+content, fonts, images, and other external assets, are not relicensed by this
+notice and remain subject to their own copyright notices and license terms.
+Product names, trademarks, and logos remain the property of their respective
+owners. This license does not grant patent or trademark rights.
+
+Software and firmware:
+Software or firmware added to the project is not included unless it is
+expressly identified as being covered by this project license. Review and
+license such material separately where appropriate.

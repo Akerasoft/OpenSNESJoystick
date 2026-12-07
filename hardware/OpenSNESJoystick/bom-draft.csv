@@ -1,0 +1,8 @@
+Reference,Quantity,Value / description,Footprint,Status / note
+"U1,U2",2,"Texas Instruments CD4021BE, 16-pin plastic PDIP/N",Package_DIP:DIP-16_W7.62mm,Direct solder; no sockets; exact device selected
+R1-R12,12,"10 kΩ DIN0207 axial, 0.25 W provisional",Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,Package selected for placement draft; tolerance/power rating to confirm
+"C1,C2",2,"100 nF, 50 V ceramic disc, X7R/X5R",Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,5.00 mm pitch provisional footprint; body fit to verify
+J1,1,Five direct-solder SNES cable pads,OpenSNESJoystick:SNES_Cable_Solder_Pads_1x05_P4.00mm,"1.2 mm finished holes, 2.2 mm pads, 4.0 mm pitch; five wired conductors only"
+J2,1,"JST XH B5B-XH-A, 5-position, top-entry vertical through-hole header, 2.50 mm pitch",Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical,JST header; vertical plug insertion from above PCB; mating housing/cable crimp selection to verify
+J3-J10,8,"JST XH B2B-XH-A, 2-position, top-entry vertical through-hole header, 2.50 mm pitch",Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,Two conductors per button; vertical plug insertion from above PCB; mating housing/cable crimp selection to verify
+H1-H4,4,"M3 clearance hole, 3.2 mm NPTH",OpenSNESJoystick:MountingHole_M3_3.2mm,Four corner holes; 5 mm center inset; provisional board outline

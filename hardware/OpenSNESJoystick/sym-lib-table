@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "OpenSNESJoystick") (type "KiCad") (uri "${KIPRJMOD}/OpenSNESJoystick.kicad_sym") (options "") (descr "OpenSNESJoystick custom schematic symbols"))
+)

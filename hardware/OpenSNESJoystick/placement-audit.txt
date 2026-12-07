@@ -1,0 +1,18 @@
+OpenSNESJoystick PCB placement draft P0.5
+
+PASS: Board outline is a closed 105 x 75 mm rounded rectangle with 5 mm corner radii.
+PASS: Board area reduced from 17,600 mm^2 (160 x 110 mm) to 7,875 mm^2 (105 x 75 mm), a 55.3% reduction.
+PASS: Both U1 and U2 are Texas Instruments CD4021BE 16-pin plastic PDIP/N devices; direct solder, no sockets.
+PASS: All 26 component footprints remain placed: U1/U2, J1-J10, R1-R12, C1/C2.
+PASS: Four board-only M3 3.2 mm NPTH mounting holes remain at 5 mm corner insets.
+PASS: J1 has exactly five cable solder pads numbered 1,2,3,4,7; no NC pads; 4.0 mm pitch.
+PASS: J2 uses JST XH B5B-XH-A top-entry/vertical through-hole footprint; J3-J10 use JST XH B2B-XH-A top-entry/vertical through-hole footprints. All nine are at 0 degrees; no side-entry/right-angle PCB headers are used.
+PASS: All 82 connected pad-to-net assignments are unchanged from P0.2; the 86 schematic pin rows (including four NC pins) are accounted for.
+PASS: Eight 2-pin button connectors and one 5-pin joystick connector are placed across the front row. Their official KiCad footprint courtyard outlines have 1.5 mm nominal gaps between adjacent headers and remain inside the 105 x 75 mm board outline.
+PASS: All four mounting holes, component footprints, and the five cable solder holes remain inside the new board outline.
+
+PROVISIONAL: 105 x 75 mm board outline; 5 mm corner radius; 3.2 mm NPTH M3 holes; DIN0207 0.25 W axial resistor footprint; 5.00 mm pitch ceramic-disc capacitor footprint.
+
+NOT COMPLETE: No copper routing, vias, copper zones, filled ground plane, or KiCad DRC result. No FreeCAD enclosure interference check. Physical JST mating housings/crimp terminals, harness, passive body, cable conductor, joystick connector, top-entry plug insertion clearance, and enclosure clearances still require verification. Not a fabrication release.
+
+PART-NUMBER: U1 and U2 displayed values and BOM specify CD4021BE. The library symbol identifier remains CD4021B because it is a generic family pinout symbol.

@@ -1,0 +1,31 @@
+Reference,Value,Footprint,X_mm,Y_mm,Rotation_deg
+U1,CD4021BE,Package_DIP:DIP-16_W7.62mm,35.00,26.50,0.0
+U2,CD4021BE,Package_DIP:DIP-16_W7.62mm,51.00,26.50,0.0
+J2,Joystick JST-XH 5-pin,Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical,7.90,13.50,0.0
+J3,B button JST-XH 2-pin,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,25.30,13.50,0.0
+J4,Y button JST-XH 2-pin,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,35.20,13.50,0.0
+J5,SELECT button JST-XH 2-pin,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,45.10,13.50,0.0
+J6,START button JST-XH 2-pin,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,55.00,13.50,0.0
+J7,A button JST-XH 2-pin,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,64.90,13.50,0.0
+J8,X button JST-XH 2-pin,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,74.80,13.50,0.0
+J9,L button JST-XH 2-pin,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,84.70,13.50,0.0
+J10,R button JST-XH 2-pin,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,94.60,13.50,0.0
+J1,SNES cable solder pads,OpenSNESJoystick:SNES_Cable_Solder_Pads_1x05_P4.00mm,44.50,70.00,0.0
+R1,10k 1/4W axial (provisional),Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,15.00,54.00,0.0
+R2,10k 1/4W axial (provisional),Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,30.00,54.00,0.0
+R3,10k 1/4W axial (provisional),Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,45.00,54.00,0.0
+R4,10k 1/4W axial (provisional),Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,60.00,54.00,0.0
+R5,10k 1/4W axial (provisional),Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,75.00,54.00,0.0
+R6,10k 1/4W axial (provisional),Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,90.00,54.00,0.0
+R7,10k 1/4W axial (provisional),Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,15.00,61.50,0.0
+R8,10k 1/4W axial (provisional),Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,30.00,61.50,0.0
+R9,10k 1/4W axial (provisional),Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,45.00,61.50,0.0
+R10,10k 1/4W axial (provisional),Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,60.00,61.50,0.0
+R11,10k 1/4W axial (provisional),Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,75.00,61.50,0.0
+R12,10k 1/4W axial (provisional),Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,90.00,61.50,0.0
+C1,100nF 50V ceramic disc (provisional),Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,42.50,49.00,0.0
+C2,100nF 50V ceramic disc (provisional),Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,59.50,49.00,0.0
+H1,M3 clearance hole 3.2mm,OpenSNESJoystick:MountingHole_M3_3.2mm,5.00,5.00,0.0
+H2,M3 clearance hole 3.2mm,OpenSNESJoystick:MountingHole_M3_3.2mm,100.00,5.00,0.0
+H3,M3 clearance hole 3.2mm,OpenSNESJoystick:MountingHole_M3_3.2mm,5.00,70.00,0.0
+H4,M3 clearance hole 3.2mm,OpenSNESJoystick:MountingHole_M3_3.2mm,100.00,70.00,0.0
