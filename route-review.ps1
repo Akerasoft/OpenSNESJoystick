@@ -224,7 +224,9 @@ try {
     if ($importExit -ne 0) { throw 'Specctra SES import failed; see specctra-import.log.' }
     Add-Result 'Specctra SES import' 'PASS' 'Routing imported into the review-copy PCB only.'
 
-    $ercReport = Join-Path $out 'erc.rpt'
+    Push-Location $reviewHw
+    try {
+        $ercReport = Join-Path $out 'erc.rpt'
     $ercExit = Invoke-Native 'Schematic ERC' $KiCadCli @(
         'sch','erc','--severity-all','--severity-exclusions','--exit-code-violations',
         '-o',$ercReport,$reviewSchematic
@@ -301,6 +303,10 @@ try {
                 'Exit=' + $drcExit + '; DRC violations=' + $drcViolations + '; unconnected pads=' + $unconnectedPads
             )
         }
+    }
+
+    } finally {
+        Pop-Location
     }
 
     Add-Result 'Manual release gates' 'PENDING' 'Review ignored checks, route quality, 3D fit, harness/polarity, power budget, SNES bench test, and CAM. Not for fabrication.'
