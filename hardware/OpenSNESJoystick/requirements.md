@@ -2,7 +2,7 @@
 
 **Revision:** 8.20
 **Status:** R0.5/P0.9; 32 standard footprints synchronized; C1/C2 local footprint updated; native rerun and routing pending
-**Canonical source:** https://github.com/Akerasoft/OpenSNESJoystick/blob/master/requirements.md
+**Canonical source:** https://github.com/Akerasoft/OpenSNESJoystick/blob/feature/prerelease1/requirements.md
 
 The user previously approved a schematic review. The exact native source from that review was not present in GitHub, so the included KiCad schematic is reconstructed from the canonical requirements and pin assignments and requires review. This snapshot accompanies the KiCad source package. The canonical GitHub file above remains the complete source of truth and includes the full requirement register, decision history, and open issues.
 
