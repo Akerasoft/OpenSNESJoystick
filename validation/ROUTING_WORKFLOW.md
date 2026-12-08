@@ -50,7 +50,7 @@ The script creates a timestamped validation/route-review-* directory containing:
 
 A routed candidate is acceptable for the next review only if native KiCad DRC returns exit code 0, reports zero DRC violations, zero unconnected pads, and zero schematic-parity issues, and the native netlist comparison remains 104/104. Any FreeRouting output is provisional until KiCad DRC and the manual review gates pass.
 
-Zip and upload the complete route-review-* folder, preserving all subdirectories. Do not upload only the SES file.
+Exit code 0 means the automated routing and KiCad checks passed only; the manual release gates remain PENDING. Zip and upload the complete route-review-* folder, preserving all subdirectories. Do not upload only the SES file.
 
 ## Important rule handling
 
