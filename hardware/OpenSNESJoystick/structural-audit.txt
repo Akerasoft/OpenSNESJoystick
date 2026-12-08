@@ -18,7 +18,7 @@ PASS: P0.9 source preparation synchronized 32 standard footprint instances again
 PASS: C1/C2 use the project-local pad-clearance footprint with the approved 5.00 mm pitch, 1.6 mm pads, and 0.8 mm drills.
 PASS: PCB source contains no copper tracks, vias, or copper zones; it remains placement-only.
 
-NATIVE KI CAD STATUS: The last native KiCad 10.0.8 run (run 3) predates P0.9. It reported ERC 0, schematic parity 0, native netlist 104/104, DRC 38 warnings (34 footprint-library mismatches and four capacitor silk-over-copper), and 82 unconnected items on the unrouted board. P0.9 has not yet been run natively. No P0.9 ERC/DRC pass is claimed.
+NATIVE KICAD STATUS: The last native KiCad 10.0.8 run (run 3) predates P0.9. It reported ERC 0, schematic parity 0, native netlist 104/104, DRC 38 warnings (34 footprint-library mismatches and four capacitor silk-over-copper), and 82 unconnected items on the unrouted board. P0.9 has not yet been run natively. No P0.9 ERC/DRC pass is claimed.
 
 NOT VERIFIED: Footprint courtyard/clearance review after P0.9; physical component body dimensions; connector mating housings and crimps; cable wire fit and strain relief; joystick harness orientation; accessory current/polarity and SNES port power margin; original-console signal levels and bench protocol; FreeCAD enclosure and PCB interference.
 
