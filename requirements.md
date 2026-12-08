@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 8.21 | Status: P0.9 native run 4: ERC 0, netlist 104/104, DRC 0 ordinary violations but 82 unconnected items; routing and release gates pending
+Revision 8.22 | Status: P0.9 native run 4 reviewed; PowerShell review-copy routing workflow committed; routing execution and release gates pending
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -239,6 +239,7 @@ P0.3 placement verification: the provisional rounded-rectangle board outline is 
 | ID | Requirement | Status | Acceptance criteria |
 |---|---|---|---|
 | VER-001 | Apply the SNEStoUSB hardware verification standard | Adopted; native run 4 reviewed; P0.9 ERC and netlist pass; routing and manual release gates pending | Run 4: KiCad 10.0.8 ERC 0; schematic parity 0; native netlist 104/104; DRC report 0 ordinary violations and 0 footprint errors, but 82 unconnected items remain and the DRC CLI exits 5. All 17 output hashes, five installed-footprint hashes, and 11 source-input hashes after Windows CRLF normalization match. The 34 prior footprint mismatches and four capacitor silk-over-copper findings are absent. Review ignored checks, route, and rerun to zero unconnected items. See `validation/run-04-review.md` |
+| VER-002 | Provide a repeatable PowerShell-driven PCB routing workflow modeled on SNEStoUSB | Script committed; native execution pending | `route-review.ps1` stages a byte-verified review copy, exports Specctra DSN through KiCad 10 `pcbnew`, runs FreeRouting 2.0.1+ headless, imports SES into the review copy, and records ERC, 104-pin netlist comparison, DRC/parity, logs, exit codes, and SHA-256 manifests. The active PCB must remain unchanged. A routed candidate is not accepted until native DRC reports zero violations and zero unconnected pads and all manual release gates are reviewed. See `validation/ROUTING_WORKFLOW.md` |
 
 - 8.16 — Adapted SNEStoUSB Windows hardware verification script and documented release gates. No native validation executed in this environment; the board remains unrouted. No CAM exports or CI added.
 
@@ -252,3 +253,6 @@ P0.3 placement verification: the provisional rounded-rectangle board outline is 
 
 
 - 8.21 — Reviewed native KiCad 10.0.8 run 4 on P0.9 (2026-12-07). ERC 0; schematic parity 0; native netlist 104/104; DRC report 0 ordinary violations and 0 footprint errors, but 82 unconnected items remain and the DRC CLI exits 5. The previous 34 footprint-library mismatch and four capacitor silk-over-copper findings are absent. All 17 output hashes, five installed-footprint hashes, and 11 input hashes after Windows CRLF normalization match; source-unchanged check passes. ERC/DRC ignored checks still require documented review. Board remains unrouted; no fabrication release. See validation/run-04-review.md.
+
+
+- 8.22 — Added a PowerShell-driven review-copy PCB routing workflow modeled on SNEStoUSB capture-ground.ps1 and validate.ps1. The new route-review.ps1 stages a byte-verified copy, uses KiCad 10 pcbnew Python bindings for Specctra DSN/SES export/import, invokes FreeRouting 2.0.1 or later, then runs native ERC, 104-pin netlist comparison, DRC and schematic parity with logs and SHA-256 manifests. The workflow has been committed but has not yet been executed on Windows; the active P0.9 PCB remains unrouted and unchanged. See validation/ROUTING_WORKFLOW.md.
