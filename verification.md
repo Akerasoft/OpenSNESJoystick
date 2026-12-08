@@ -23,3 +23,8 @@ If the CLI is not on PATH, pass -KiCadCli with its full executable path. The scr
 ## Baseline
 
 R0.4/P0.6 is unrouted. The earlier 104-row source pad audit passed but is not native KiCad verification. The script has been adapted, not executed in KiCad or PowerShell in this environment. No ERC, DRC, physical, mechanical or fabrication pass is claimed. Manufacturing export and manual gates are documented, not automated by this script yet. No GitHub Actions workflow is configured by this change.
+
+
+## Installed footprint evidence (v8.18)
+
+The validation script now copies the five required installed standard footprints into `installed-footprints/` within the timestamped report folder, including their SHA-256 manifest. If the footprint collection check cannot locate them, rerun with `-FootprintDir` pointing to your installed KiCad footprints directory. Upload the complete timestamped report directory as a ZIP, including subdirectories. This capture does not alter the PCB or schematic.

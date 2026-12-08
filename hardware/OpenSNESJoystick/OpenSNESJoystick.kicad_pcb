@@ -1,7 +1,7 @@
 (kicad_pcb (version 20241229) (generator "chatgpt") (generator_version "1.0")
 (general (thickness 1.6) (legacy_teardrops no))
 (paper "A4")
-(title_block (title "OpenSNESJoystick PCB Placement Draft") (date "2026-12-07") (rev "P0.7") (company "Akerasoft") (comment 1 "105x75mm PROVISIONAL — PLACEMENT ONLY — UNROUTED — REVALIDATION REQUIRED"))
+(title_block (title "OpenSNESJoystick PCB Placement Draft") (date "2026-12-07") (rev "P0.8") (company "Akerasoft") (comment 1 "105x75mm PROVISIONAL — PLACEMENT ONLY — UNROUTED — REVALIDATION REQUIRED"))
 (layers
  (0 "F.Cu" signal) (31 "B.Cu" signal)
  (32 "B.Adhes" user "B.Adhesive") (33 "F.Adhes" user "F.Adhesive")
@@ -662,6 +662,10 @@
 (pad "3" thru_hole circle (at 8.000 0.000) (size 2.200 2.200) (drill 1.200) (layers "*.Cu" "*.Mask") (net 4 "/LATCH") (uuid "3143bb19-091c-4f3e-84c6-273790253ec0"))
 (pad "4" thru_hole circle (at 12.000 0.000) (size 2.200 2.200) (drill 1.200) (layers "*.Cu" "*.Mask") (net 5 "/DATA") (uuid "9057d4be-a956-4b12-a105-68718272c4de"))
 (pad "7" thru_hole circle (at 16.000 0.000) (size 2.200 2.200) (drill 1.200) (layers "*.Cu" "*.Mask") (net 2 "/GND") (uuid "659e2b66-b5b9-481c-9eef-edf084999232"))
+(fp_line (start -2 -2.5) (end 18 -2.5) (stroke (width 0.05) (type default)) (layer "F.CrtYd"))
+(fp_line (start 18 -2.5) (end 18 2.5) (stroke (width 0.05) (type default)) (layer "F.CrtYd"))
+(fp_line (start 18 2.5) (end -2 2.5) (stroke (width 0.05) (type default)) (layer "F.CrtYd"))
+(fp_line (start -2 2.5) (end -2 -2.5) (stroke (width 0.05) (type default)) (layer "F.CrtYd"))
 )
 (footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 (layer "F.Cu")
@@ -1038,7 +1042,7 @@
 (gr_arc (start 5 75) (mid 1.464 73.536) (end 0 70) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "cd92cd51-04de-4826-9fb0-13b80c1ea4fa"))
 (gr_arc (start 0 5) (mid 1.464 1.464) (end 5 0) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "a4735aa9-59d2-425f-9233-dcd72315c995"))
 (gr_text "OpenSNESJoystick" (at 79.000 28.000 0) (layer "F.SilkS") (effects (font (size 1.05 1.05) (thickness 0.16))) (uuid "616685d3-af7e-4ad6-8ebb-466dd815c132"))
-(gr_text "PLACEMENT DRAFT P0.7 - UNROUTED" (at 52.500 21.000 0) (layer "Cmts.User") (effects (font (size 0.950 0.950) (thickness 0.150))) (uuid "01dd99c2-6a54-404e-809a-f63a90fdd6dd"))
+(gr_text "PLACEMENT DRAFT P0.8 - UNROUTED" (at 52.500 21.000 0) (layer "Cmts.User") (effects (font (size 0.950 0.950) (thickness 0.150))) (uuid "01dd99c2-6a54-404e-809a-f63a90fdd6dd"))
 (gr_text "+5V" (at 44.500 67.200 0) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))) (uuid "c18a54b4-0ef0-4fd3-9e2c-000000000001"))
 (gr_text "CLK" (at 48.500 67.200 0) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))) (uuid "c18a54b4-0ef0-4fd3-9e2c-000000000002"))
 (gr_text "LATCH" (at 52.500 67.200 0) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))) (uuid "c18a54b4-0ef0-4fd3-9e2c-000000000003"))

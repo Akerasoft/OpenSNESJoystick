@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 8.17 | Status: first native KiCad verification reviewed; R0.5/P0.7 correction candidate; rerun and routing pending
+Revision 8.18 | Status: native ERC and parity passed in run 2; P0.8 custom cable footprint correction; standard footprint evidence, routing and revalidation pending
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -243,3 +243,5 @@ P0.3 placement verification: the provisional rounded-rectangle board outline is 
 - 8.16 — Adapted SNEStoUSB Windows hardware verification script and documented release gates. No native validation executed in this environment; the board remains unrouted. No CAM exports or CI added.
 
 - 8.17 — Reviewed first KiCad 10.0.8 run: ERC 61 (2 errors/59 warnings), DRC 62, 82 unconnected items, 127 parity issues; native netlist 104/104 passed, all 11 output hashes matched. R0.5/P0.7 correction candidate aligns connection grid, external supply pin typing, native PCB net names and values, and silkscreen text. Source-level comparisons pass; native rerun, library synchronization, routing, ignored checks and physical verification remain pending. See validation/run-01-review.md.
+
+- 8.18 — Reviewed run 2: ERC 0, parity 0, native pin audit 104/104, 39 DRC warnings (35 footprint mismatches and four capacitor silk/mask warnings), 82 unconnected items. All 11 output SHA-256 hashes matched. P0.8 reconciles the custom J1 footprint with local library and adds its courtyard; validate.ps1 now captures installed standard-library footprint definitions and hashes them. No routing, standard footprint synchronization, ignored rule resolution, or native P0.8 pass claimed. See validation/run-02-review.md.

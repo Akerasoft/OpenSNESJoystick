@@ -1,7 +1,7 @@
 # Copyright (c) 2016 Akerasoft
 # SPDX-License-Identifier: CC-BY-4.0
 # Hardware verification adapted from Akerasoft/SNEStoUSB validate.ps1.
-param([string]$KiCadCli = 'kicad-cli', [string]$ExpectedVersion = '10.0.8')
+param([string]$KiCadCli = 'kicad-cli', [string]$ExpectedVersion = '10.0.8', [string]$FootprintDir = '')
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $hw = Join-Path $root 'hardware/OpenSNESJoystick'
@@ -45,6 +45,42 @@ try {
         Native 'version' @('version')
         $v = Get-Content (Join-Path $out 'version.log') -Raw
         if ($v -notmatch ('(?<![\d.])' + [regex]::Escape($ExpectedVersion) + '(?![\d.])')) { throw "Expected KiCad $ExpectedVersion; see version.log" }
+    }
+    Check 'Capture installed footprint library definitions' {
+        $candidates = @()
+        if ($FootprintDir) {
+            $candidates += $FootprintDir
+        } else {
+            if ($env:KICAD10_FOOTPRINT_DIR) { $candidates += $env:KICAD10_FOOTPRINT_DIR }
+            $exe = (Get-Command -Name $KiCadCli -CommandType Application | Select-Object -First 1).Source
+            $install = Split-Path -Parent (Split-Path -Parent $exe)
+            $candidates += (Join-Path $install 'share/kicad/footprints')
+            if ($env:ProgramFiles) {
+                $candidates += (Join-Path $env:ProgramFiles 'KiCad/10.0/share/kicad/footprints')
+            }
+        }
+        $relative = @(
+            'Package_DIP.pretty/DIP-16_W7.62mm.kicad_mod',
+            'Connector_JST.pretty/JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical.kicad_mod',
+            'Connector_JST.pretty/JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical.kicad_mod',
+            'Resistor_THT.pretty/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.kicad_mod',
+            'Capacitor_THT.pretty/C_Disc_D5.0mm_W2.5mm_P5.00mm.kicad_mod'
+        )
+        $library = $null
+        foreach ($candidate in $candidates) {
+            if (!$candidate) { continue }
+            $missing = @($relative | Where-Object { !(Test-Path -LiteralPath (Join-Path $candidate $_) -PathType Leaf) })
+            if ($missing.Count -eq 0) { $library = $candidate; break }
+        }
+        if (!$library) { throw 'Cannot locate all five installed footprints. Specify -FootprintDir with the KiCad footprints directory.' }
+        $capture = Join-Path $out 'installed-footprints'
+        New-Item -ItemType Directory -Force -Path $capture | Out-Null
+        foreach ($item in $relative) {
+            $destination = Join-Path $capture $item
+            New-Item -ItemType Directory -Force -Path (Split-Path -Parent $destination) | Out-Null
+            Copy-Item -LiteralPath (Join-Path $library $item) -Destination $destination
+        }
+        SaveHashes @(Get-ChildItem -LiteralPath $capture -Recurse -File | ForEach-Object FullName) (Join-Path $out 'installed-footprint-hashes.json') $capture
     }
     Check 'Schematic ERC' {
         Native 'erc' @('sch','erc','--severity-all','--severity-exclusions','--exit-code-violations','-o',(Join-Path $out 'erc.rpt'),$sch)
@@ -99,7 +135,7 @@ Check 'Input source unchanged' {
 $results += [pscustomobject]@{Check='Manual release gates'; Status='PENDING'; Detail='Review rule severities/exclusions, all reports, FreeCAD fit, physical harness, SNES supply/load budget, bench protocol, and CAM/manufacturing evidence; see verification.md'}
 $results | Export-Csv -NoTypeInformation (Join-Path $out 'summary.csv')
 $results | Format-Table -AutoSize
-SaveHashes @(Get-ChildItem -LiteralPath $out -File | ForEach-Object FullName) (Join-Path $out 'output-hashes.json') $out
+SaveHashes @(Get-ChildItem -LiteralPath $out -Recurse -File | ForEach-Object FullName) (Join-Path $out 'output-hashes.json') $out
 Write-Host "REVIEW ONLY / NOT FOR FABRICATION. Reports: $out"
 if ($results.Status -contains 'FAIL') { exit 1 }
 # Exit 0 means automated checks passed only; manual release gates remain pending.

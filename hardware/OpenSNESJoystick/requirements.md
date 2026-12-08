@@ -1,7 +1,7 @@
 # OpenSNESJoystick — Requirements snapshot
 
-**Revision:** 8.16
-**Status:** KiCad R0.4/P0.6 placement draft; accessory supply verification and ERC/DRC pending
+**Revision:** 8.18
+**Status:** R0.5/P0.8; native run 2 ERC and parity passed; DRC and routing remain open
 **Canonical source:** https://github.com/Akerasoft/OpenSNESJoystick/blob/master/requirements.md
 
 The user previously approved a schematic review. The exact native source from that review was not present in GitHub, so the included KiCad schematic is reconstructed from the canonical requirements and pin assignments and requires review. This snapshot accompanies the KiCad source package. The canonical GitHub file above remains the complete source of truth and includes the full requirement register, decision history, and open issues.
@@ -132,3 +132,8 @@ The nine headers occupy a second front row at y = 5.8 mm, x = 12.0 to 91.2 mm (9
 ## v8.16 — Verification
 
 SNEStoUSB hardware verification workflow adopted; see repository-root `validate.ps1` and `verification.md`. No native KiCad execution yet; PCB remains unrouted.
+
+
+## v8.18 — Second native validation
+
+See repository-root `validation/run-02-review.md`. P0.8 custom J1 footprint sync candidate, exact standard footprint collection, routing and native rerun pending.
