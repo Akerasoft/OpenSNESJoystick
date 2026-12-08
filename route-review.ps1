@@ -119,10 +119,35 @@ try {
     $reviewAudit = Join-Path $reviewHw 'pin-net-audit.csv'
     $dsn = Join-Path $reviewHw 'OpenSNESJoystick.dsn'
 
+    $copyMismatches = @()
+    $sourceHardwareFiles = @(Get-ChildItem -LiteralPath $hw -Recurse -File)
+    foreach ($sourceFile in $sourceHardwareFiles) {
+        $relative = $sourceFile.FullName.Substring($hw.Length).TrimStart([char[]]@('\\','/'))
+        $copyFile = Join-Path $reviewHw $relative
+        if (-not (Test-Path -LiteralPath $copyFile -PathType Leaf)) {
+            $copyMismatches += $relative
+        } elseif ((Get-FileHash -Algorithm SHA256 -LiteralPath $sourceFile.FullName).Hash -ne
+                  (Get-FileHash -Algorithm SHA256 -LiteralPath $copyFile).Hash) {
+            $copyMismatches += $relative
+        }
+    }
+    foreach ($pair in @(
+        [pscustomobject]@{Source=$requirements; Destination=(Join-Path $out 'requirements.md')}
+        [pscustomobject]@{Source=$PSCommandPath; Destination=(Join-Path $out 'route-review.ps1')}
+        [pscustomobject]@{Source=$helper; Destination=(Join-Path $out 'kicad-specctra.py')}
+    )) {
+        if (-not (Test-Path -LiteralPath $pair.Destination -PathType Leaf)) {
+            $copyMismatches += $pair.Destination
+        } elseif ((Get-FileHash -Algorithm SHA256 -LiteralPath $pair.Source).Hash -ne
+                  (Get-FileHash -Algorithm SHA256 -LiteralPath $pair.Destination).Hash) {
+            $copyMismatches += $pair.Destination
+        }
+    }
+    if ($copyMismatches.Count -gt 0) {
+        throw ('Review-copy integrity mismatch: ' + ($copyMismatches -join '; '))
+    }
     $sourceHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $sourceBoard).Hash
-    $copyHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $reviewBoard).Hash
-    if ($sourceHash -ne $copyHash) { throw 'Review-copy PCB does not match the active source PCB.' }
-    Add-Result 'Review-copy integrity' 'PASS' 'The staged PCB is byte-identical to the active source before routing.'
+    Add-Result 'Review-copy integrity' 'PASS' ('Byte-identical hardware files: ' + $sourceHardwareFiles.Count + '; workflow inputs also match.')
 
     $kicadExit = Invoke-Native 'KiCad version' $KiCadCli @('version') 'kicad-version.log'
     if ($kicadExit -ne 0) { throw ('KiCad CLI version command failed: ' + $kicadExit) }
@@ -135,7 +160,11 @@ try {
     $python = Resolve-KiCadPython
     $probeExit = Invoke-Native 'KiCad pcbnew Python probe' $python @($helper, 'probe') 'python-probe-helper.log'
     if ($probeExit -ne 0) { throw 'KiCad pcbnew Python helper probe failed; see python-probe-helper.log.' }
-    Add-Result 'KiCad pcbnew Python API' 'PASS' $python
+    $pythonProbeText = Get-Content -LiteralPath (Join-Path $out 'python-probe-helper.log') -Raw
+    if ($pythonProbeText -notmatch [regex]::Escape($ExpectedKiCadVersion)) {
+        throw ('The pcbnew Python binding is not KiCad ' + $ExpectedKiCadVersion + ': ' + $pythonProbeText.Trim())
+    }
+    Add-Result 'KiCad pcbnew Python API' 'PASS' ($python + '; ' + $pythonProbeText.Trim())
 
     $routerCommand = Get-Command -Name $FreeRoutingExe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
     if ($routerCommand -and $routerCommand.Source) {
