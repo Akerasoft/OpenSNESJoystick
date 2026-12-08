@@ -16,7 +16,7 @@ Open `OpenSNESJoystick.kicad_pro` in KiCad Project Manager. The repository conta
 - `pin-net-audit.csv` — source pin-to-net audit; it is not a KiCad-exported netlist.
 - `placement-audit.csv` and `placement-audit.txt` — component coordinates and placement assumptions.
 - `bom-draft.csv` — preliminary BOM; resistor/capacitor package and ratings remain subject to final part selection.
-- `requirements.md` — concise revision 8.20 snapshot; the canonical requirements register is at the repository root.
+- `requirements.md` — concise revision 8.22 snapshot; the canonical requirements register is at the repository root.
 - `validation-status.md` — current native-validation and release-gate status.
 
 ## Electrical design represented
@@ -47,7 +47,7 @@ The board is still **placement-only**: it has no copper tracks, vias, or copper 
 
 Native KiCad 10.0.8 run 4 on P0.9 reports ERC 0, schematic parity 0, native netlist 104/104, zero ordinary DRC violations, and zero footprint errors. The 34 previous footprint-library mismatch findings and four capacitor silk-over-copper findings are absent. The report still contains 82 unconnected items, so the DRC command exits 5 and the board is not yet routed. All 17 output hashes, five installed-footprint hashes, and 11 source-input hashes after Windows CRLF normalization match.
 
-Run the repository-root `validate.ps1` with KiCad 10.0.8 after every PCB change. The run-4 report is recorded in `../../validation/run-04-review.md`; the board still needs routing and a fresh run to zero unconnected items. Review every ignored ERC/DRC check and rule exclusion before release. See `../../verification.md` and `../../validation/run-04-review.md`.
+Run the repository-root `validate.ps1` with KiCad 10.0.8 after every PCB change. The run-4 report is recorded in `../../validation/run-04-review.md`; the board still needs routing and a fresh run to zero unconnected items. The repository-root `route-review.ps1` now provides the SNEStoUSB-style PowerShell routing workflow; it creates a separate review copy and does not overwrite this source PCB. It has not yet been executed. See `../../validation/ROUTING_WORKFLOW.md`, `../../verification.md`, and `../../validation/run-04-review.md`.
 
 ## Mechanical and physical status
 
