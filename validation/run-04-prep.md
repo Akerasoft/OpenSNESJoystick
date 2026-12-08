@@ -21,6 +21,10 @@
 - Board outline, connector positions/rotations, four mounting holes, five SNES cable pads, JST vertical top-entry selection and the nine separate power headers are unchanged.
 - PCB source revision advanced to P0.9.
 
-## Not yet verified
+## Native verification follow-up — run 4
 
-No KiCad 10.0.8 process was run after these changes. The 34 library warnings and four capacitor silk warnings are expected to be resolved but must be confirmed by a fresh native DRC. ERC, native netlist comparison, ignored-rule review, courtyard/clearance review and routing remain pending. The board is still unrouted with expected unconnected items. Do not fabricate.
+P0.9 was opened and checked with KiCad 10.0.8 on 2026-12-07. ERC reported 0 messages; schematic parity was 0; native netlist comparison passed 104/104. The DRC report found 0 ordinary violations and 0 footprint errors, confirming that the previous 34 footprint-library mismatch findings and four capacitor silk-over-copper findings are absent. The DRC report still found 82 unconnected items; the CLI returned exit code 5 and the validation summary marks DRC FAIL. This is consistent with the placement-only, unrouted PCB.
+
+All 17 output hashes, five installed-footprint hashes, and 11 input hashes after Windows CRLF normalization matched; the source-unchanged check passed. See validation/run-04-review.md for the full report, hash evidence, and ignored-check lists.
+
+Still pending: manual review and disposition of all ignored ERC/DRC checks, copper routing, zero-unconnected native revalidation, courtyard/clearance/3D review, FreeCAD enclosure fit, physical harness and power-budget checks, bench protocol verification, and reviewed CAM outputs. Do not fabricate.
