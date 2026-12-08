@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 8.16 | Status: KiCad R0.4/P0.6; SNEStoUSB verification workflow adapted; execution, routing and supply budget pending
+Revision 8.17 | Status: first native KiCad verification reviewed; R0.5/P0.7 correction candidate; rerun and routing pending
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -241,3 +241,5 @@ P0.3 placement verification: the provisional rounded-rectangle board outline is 
 | VER-001 | Apply the SNEStoUSB hardware verification standard | Adopted; execution pending | KiCad 10.0.8, FreeCAD 26.3; root validate.ps1, timestamped reports and SHA-256 evidence; zero ERC/DRC warnings and errors, zero unconnected items, parity and footprint issues, no ignored/excluded issues; native netlist comparison; manual power, harness, bench and enclosure checks; review-only CAM evidence before fabrication. No firmware or USB checks apply. See verification.md. |
 
 - 8.16 — Adapted SNEStoUSB Windows hardware verification script and documented release gates. No native validation executed in this environment; the board remains unrouted. No CAM exports or CI added.
+
+- 8.17 — Reviewed first KiCad 10.0.8 run: ERC 61 (2 errors/59 warnings), DRC 62, 82 unconnected items, 127 parity issues; native netlist 104/104 passed, all 11 output hashes matched. R0.5/P0.7 correction candidate aligns connection grid, external supply pin typing, native PCB net names and values, and silkscreen text. Source-level comparisons pass; native rerun, library synchronization, routing, ignored checks and physical verification remain pending. See validation/run-01-review.md.
