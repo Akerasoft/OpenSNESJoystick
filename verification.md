@@ -38,3 +38,10 @@ See `validation/run-03-review.md` for the full evidence and DRC breakdown. All 1
 ## P0.9 source preparation
 
 Open the project in KiCad 10.0.8, inspect the footprint updates and run the full validation script. Confirm no new pad/clearance issues, no library mismatch, no capacitor silk-over-copper, zero unconnected items after routing, and review the ignored-rule list. See `validation/run-04-prep.md`.
+
+
+## Native P0.9 run 4 results (2026-12-07)
+
+See validation/run-04-review.md for the full evidence and ignored-check lists. KiCad 10.0.8 reports ERC 0, schematic parity 0, native netlist 104/104, zero ordinary DRC violations, zero footprint errors, and 82 unconnected items. The DRC command exits 5 and the validation summary correctly marks that stage FAIL. The 34 previous footprint-library mismatch findings and four capacitor silk-over-copper findings are absent. All 17 output hashes, five installed-footprint hashes, and 11 source-input hashes after Windows CRLF normalization match; the script's source-unchanged check passes.
+
+The PCB remains unrouted. Review each ignored ERC/DRC check, route the board, and rerun validation to zero unconnected items before mechanical, physical, and CAM release gates. No fabrication release is approved.
