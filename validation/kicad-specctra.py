@@ -43,7 +43,11 @@ def main():
         return 2
 
     if args.command == "probe":
-        version_fn = getattr(pcbnew, "GetBuildVersion", None)
+        version_fn = getattr(pcbnew, "FullVersion", None)
+        if not callable(version_fn):
+            version_fn = getattr(pcbnew, "GetBuildVersion", None)
+        if not callable(version_fn):
+            version_fn = getattr(pcbnew, "Version", None)
         version = version_fn() if callable(version_fn) else "version API unavailable"
         print("pcbnew import OK; KiCad build: {}".format(version))
         return 0
