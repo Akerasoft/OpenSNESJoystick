@@ -50,3 +50,12 @@ The run archive does not include a written disposition for these ignored checks.
 ## Release status
 
 **P0.9 native ERC and netlist checks pass. The DRC report has zero ordinary violations, but 82 unconnected-item findings remain and the DRC command exits 5. Engineering draft only — not approved for fabrication.**
+
+
+## PowerShell routing workflow
+
+- Repository-root route-review.ps1 and validation/kicad-specctra.py are committed, modeled on SNEStoUSB capture-ground.ps1 and validate.ps1.
+- The workflow uses KiCad 10.0.8 pcbnew Python bindings to export Specctra DSN and import SES, FreeRouting 2.0.1 or later for headless autorouting, and native KiCad CLI checks on a review copy.
+- It records command logs, exit codes, ERC/DRC reports, netlist comparison, and SHA-256 input/output manifests.
+- The script has not yet been run on Windows. No routing result is claimed. The active P0.9 PCB remains unchanged and unrouted.
+- Run from the repository root with: powershell.exe -ExecutionPolicy Bypass -File .\route-review.ps1. See validation/ROUTING_WORKFLOW.md.
