@@ -47,7 +47,7 @@ P0.9 is a **source-level footprint correction**, not a native KiCad verification
 
 Native KiCad 10.0.8 run 4 on P0.9 reports ERC 0, schematic parity 0, native netlist 104/104, zero ordinary DRC violations, and zero footprint errors. The 34 previous footprint-library mismatches and four capacitor silk-over-copper findings are absent. However, 82 unconnected items remain; the DRC CLI exits 5 and the board is still unrouted. All output, installed-footprint, and source-input hash checks pass. Review ignored checks, route, and rerun to zero unconnected items. See the repository-root `verification.md` and `validation/run-04-review.md`.
 
-**No P0.9 DRC pass is claimed. Do not fabricate.** Routing, zero-issue native DRC, ignored-rule review, accessory power-budget analysis, physical harness checks, SNES bench testing, and mechanical fit verification remain pending.
+**No P0.9 DRC pass is claimed. Do not fabricate.** A PowerShell review-copy routing workflow is now committed at the repository root as route-review.ps1, modeled on SNEStoUSB capture-ground.ps1 and validate.ps1. It exports/imports Specctra through KiCad's pcbnew Python API, invokes FreeRouting, and runs native checks on a copy without overwriting the active PCB. The script has not yet been executed; routing, zero-issue native DRC, ignored-rule review, accessory power-budget analysis, physical harness checks, SNES bench testing, and mechanical fit verification remain pending. See validation/ROUTING_WORKFLOW.md.
 
 ## Mechanical status
 
