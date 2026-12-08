@@ -1,7 +1,7 @@
 # OpenSNESJoystick — Requirements snapshot
 
 **Revision:** 8.20
-**Status:** R0.5/P0.9; 32 standard footprints synchronized; C1/C2 local footprint updated; native rerun and routing pending
+**Status:** R0.5/P0.9; native run 4: ERC 0, netlist 104/104, zero ordinary DRC violations, 82 unconnected items; routing pending
 **Canonical source:** https://github.com/Akerasoft/OpenSNESJoystick/blob/feature/prerelease1/requirements.md
 
 The user previously approved a schematic review. The exact native source from that review was not present in GitHub, so the included KiCad schematic is reconstructed from the canonical requirements and pin assignments and requires review. This snapshot accompanies the KiCad source package. The canonical GitHub file above remains the complete source of truth and includes the full requirement register, decision history, and open issues.
@@ -37,11 +37,12 @@ The user previously approved a schematic review. The exact native source from th
 
 ## Current verification status
 
-- Native KiCad 10.0.8 run 3 on the pre-P0.9 board: ERC 0; schematic parity 0; native netlist 104/104; DRC 38 warnings (34 footprint-library mismatches and four capacitor silk-over-copper); 82 unconnected items because the board was unrouted. See repository-root `validation/run-03-review.md`.
-- P0.9 is a source-level correction prepared after run 3. It synchronizes 32 standard footprints against the exact KiCad 10.0.8 definitions captured in run 3 and replaces C1/C2 with a project-local pad-clearance footprint.
-- P0.9 preserves all 104 numbered pad-to-net assignments, pad centers, sizes, drills, and UUIDs. The native P0.9 rerun has **not** been performed; no P0.9 ERC/DRC pass is claimed.
-- The PCB remains placement-only with no tracks, vias, or copper zones. Routing and a subsequent zero-issue DRC are pending.
-- No editable FreeCAD enclosure document is currently present in this repository branch. The enclosure and PCB-to-enclosure fit verification remain outstanding.
+- Native KiCad 10.0.8 run 4 on P0.9: ERC 0; schematic parity 0; native netlist 104/104; DRC report 0 ordinary violations and 0 footprint errors; 82 unconnected items remain and the DRC CLI exits 5.
+- The 34 prior footprint-library mismatch findings and four capacitor silk-over-copper findings are absent from run 4.
+- All 17 output hashes, five installed-footprint hashes, and 11 input hashes after Windows CRLF normalization match. The script's source-unchanged check passed.
+- ERC and DRC ignored-check lists still require manual review and documented disposition.
+- The PCB remains placement-only and unrouted, with no tracks, vias, or copper zones. Routing and a fresh zero-unconnected native validation run are pending.
+- No editable FreeCAD enclosure document is currently committed in this repository branch. The enclosure and PCB-to-enclosure fit verification remain outstanding.
 - Physical connector/harness fit, cable-wire fit, SNES port current budget, signal levels, and bench operation remain unverified. Do not fabricate.
 
 ## Latest changes
