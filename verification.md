@@ -1,0 +1,25 @@
+# Verification standard — OpenSNESJoystick
+
+Adapted from [SNEStoUSB validate.ps1](https://github.com/Akerasoft/SNEStoUSB/blob/master/validate.ps1) and the SNEStoUSB review-only evidence workflow. Target KiCad 10.0.8 and FreeCAD 26.3. Firmware compilation and USB testing are not applicable.
+
+From a Windows checkout, run:
+
+```powershell
+powershell.exe -ExecutionPolicy Bypass -File .\validate.ps1
+```
+
+If the CLI is not on PATH, pass -KiCadCli with its full executable path. The script records the actual version, command exit codes, logs, ERC/DRC reports, native schematic XML netlist, pin comparison, summary CSV, and SHA-256 input/output manifests in a unique validation directory. DRC requests zone refill without saving the PCB; source hashes must remain unchanged. A failed command produces a FAIL entry, not a pass. Exit 0 means automated checks passed only.
+
+## Release gates
+
+- KiCad ERC: zero errors/warnings; inspect exclusions and ignored rule settings.
+- KiCad DRC: zero errors/warnings, unconnected items, schematic parity issues and footprint discrepancies; no ignored or excluded issues. Review actual reports and rule settings, not merely the exit code.
+- Native schematic netlist must match all expected pin assignments, including explicitly unused pins; DRC parity checks against PCB.
+- Independently inspect electrical mapping, ground/power integrity, decoupling and routing; test the 16-bit SNES sequence and controls on hardware. Verify actual console supply capacity, voltage drop and combined accessory current before energizing J11-J19.
+- Verify vertical JST harness fit and polarity; prevent power and switch harness interchange. Verify FreeCAD enclosure/PCB fit and clearances.
+- After routing and zero-issue validation, generate review-only Gerbers, drills/maps, placement CSV and IPC-D-356 netlist, hash inputs/outputs and inspect CAM layers and BOM. No manufacturing release without review and approval.
+- Preserve versioned evidence and record changes and pending checks in root requirements.md. Native GitHub source files remain individual files.
+
+## Baseline
+
+R0.4/P0.6 is unrouted. The earlier 104-row source pad audit passed but is not native KiCad verification. The script has been adapted, not executed in KiCad or PowerShell in this environment. No ERC, DRC, physical, mechanical or fabrication pass is claimed. Manufacturing export and manual gates are documented, not automated by this script yet. No GitHub Actions workflow is configured by this change.

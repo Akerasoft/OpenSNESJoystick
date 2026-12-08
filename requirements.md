@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 8.15 | Status: KiCad R0.4/P0.6 with nine optional accessory power headers; placement only; ERC/DRC and supply budget pending
+Revision 8.16 | Status: KiCad R0.4/P0.6; SNEStoUSB verification workflow adapted; execution, routing and supply budget pending
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -233,3 +233,11 @@ P0.3 placement verification: the provisional rounded-rectangle board outline is 
 - 8.14 — Replaced side-entry/right-angle JST-XH S-series PCB headers with top-entry/vertical B-series headers: B5B-XH-A for the 5-position joystick connector and B2B-XH-A for the eight 2-position button connectors. Set all connector rotations to 0 degrees, with pin 1 leftmost in the PCB top view, and re-spaced the row to 1.5 mm nominal footprint-courtyard gaps. Confirmed all 86 PCB pad-to-net rows still match the pin-to-net audit. Committed the native KiCad source files individually under `hardware/OpenSNESJoystick/`, updated hardware documentation, and removed the previously committed archive. The board remains unrouted, provisional, and not DRC-checked.
 
 - 8.15 — Added nine separate accessory power headers J11-J19 on existing VCC/GND rails. R0.4/P0.6 retains the provisional 105 × 75 mm outline and all original pad-to-net assignments; 104 numbered pads match the manual audit. Added power labels, corrected generated footprint property coordinates to local coordinates, updated symbol library, BOM and documentation. No additional supply/protection selected. Native KiCad ERC/DRC, routing, harness fit and accessory power budget remain unverified.
+
+## Verification workflow (8.16)
+
+| ID | Requirement | Status | Acceptance criteria |
+|---|---|---|---|
+| VER-001 | Apply the SNEStoUSB hardware verification standard | Adopted; execution pending | KiCad 10.0.8, FreeCAD 26.3; root validate.ps1, timestamped reports and SHA-256 evidence; zero ERC/DRC warnings and errors, zero unconnected items, parity and footprint issues, no ignored/excluded issues; native netlist comparison; manual power, harness, bench and enclosure checks; review-only CAM evidence before fabrication. No firmware or USB checks apply. See verification.md. |
+
+- 8.16 — Adapted SNEStoUSB Windows hardware verification script and documented release gates. No native validation executed in this environment; the board remains unrouted. No CAM exports or CI added.

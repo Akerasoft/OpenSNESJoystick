@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements snapshot
 
-**Revision:** 8.15
+**Revision:** 8.16
 **Status:** KiCad R0.4/P0.6 placement draft; accessory supply verification and ERC/DRC pending
 **Canonical source:** https://github.com/Akerasoft/OpenSNESJoystick/blob/master/requirements.md
 
@@ -128,3 +128,7 @@ The v8.14 connector choice supersedes earlier front-facing/side-entry connector-
 Nine separate optional power outputs J11-J19, each JST-XH B2B-XH-A, vertical 2.50 mm through-hole, pin 1 = SNES VCC (+5 V), pin 2 = GND. J11 joystick; J12 B; J13 Y; J14 Select; J15 Start; J16 A; J17 X; J18 L; J19 R. The existing switch connectors J2-J10 remain unchanged. No third switch pin, separate supply, or additional protection is introduced. Leave accessory loads unplugged until their voltage, polarity, current limiting where required, and total SNES controller-port current budget (including cable voltage drop) are verified. Identical two-pin switch and power housings are not electrically interchangeable; label both harness ends and verify before plugging in.
 
 The nine headers occupy a second front row at y = 5.8 mm, x = 12.0 to 91.2 mm (9.9 mm pitch). The signal row remains at y = 13.5 mm. Board dimensions remain provisional 105 × 75 mm. The source has 35 electrical footprints plus four board-only mounting holes; 104 numbered pads (100 connected, four NC) match the manual pin-to-net CSV. The original 86 pad assignments are unchanged. Generated PCB reference/value coordinates were converted from board-absolute to footprint-local; signal reference labels were moved below the signal row. Structural checks are not KiCad ERC/DRC, native netlist export or fabrication validation. Board remains unrouted.
+
+## v8.16 — Verification
+
+SNEStoUSB hardware verification workflow adopted; see repository-root `validate.ps1` and `verification.md`. No native KiCad execution yet; PCB remains unrouted.
