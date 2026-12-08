@@ -1,7 +1,7 @@
 # OpenSNESJoystick — Requirements snapshot
 
-**Revision:** 8.20
-**Status:** R0.5/P0.9; native run 4: ERC 0, netlist 104/104, zero ordinary DRC violations, 82 unconnected items; routing pending
+**Revision:** 8.22
+**Status:** R0.5/P0.9; native run 4 reviewed; PowerShell review-copy routing workflow committed but not yet run
 **Canonical source:** https://github.com/Akerasoft/OpenSNESJoystick/blob/feature/prerelease1/requirements.md
 
 The user previously approved a schematic review. The exact native source from that review was not present in GitHub, so the included KiCad schematic is reconstructed from the canonical requirements and pin assignments and requires review. This snapshot accompanies the KiCad source package. The canonical GitHub file above remains the complete source of truth and includes the full requirement register, decision history, and open issues.
@@ -41,7 +41,7 @@ The user previously approved a schematic review. The exact native source from th
 - The 34 prior footprint-library mismatch findings and four capacitor silk-over-copper findings are absent from run 4.
 - All 17 output hashes, five installed-footprint hashes, and 11 input hashes after Windows CRLF normalization match. The script's source-unchanged check passed.
 - ERC and DRC ignored-check lists still require manual review and documented disposition.
-- The PCB remains placement-only and unrouted, with no tracks, vias, or copper zones. Routing and a fresh zero-unconnected native validation run are pending.
+- The PCB remains placement-only and unrouted, with no tracks, vias, or copper zones. The PowerShell route-review.ps1 workflow is committed but has not yet been executed. Routing and a fresh zero-unconnected native validation run are pending.
 - No editable FreeCAD enclosure document is currently committed in this repository branch. The enclosure and PCB-to-enclosure fit verification remain outstanding.
 - Physical connector/harness fit, cable-wire fit, SNES port current budget, signal levels, and bench operation remain unverified. Do not fabricate.
 
@@ -149,3 +149,12 @@ KiCad 10.0.8: ERC 0; schematic parity 0; native netlist 104/104; DRC 38 warnings
 ## P0.9 footprint synchronization
 
 The 32 standard footprints were updated from the exact five KiCad 10.0.8 definitions captured in verification run 3. Pad numbers, centers, sizes, drills, nets and UUIDs were retained; source-level audit matches all 104 numbered pads. C1/C2 use the project-local `OpenSNESJoystick:C_Disc_5mmPitch_D5x2p5` footprint with shortened side silkscreen segments to maintain pad clearance. Native ERC/DRC has not yet been rerun. Do not fabricate.
+
+
+## PowerShell routing workflow (v8.22)
+
+- Added the repository-root route-review.ps1 and validation/kicad-specctra.py, modeled on SNEStoUSB's review-copy scripts.
+- The workflow exports DSN and imports SES with KiCad 10 pcbnew Python bindings, runs FreeRouting headless, then validates a staged copy with native ERC, netlist comparison, DRC and schematic parity.
+- The active PCB is never overwritten. Logs, candidate board, session file, reports and SHA-256 manifests are retained under validation/route-review-*.
+- The script is committed but has not yet been executed. No routed result or post-routing DRC pass is claimed.
+- See the canonical repository-root validation/ROUTING_WORKFLOW.md.
