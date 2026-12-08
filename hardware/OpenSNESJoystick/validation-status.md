@@ -71,3 +71,8 @@ ERC exit 0; DRC exit 5; native netlist export exit 0. Run 2 remaining warnings: 
 - Add read-only capture of the five standard footprint definitions from the installed KiCad library to validate.ps1, with recursive output hashing and optional -FootprintDir override. The exact installed library contents are needed for native-version synchronization; the public GitHub mirror did not resolve tag 10.0.8. No guessed replacement library is used.
 - Leave the 34 standard-library instances unchanged until exact files are available. The four capacitor silk warnings will be addressed using the actual capacitor footprint. Routing, ignored checks, power budget, and mechanical verification remain pending.
 - R0.5 schematic and pin audit unchanged. Native revalidation of P0.8 and the modified PowerShell script has not been performed.
+
+
+## Native KiCad run 3 — 2026-12-07
+
+ERC 0; DRC 38 warnings (34 library mismatches, four capacitor silk-over-copper), 82 unconnected items, zero footprint errors, zero schematic parity issues; native netlist 104/104. All report hashes and source hashes verified. The report identifies the exact 34 mismatched instances and the four capacitor silkscreen segments. The PCB remains unrouted; do not fabricate.

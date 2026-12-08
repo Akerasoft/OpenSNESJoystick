@@ -20,11 +20,16 @@ If the CLI is not on PATH, pass -KiCadCli with its full executable path. The scr
 - After routing and zero-issue validation, generate review-only Gerbers, drills/maps, placement CSV and IPC-D-356 netlist, hash inputs/outputs and inspect CAM layers and BOM. No manufacturing release without review and approval.
 - Preserve versioned evidence and record changes and pending checks in root requirements.md. Native GitHub source files remain individual files.
 
-## Baseline
+## Current baseline after native run 3
 
-R0.4/P0.6 is unrouted. The earlier 104-row source pad audit passed but is not native KiCad verification. The script has been adapted, not executed in KiCad or PowerShell in this environment. No ERC, DRC, physical, mechanical or fabrication pass is claimed. Manufacturing export and manual gates are documented, not automated by this script yet. No GitHub Actions workflow is configured by this change.
+KiCad 10.0.8 has been run by the user. Run 3 reports zero ERC messages, zero schematic parity issues and 104/104 native pin-net matches. PCB DRC still reports 34 footprint-library mismatch warnings, four capacitor silk-over-copper warnings, and 82 unconnected items because the board is unrouted. No footprint errors were reported. The report's ignored checks still need review. See `validation/run-03-review.md`. This is not a fabrication release.
 
 
 ## Installed footprint evidence (v8.18)
 
 The validation script now copies the five required installed standard footprints into `installed-footprints/` within the timestamped report folder, including their SHA-256 manifest. If the footprint collection check cannot locate them, rerun with `-FootprintDir` pointing to your installed KiCad footprints directory. Upload the complete timestamped report directory as a ZIP, including subdirectories. This capture does not alter the PCB or schematic.
+
+
+## Run 3 results (2026-12-07)
+
+See `validation/run-03-review.md` for the full evidence and DRC breakdown. All 17 output hashes, five installed footprint hashes and 11 input hashes matched. ERC and schematic parity passed; footprint synchronization, capacitor silkscreen, routing and ignored-rule review remain open.
