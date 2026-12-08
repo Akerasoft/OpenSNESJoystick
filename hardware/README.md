@@ -4,48 +4,53 @@ Copyright (c) 2016 Akerasoft. Original project-authored hardware materials are l
 
 ## Native KiCad project
 
-The editable KiCad project is committed as individual source files in this directory:
+The editable KiCad project is committed as individual source files under `hardware/OpenSNESJoystick/`:
 
-- `OpenSNESJoystick.kicad_pro` — project settings
+- `OpenSNESJoystick.kicad_pro` — KiCad project settings
 - `OpenSNESJoystick.kicad_sch` — reconstructed editable schematic
-- `OpenSNESJoystick.kicad_pcb` — compact P0.6 placement-only PCB
-- `OpenSNESJoystick.kicad_sym`, `sym-lib-table`, and `fp-lib-table` — local symbols and project footprint-library configuration
-- `OpenSNESJoystick.pretty/` — custom five-hole SNES cable and M3 mounting-hole footprints
-- BOM, pin-to-net audit, placement audit, requirements snapshot, connector selection, and validation records
+- `OpenSNESJoystick.kicad_pcb` — P0.9 footprint-synchronized placement draft; **unrouted**
+- `OpenSNESJoystick.kicad_sym`, `sym-lib-table`, and `fp-lib-table` — local symbols and project library configuration
+- `OpenSNESJoystick.pretty/` — custom cable-solder-pad, capacitor, and M3 mounting-hole footprints
+- BOM, connector selection, pin-to-net audit, placement audit, requirements snapshot, and validation records
 
-Open `hardware/OpenSNESJoystick/OpenSNESJoystick.kicad_pro` in KiCad Project Manager. **No archive is required**; the native files are directly browseable and editable in GitHub.
+Open `hardware/OpenSNESJoystick/OpenSNESJoystick.kicad_pro` in KiCad Project Manager. Native source files are committed individually; no source archive is used.
 
-## JST-XH connector selection
+## Connector arrangement
 
 - J2: JST XH B5B-XH-A, 5-position, 2.50 mm pitch, top-entry/vertical through-hole
 - J3-J19: JST XH B2B-XH-A, 2-position, 2.50 mm pitch, top-entry/vertical through-hole
-- All eighteen headers are placed at 0 degrees; pin 1 is leftmost in the PCB top view
-- No side-entry or right-angle PCB headers are used; plugs insert from above the PCB
-- The eight button connectors remain 2-wire / 2-pin only
-- The SNES cable remains five direct-solder through-holes, not a JST connector
+- All 18 PCB headers are vertical at 0 degrees; pin 1 is leftmost in the PCB top view
+- Eight button switch connections remain two-wire/two-pin only
+- J11-J19 are separate optional +5 V/GND accessory outputs; do not connect loads until polarity, load current, and SNES port power margin are verified
+- The permanently attached SNES cable uses five direct-solder plated through-holes, not a PCB connector
 
-See `OpenSNESJoystick/connector-selection.md` for the selected models and outstanding harness checks.
+See `OpenSNESJoystick/connector-selection.md` for connector details and outstanding mating-harness checks.
 
 ## Design summary
 
 - Two TI CD4021BE 16-pin plastic PDIP/N shift registers, soldered directly without sockets
-- Twelve 10 kΩ active-input pull-ups and two 100 nF bypass capacitors
-- Eight 2-pin button headers and one 5-pin joystick header
-- Five SNES cable solder holes only: +5V, CLOCK, LATCH, DATA, GND
-- Four M3 mounting holes
-- Provisional 105 × 75 mm rounded-rectangle PCB outline
-- Back silkscreen includes Copyright (c) 2016 Akerasoft, CC BY 4.0, and the license URL
+- Twelve 10 kΩ active-input pull-ups and two 100 nF, 50 V local bypass capacitors
+- Eight individual 2-pin button headers and one 5-pin joystick header
+- Five SNES cable solder holes for +5V, CLOCK, LATCH, DATA, and GND
+- Four board-only M3 mounting holes
+- Provisional 105 × 75 mm rounded-rectangle PCB outline with 5 mm corner radii
+- Back silkscreen includes Copyright (c) 2016 Akerasoft and CC BY 4.0 attribution
 
-## Validation and limitations
+## Current PCB and validation state
 
-The schematic is reconstructed from the canonical requirements because the exact native schematic file from the earlier user-approved review was not available in the repository. Review it against that previously approved schematic.
+P0.9 is a **source-level footprint correction**, not a native KiCad verification pass:
 
-The PCB is placement-only and unrouted. Structural S-expression checks, UUID checks, and the 104-row PCB pad-to-net comparison passed. KiCad ERC, KiCad DRC, a native KiCad netlist comparison, top-entry plug insertion clearance, physical mating-housing/crimp fit, and FreeCAD enclosure interference checks remain pending. The board outline and passive package assumptions are provisional. **Do not fabricate from this draft.**
+- 32 standard footprint instances (U1/U2, J2-J19, R1-R12) were synchronized against the exact KiCad 10.0.8 definitions captured during run 3.
+- C1/C2 now use the project-local `OpenSNESJoystick:C_Disc_5mmPitch_D5x2p5` footprint with shortened silkscreen segments for pad clearance.
+- Pad numbers, centers, sizes, drills, nets, and UUIDs were retained; all 104 numbered pads match the source pin-to-net audit.
+- The PCB still has zero copper segments, vias, and copper zones.
+
+The last native KiCad evidence is run 3, which predates P0.9: ERC 0, schematic parity 0, native netlist 104/104, DRC 38 warnings (34 footprint-library mismatches and four capacitor silk-over-copper), and 82 unconnected items on the unrouted board. P0.9 must be opened and rerun in KiCad 10.0.8 before those warnings can be considered resolved. See the repository-root `verification.md`, `validation/run-03-review.md`, and `validation/run-04-prep.md`.
+
+**No P0.9 DRC pass is claimed. Do not fabricate.** Routing, zero-issue native DRC, ignored-rule review, accessory power-budget analysis, physical harness checks, SNES bench testing, and mechanical fit verification remain pending.
+
+## Mechanical status
+
+The confirmed project deliverable includes an editable FreeCAD enclosure, but no FreeCAD document is currently committed in this branch. The enclosure model and PCB-to-enclosure interference check remain outstanding. The 105 × 75 mm PCB outline is provisional and must not be treated as a final enclosure interface.
 
 All project documentation and GitHub communications are in English.
-
-## R0.4 / P0.6 — Separate accessory power outputs
-
-Nine separate optional power outputs J11-J19, each JST-XH B2B-XH-A, vertical 2.50 mm through-hole, pin 1 = SNES VCC (+5 V), pin 2 = GND. J11 joystick; J12 B; J13 Y; J14 Select; J15 Start; J16 A; J17 X; J18 L; J19 R. The existing switch connectors J2-J10 remain unchanged. No third switch pin, separate supply, or additional protection is introduced. Leave accessory loads unplugged until their voltage, polarity, current limiting where required, and total SNES controller-port current budget (including cable voltage drop) are verified. Identical two-pin switch and power housings are not electrically interchangeable; label both harness ends and verify before plugging in.
-
-The nine headers occupy a second front row at y = 5.8 mm, x = 12.0 to 91.2 mm (9.9 mm pitch). The signal row remains at y = 13.5 mm. Board dimensions remain provisional 105 × 75 mm. The source has 35 electrical footprints plus four board-only mounting holes; 104 numbered pads (100 connected, four NC) match the manual pin-to-net CSV. The original 86 pad assignments are unchanged. Generated PCB reference/value coordinates were converted from board-absolute to footprint-local; signal reference labels were moved below the signal row. Structural checks are not KiCad ERC/DRC, native netlist export or fabrication validation. Board remains unrouted.
