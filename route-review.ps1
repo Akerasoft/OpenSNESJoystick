@@ -84,6 +84,8 @@ function Resolve-KiCadPython {
             if (-not $command) { continue }
             $resolved = $command.Source
         }
+        $pythonBin = Split-Path -Parent $resolved
+        if ($pythonBin) { $env:PATH = $pythonBin + ';' + $env:PATH }
         & $resolved -c "import pcbnew; print('pcbnew import OK')" 2>&1 |
             Out-File -FilePath (Join-Path $out 'python-probe.log') -Encoding utf8
         if ($LASTEXITCODE -eq 0) { return $resolved }
