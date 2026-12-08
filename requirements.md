@@ -1,6 +1,6 @@
 # OpenSNESJoystick — Requirements
 
-Revision 8.20 | Status: P0.9 footprint geometry synchronized from KiCad 10.0.8 evidence; 104 pad-net assignments retained; native rerun and routing pending
+Revision 8.21 | Status: P0.9 native run 4: ERC 0, netlist 104/104, DRC 0 ordinary violations but 82 unconnected items; routing and release gates pending
 
 This file is the source of truth for OpenSNESJoystick requirements. Requirement IDs remain stable. Only user-confirmed choices are marked Confirmed. Product details from user-supplied images or listings are identified as such. Unverified dimensions are not manufacturing-ready. Proposed implementation details are not approved requirements, and draft design work is not verification.
 
@@ -238,7 +238,7 @@ P0.3 placement verification: the provisional rounded-rectangle board outline is 
 
 | ID | Requirement | Status | Acceptance criteria |
 |---|---|---|---|
-| VER-001 | Apply the SNEStoUSB hardware verification standard | Adopted; run 3 reviewed; P0.9 source corrections prepared, native rerun pending | Run 3: KiCad 10.0.8 ERC 0; schematic parity 0; native netlist 104/104; DRC 38 warnings and 82 unrouted items. P0.9 synchronizes 32 standard footprints to the exact captured installed definitions and replaces C1/C2 with a pad-safe local footprint; all 104 pad-net assignments were source-audited. Run 4 must confirm zero warnings, errors, unconnected items and unexplained ignored checks. See `validation/run-04-prep.md` |
+| VER-001 | Apply the SNEStoUSB hardware verification standard | Adopted; native run 4 reviewed; P0.9 ERC and netlist pass; routing and manual release gates pending | Run 4: KiCad 10.0.8 ERC 0; schematic parity 0; native netlist 104/104; DRC report 0 ordinary violations and 0 footprint errors, but 82 unconnected items remain and the DRC CLI exits 5. All 17 output hashes, five installed-footprint hashes, and 11 source-input hashes after Windows CRLF normalization match. The 34 prior footprint mismatches and four capacitor silk-over-copper findings are absent. Review ignored checks, route, and rerun to zero unconnected items. See `validation/run-04-review.md` |
 
 - 8.16 — Adapted SNEStoUSB Windows hardware verification script and documented release gates. No native validation executed in this environment; the board remains unrouted. No CAM exports or CI added.
 
@@ -249,3 +249,6 @@ P0.3 placement verification: the provisional rounded-rectangle board outline is 
 - 8.19 — Reviewed KiCad 10.0.8 run 3 (2026-12-07): ERC 0; DRC 38 warnings (34 library footprint mismatches, 4 capacitor silk-over-copper), 82 unconnected items, 0 footprint errors, 0 schematic parity issues; native netlist 104/104. All 17 output SHA-256 entries, five installed footprint hashes and 11 source input hashes (after Windows CRLF normalization) matched. J1 no longer mismatches. PCB remains unrouted; footprint synchronization, capacitor silkscreen, ignored rules, power budget, enclosure and manufacturing gates remain open. See `validation/run-03-review.md`.
 
 - 8.20 — P0.9 normalizes 32 standard footprint geometries against the exact KiCad 10.0.8 library snapshots supplied in run 3. Pad numbers, centers, sizes, drills, nets and UUIDs were preserved and all 104 pad-net assignments passed source-level comparison. C1/C2 use a project-local 5.00 mm pitch capacitor footprint with a silkscreen outline designed for pad clearance. Native KiCad rerun is pending; no DRC pass is claimed. See `validation/run-04-prep.md`.
+
+
+- 8.21 — Reviewed native KiCad 10.0.8 run 4 on P0.9 (2026-12-07). ERC 0; schematic parity 0; native netlist 104/104; DRC report 0 ordinary violations and 0 footprint errors, but 82 unconnected items remain and the DRC CLI exits 5. The previous 34 footprint-library mismatch and four capacitor silk-over-copper findings are absent. All 17 output hashes, five installed-footprint hashes, and 11 input hashes after Windows CRLF normalization match; source-unchanged check passes. ERC/DRC ignored checks still require documented review. Board remains unrouted; no fabrication release. See validation/run-04-review.md.
