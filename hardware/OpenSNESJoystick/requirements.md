@@ -37,11 +37,12 @@ The user previously approved a schematic review. The exact native source from th
 
 ## Current verification status
 
-- CD4021BE pin map and SNES serial mapping have been cross-checked against the TI datasheet and SNES protocol references.
-- Reconstructed schematic source, custom symbols, custom five-hole cable footprint, manual pin-to-net audit CSV, BOM draft, and placement-only PCB have been generated.
-- Structural S-expression and pad-to-net checks passed.
-- **Not yet verified:** opening in KiCad, KiCad ERC, KiCad-exported netlist, PCB placement/routing, physical cable conductor gauge/colour/orientation, joystick connector mating, actual SNES port current/signal levels, and mechanical fit.
-- Do not fabricate from this draft. The full GitHub requirements register remains authoritative.
+- Native KiCad 10.0.8 run 3 on the pre-P0.9 board: ERC 0; schematic parity 0; native netlist 104/104; DRC 38 warnings (34 footprint-library mismatches and four capacitor silk-over-copper); 82 unconnected items because the board was unrouted. See repository-root `validation/run-03-review.md`.
+- P0.9 is a source-level correction prepared after run 3. It synchronizes 32 standard footprints against the exact KiCad 10.0.8 definitions captured in run 3 and replaces C1/C2 with a project-local pad-clearance footprint.
+- P0.9 preserves all 104 numbered pad-to-net assignments, pad centers, sizes, drills, and UUIDs. The native P0.9 rerun has **not** been performed; no P0.9 ERC/DRC pass is claimed.
+- The PCB remains placement-only with no tracks, vias, or copper zones. Routing and a subsequent zero-issue DRC are pending.
+- No editable FreeCAD enclosure document is currently present in this repository branch. The enclosure and PCB-to-enclosure fit verification remain outstanding.
+- Physical connector/harness fit, cable-wire fit, SNES port current budget, signal levels, and bench operation remain unverified. Do not fabricate.
 
 ## Latest changes
 
