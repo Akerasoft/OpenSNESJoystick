@@ -20,9 +20,9 @@ If the CLI is not on PATH, pass -KiCadCli with its full executable path. The scr
 - After routing and zero-issue validation, generate review-only Gerbers, drills/maps, placement CSV and IPC-D-356 netlist, hash inputs/outputs and inspect CAM layers and BOM. No manufacturing release without review and approval.
 - Preserve versioned evidence and record changes and pending checks in root requirements.md. Native GitHub source files remain individual files.
 
-## Current baseline after native run 3
+## Current baseline after native run 3 and P0.9 source update
 
-KiCad 10.0.8 has been run by the user. Run 3 reports zero ERC messages, zero schematic parity issues and 104/104 native pin-net matches. PCB DRC still reports 34 footprint-library mismatch warnings, four capacitor silk-over-copper warnings, and 82 unconnected items because the board is unrouted. No footprint errors were reported. The report's ignored checks still need review. See `validation/run-03-review.md`. This is not a fabrication release.
+Run 3: KiCad 10.0.8 reports zero ERC messages, zero schematic parity issues, native netlist 104/104, 34 footprint-library mismatch warnings, four capacitor silk-over-copper warnings and 82 unconnected items on the unrouted board. P0.9 now synchronizes the 32 standard footprints against the exact five captured KiCad 10.0.8 definitions, preserves all 104 numbered pad-net assignments, and moves C1/C2 to a local pad-clearance footprint. Native P0.9 validation is pending; no DRC pass is claimed. See `validation/run-04-prep.md`.
 
 
 ## Installed footprint evidence (v8.18)
@@ -33,3 +33,8 @@ The validation script now copies the five required installed standard footprints
 ## Run 3 results (2026-12-07)
 
 See `validation/run-03-review.md` for the full evidence and DRC breakdown. All 17 output hashes, five installed footprint hashes and 11 input hashes matched. ERC and schematic parity passed; footprint synchronization, capacitor silkscreen, routing and ignored-rule review remain open.
+
+
+## P0.9 source preparation
+
+Open the project in KiCad 10.0.8, inspect the footprint updates and run the full validation script. Confirm no new pad/clearance issues, no library mismatch, no capacitor silk-over-copper, zero unconnected items after routing, and review the ignored-rule list. See `validation/run-04-prep.md`.

@@ -1,7 +1,7 @@
 # OpenSNESJoystick — Requirements snapshot
 
-**Revision:** 8.19
-**Status:** R0.5/P0.8; run 3 ERC/parity/netlist pass; DRC and routing remain open
+**Revision:** 8.20
+**Status:** R0.5/P0.9; 32 standard footprints synchronized; C1/C2 local footprint updated; native rerun and routing pending
 **Canonical source:** https://github.com/Akerasoft/OpenSNESJoystick/blob/master/requirements.md
 
 The user previously approved a schematic review. The exact native source from that review was not present in GitHub, so the included KiCad schematic is reconstructed from the canonical requirements and pin assignments and requires review. This snapshot accompanies the KiCad source package. The canonical GitHub file above remains the complete source of truth and includes the full requirement register, decision history, and open issues.
@@ -142,3 +142,8 @@ See repository-root `validation/run-02-review.md`. P0.8 custom J1 footprint sync
 ## v8.19 — Native KiCad run 3
 
 KiCad 10.0.8: ERC 0; schematic parity 0; native netlist 104/104; DRC 38 warnings (34 footprint library mismatches and four capacitor silk-over-copper); 82 unconnected items; zero footprint errors. All 17 output hashes, five installed footprint hashes and 11 input hashes matched. See repository-root `validation/run-03-review.md`. Do not fabricate.
+
+
+## P0.9 footprint synchronization
+
+The 32 standard footprints were updated from the exact five KiCad 10.0.8 definitions captured in verification run 3. Pad numbers, centers, sizes, drills, nets and UUIDs were retained; source-level audit matches all 104 numbered pads. C1/C2 use the project-local `OpenSNESJoystick:C_Disc_5mmPitch_D5x2p5` footprint with shortened side silkscreen segments to maintain pad clearance. Native ERC/DRC has not yet been rerun. Do not fabricate.

@@ -23,8 +23,8 @@ R9,10k 1/4W axial (provisional),Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.1
 R10,10k 1/4W axial (provisional),Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,60.00,61.50,0.0
 R11,10k 1/4W axial (provisional),Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,75.00,61.50,0.0
 R12,10k 1/4W axial (provisional),Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,90.00,61.50,0.0
-C1,100nF 50V ceramic disc (provisional),Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,42.50,49.00,0.0
-C2,100nF 50V ceramic disc (provisional),Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,59.50,49.00,0.0
+C1,100nF 50V ceramic disc (provisional),OpenSNESJoystick:C_Disc_5mmPitch_D5x2p5,42.50,49.00,0.0
+C2,100nF 50V ceramic disc (provisional),OpenSNESJoystick:C_Disc_5mmPitch_D5x2p5,59.50,49.00,0.0
 H1,M3 clearance hole 3.2mm,OpenSNESJoystick:MountingHole_M3_3.2mm,5.00,5.00,0.0
 H2,M3 clearance hole 3.2mm,OpenSNESJoystick:MountingHole_M3_3.2mm,100.00,5.00,0.0
 H3,M3 clearance hole 3.2mm,OpenSNESJoystick:MountingHole_M3_3.2mm,5.00,70.00,0.0

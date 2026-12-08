@@ -76,3 +76,12 @@ ERC exit 0; DRC exit 5; native netlist export exit 0. Run 2 remaining warnings: 
 ## Native KiCad run 3 — 2026-12-07
 
 ERC 0; DRC 38 warnings (34 library mismatches, four capacitor silk-over-copper), 82 unconnected items, zero footprint errors, zero schematic parity issues; native netlist 104/104. All report hashes and source hashes verified. The report identifies the exact 34 mismatched instances and the four capacitor silkscreen segments. The PCB remains unrouted; do not fabricate.
+
+
+## PCB P0.9 — source-level footprint synchronization
+
+- Updated U1/U2, J2-J19 and R1-R12 to the exact captured KiCad 10.0.8 footprint graphics and pad shapes.
+- Preserved pad numbers, local pad centers, pad sizes, drill sizes, net assignments and UUIDs. All 104 numbered pads match `pin-net-audit.csv`.
+- Replaced C1/C2 with project-local `OpenSNESJoystick:C_Disc_5mmPitch_D5x2p5`, using 1.10 mm minimum silk segment approach to the 1.6 mm pads; calculated nominal silk-to-mask gap is 0.24 mm with 0.12 mm line width.
+- Updated schematic footprint fields, BOM and placement audit.
+- **Pending:** open/save in KiCad 10.0.8, run ERC/DRC and native netlist comparison, confirm zero library mismatch and capacitor silk warnings, inspect courtyard/clearance and 3D placement, route the PCB, then repeat DRC. Source-level verification is not native KiCad verification.

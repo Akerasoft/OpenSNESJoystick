@@ -81,6 +81,10 @@ Nine separate optional power outputs J11-J19, each JST-XH B2B-XH-A, vertical 2.5
 
 The nine headers occupy a second front row at y = 5.8 mm, x = 12.0 to 91.2 mm (9.9 mm pitch). The signal row remains at y = 13.5 mm. Board dimensions remain provisional 105 × 75 mm. The source has 35 electrical footprints plus four board-only mounting holes; 104 numbered pads (100 connected, four NC) match the manual pin-to-net CSV. The original 86 pad assignments are unchanged. Generated PCB reference/value coordinates were converted from board-absolute to footprint-local; signal reference labels were moved below the signal row. Structural checks are not KiCad ERC/DRC, native netlist export or fabrication validation. Board remains unrouted.
 
+## PCB revision P0.9
+
+Standard footprint geometry synchronized against the captured KiCad 10.0.8 definitions; C1/C2 use a project-local pad-clearance capacitor footprint. All 104 source-level pad-to-net assignments are retained. Native revalidation and copper routing are still pending; this is not a fabrication release.
+
 ## Verification
 
 Run the repository-root `validate.ps1` using KiCad 10.0.8. See `../../verification.md` for SNEStoUSB-derived validation and review gates. Native execution remains pending.
