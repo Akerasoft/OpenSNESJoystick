@@ -1,30 +1,25 @@
-OpenSNESJoystick KiCad project — structural audit
+OpenSNESJoystick KiCad project — P0.9 source-level audit
 
-PASS: Balanced parentheses and quoted strings in the native schematic, PCB, and local symbol library.
-PASS: Unique UUIDs in the schematic and PCB files.
+PASS: Schematic, PCB, and local symbol-library S-expressions have balanced parentheses and quoted strings.
+PASS: Schematic and PCB UUIDs are unique.
 PASS: Two CD4021B-family symbols contain all 16 TI pin numbers and pin names; instance values specify CD4021BE.
 PASS: Electrical references U1/U2, J1-J19, R1-R12, and C1/C2 are represented.
 PASS: The manual pin-to-net audit contains 104 pin rows, including four explicit NC pins.
-PASS: All 104 numbered PCB pads match the corresponding pin-to-net audit entries; 100 connected pads and four unconnected IC pins.
+PASS: All 104 numbered PCB pads match the corresponding pin-to-net audit entries; 100 connected pads and four explicitly unused IC pins.
 PASS: Twelve active control inputs each have one 10 kΩ pull-up to VCC and one two-pin switch connector path to GND.
 PASS: Two 100 nF, 50 V bypass capacitors are connected between VCC and GND.
 PASS: J1 contains exactly five direct-solder cable pads numbered 1, 2, 3, 4, and 7, at 4.00 mm pitch; no NC cable holes are provided.
 PASS: U1 pin 9 and U2 pin 9 share LATCH; U1 pin 10 and U2 pin 10 share CLOCK; these are distinct from GND.
 PASS: Cascade net connects U1 pin 3 (Q8) to U2 pin 11 (SERIAL IN); U2 pin 3 (Q8) drives SNES DATA.
-PASS: P0.6 PCB outline is a closed 105 × 75 mm rounded rectangle with 5 mm corner radii.
-PASS: PCB contains 35 electrical component footprints and four board-only M3 mounting holes.
-PASS: Eighteen JST-XH connectors use top-entry/vertical B-series footprints at 0 degrees; pad 1 is leftmost in the PCB top view. No side-entry/right-angle headers are used.
-PASS: Adjacent JST-XH footprint courtyards have 1.5 mm nominal gaps; all connector courtyards remain inside the board outline.
-PASS: PCB contains no copper tracks, vias, or copper zones; it is explicitly placement-only.
+PASS: P0.9 board outline remains a closed 105 × 75 mm rounded rectangle with 5 mm corner radii.
+PASS: PCB contains 35 electrical component footprints and four board-only M3 mounting holes (39 footprints total).
+PASS: Eighteen JST-XH connectors use top-entry/vertical B-series footprints at 0 degrees; pad 1 is leftmost in the PCB top view.
+PASS: P0.9 source preparation synchronized 32 standard footprint instances against the exact captured KiCad 10.0.8 definitions. Pad numbers, centers, sizes, drills, nets, and UUID child records were retained.
+PASS: C1/C2 use the project-local pad-clearance footprint with the approved 5.00 mm pitch, 1.6 mm pads, and 0.8 mm drills.
+PASS: PCB source contains no copper tracks, vias, or copper zones; it remains placement-only.
 
-NOT VERIFIED: KiCad CLI/Eeschema/Pcbnew is not installed in the generation environment. The project has not been opened in KiCad; KiCad ERC, native netlist export, and KiCad DRC have not been run.
-NOT VERIFIED: The exact native schematic file from the user's prior schematic review was not available in the GitHub repository. The included schematic is reconstructed from requirements.md and the documented pin assignments and must be reviewed against the previously approved schematic.
-NOT VERIFIED: Physical component body dimensions, connector mating housings, cable wire fit, enclosure clearances, and PCB-to-FreeCAD interference.
+NATIVE KI CAD STATUS: The last native KiCad 10.0.8 run (run 3) predates P0.9. It reported ERC 0, schematic parity 0, native netlist 104/104, DRC 38 warnings (34 footprint-library mismatches and four capacitor silk-over-copper), and 82 unconnected items on the unrouted board. P0.9 has not yet been run natively. No P0.9 ERC/DRC pass is claimed.
+
+NOT VERIFIED: Footprint courtyard/clearance review after P0.9; physical component body dimensions; connector mating housings and crimps; cable wire fit and strain relief; joystick harness orientation; accessory current/polarity and SNES port power margin; original-console signal levels and bench protocol; FreeCAD enclosure and PCB interference.
 
 STATUS: Engineering draft only. Not approved for fabrication.
-
-## R0.4 / P0.6 — Separate accessory power outputs
-
-Nine separate optional power outputs J11-J19, each JST-XH B2B-XH-A, vertical 2.50 mm through-hole, pin 1 = SNES VCC (+5 V), pin 2 = GND. J11 joystick; J12 B; J13 Y; J14 Select; J15 Start; J16 A; J17 X; J18 L; J19 R. The existing switch connectors J2-J10 remain unchanged. No third switch pin, separate supply, or additional protection is introduced. Leave accessory loads unplugged until their voltage, polarity, current limiting where required, and total SNES controller-port current budget (including cable voltage drop) are verified. Identical two-pin switch and power housings are not electrically interchangeable; label both harness ends and verify before plugging in.
-
-The nine headers occupy a second front row at y = 5.8 mm, x = 12.0 to 91.2 mm (9.9 mm pitch). The signal row remains at y = 13.5 mm. Board dimensions remain provisional 105 × 75 mm. The source has 35 electrical footprints plus four board-only mounting holes; 104 numbered pads (100 connected, four NC) match the manual pin-to-net CSV. The original 86 pad assignments are unchanged. Generated PCB reference/value coordinates were converted from board-absolute to footprint-local; signal reference labels were moved below the signal row. Structural checks are not KiCad ERC/DRC, native netlist export or fabrication validation. Board remains unrouted.
